@@ -2,92 +2,6 @@
   "collector_job_result": "failure",
   "events": [
     {
-      "event": "imported",
-      "replies": 1,
-      "site": "gamcare",
-      "source_id": "their-always-a-catch",
-      "topic_id": "9cd7c61b-06f7-47fa-8e29-11c070af5117"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "day-shift-2022-starring-jamie-foxx"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "invalid_gambling_topic",
-      "site": "gamcare",
-      "source_id": "podcast-forum"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "day-one-of-what-i-hope-is-a-new-and-normal-life"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "17yo-lost-everything-i-have"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "stuart-little-1999-starring-michael-j-fox"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "reply_too_long",
-      "site": "gamcare",
-      "source_id": "stopping-sports-gambling-sharing-advice"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "the-thanksgiving-visitor-1968-starring-geraldine-page"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "invalid_gambling_topic",
-      "site": "gamcare",
-      "source_id": "april-fools"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "tinker-tailor-soldier-spy-1979-starring-alec-guiness"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "the-last-bath-2020-starring-anabella-moreira"
-    },
-    {
-      "board": "family-friends",
-      "candidates": 7,
-      "event": "listing_checked",
-      "page": 2,
-      "site": "gamcare"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "trying-to-hold-a-marriage-together-after-another-relapse"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "i-feel-so-alone-3"
-    },
-    {
       "event": "candidate_rejected",
       "reason": "invalid_gambling_topic",
       "site": "gamcare",
@@ -185,11 +99,60 @@
       "source_id": "quote-of-the-day-7"
     },
     {
-      "board": "recovery-diaries",
+      "board": "new-members-intros-forum",
       "candidates": 6,
       "event": "listing_checked",
       "page": 2,
       "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "help-29"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "hello-everyone-5"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "day-1-50"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "first-day-9"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "im-on-week-2-and-never-felt-this-good-in-years"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "any-suggest"
+    },
+    {
+      "board": "recovery-diaries",
+      "candidates": 7,
+      "event": "listing_checked",
+      "page": 2,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "the-last-bath-2020-starring-anabella-moreira"
     },
     {
       "event": "candidate_rejected",
@@ -326,8 +289,33 @@
       "source_id": "quote-of-the-day-2"
     },
     {
+      "board": "new-members-intros-forum",
+      "candidates": 3,
+      "event": "listing_checked",
+      "page": 3,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "struggling-to-breathe"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "failed-as-a-parent"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "has-anyone-been-to-the-gordon-moody-treatment-centre"
+    },
+    {
       "board": "recovery-diaries",
-      "candidates": 11,
+      "candidates": 10,
       "event": "listing_checked",
       "page": 3,
       "site": "gamcare"
@@ -355,12 +343,6 @@
       "reason": "forum_total_posts_unavailable",
       "site": "gamcare",
       "source_id": "christopher-robin-2018-starring-ewan-mcgregor"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "determined-to-keep-a-diary"
     },
     {
       "event": "candidate_rejected",
@@ -400,96 +382,118 @@
     },
     {
       "board": "family-friends",
-      "candidates": 18,
+      "candidates": 20,
       "event": "listing_checked",
-      "page": 10,
-      "site": "gamcare"
-    },
-    {
-      "event": "imported",
-      "replies": 4,
-      "site": "gamcare",
-      "source_id": "he-addmited-he-had-a-problem-but-now-is-in-denial",
-      "topic_id": "9a4d013e-e837-480f-89c6-9106e396b493"
-    },
-    {
-      "event": "imported",
-      "replies": 1,
-      "site": "gamcare",
-      "source_id": "i-think-ive-finally-had-enough",
-      "topic_id": "c2776957-0266-4b45-8854-9cb5dd42ebbe"
-    },
-    {
-      "board": "overcoming-problem-gambling",
-      "candidates": 18,
-      "event": "listing_checked",
-      "page": 10,
-      "site": "gamcare"
-    },
-    {
-      "event": "imported",
-      "replies": 4,
-      "site": "gamcare",
-      "source_id": "im-so-tired-of-this-disease",
-      "topic_id": "e9904401-7be3-412a-823a-5278a4f771fc"
-    },
-    {
-      "board": "recovery-diaries",
-      "candidates": 16,
-      "event": "listing_checked",
-      "page": 10,
+      "page": 11,
       "site": "gamcare"
     },
     {
       "event": "imported",
       "replies": 5,
       "site": "gamcare",
-      "source_id": "halloween-ends-2022-starring-james-jude-courtney",
-      "topic_id": "35b5c60b-c320-4dcc-848f-aa6fdea36bed"
+      "source_id": "i-am-broken",
+      "topic_id": "34223420-ec6d-40dd-8613-e56739d48a02"
+    },
+    {
+      "event": "imported",
+      "replies": 10,
+      "site": "gamcare",
+      "source_id": "38-yr-old-son-do-i-let-him-become-homeless",
+      "topic_id": "ae480cea-7568-431f-ad72-0698f265a315"
+    },
+    {
+      "board": "overcoming-problem-gambling",
+      "candidates": 20,
+      "event": "listing_checked",
+      "page": 11,
+      "site": "gamcare"
     },
     {
       "event": "candidate_rejected",
-      "reason": "invalid_gambling_topic",
+      "reason": "personal_identifier_in_public_content",
       "site": "gamcare",
-      "source_id": "the-39-steps-1935-starring-robert-donat"
+      "source_id": "ruining-my-life-with-gambling-feel-reaching-the-end"
     },
     {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
+      "event": "imported",
+      "replies": 2,
       "site": "gamcare",
-      "source_id": "jail-house-rock-1957-starring-elvis-presley"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "happy-monday"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "beach-blanket-bingo-1965-starring-frankie-avalon"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "the-engineer-2023-starring-emile-hirsch"
+      "source_id": "final-straw-3",
+      "topic_id": "085bfcfb-ef0a-4ad5-960e-ea0cacb441da"
     },
     {
       "event": "imported",
       "replies": 4,
       "site": "gamcare",
-      "source_id": "dunston-checks-in-1996-starring-jason-alexander",
-      "topic_id": "4605e52c-734a-4cda-a6e5-c449486ebd97"
+      "source_id": "wait-for-190-years-or-change-your-life-in-just-1",
+      "topic_id": "d56c79a3-715d-4150-b65b-cc787664d314"
+    },
+    {
+      "board": "new-members-intros-forum",
+      "candidates": 20,
+      "event": "listing_checked",
+      "page": 11,
+      "site": "gamcare"
+    },
+    {
+      "event": "imported",
+      "replies": 3,
+      "site": "gamcare",
+      "source_id": "nearly-4-months-gf-3",
+      "topic_id": "b8e03a66-05e6-4902-ae61-f1c247b77255"
+    },
+    {
+      "event": "duplicate",
+      "site": "gamcare",
+      "source_id": "nearly-4-months-gf-2",
+      "topic_id": "b8e03a66-05e6-4902-ae61-f1c247b77255"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "another-lapse-and-another-resolve-to-stop-2"
+    },
+    {
+      "event": "imported",
+      "replies": 11,
+      "site": "gamcare",
+      "source_id": "im-a-bit-different",
+      "topic_id": "10767ade-c055-452c-9eb2-fc1fad3a8cd3"
+    },
+    {
+      "board": "recovery-diaries",
+      "candidates": 20,
+      "event": "listing_checked",
+      "page": 11,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "great-quote-for-a-sunday"
+    },
+    {
+      "event": "imported",
+      "replies": 2,
+      "site": "gamcare",
+      "source_id": "2-weeks-today-3",
+      "topic_id": "e932087b-70cd-4d7e-8bbe-740bc8a115bb"
+    },
+    {
+      "event": "imported",
+      "replies": 4,
+      "site": "gamcare",
+      "source_id": "fast-five-2011-starring-vin-diesel",
+      "topic_id": "122541d6-e69c-4e5f-9b9c-5f824098cfa0"
     },
     {
       "board": "family-friends",
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 5,
+      "new_comments": 15,
       "new_topics": 2,
       "rejected": 23,
       "site": "gamcare",
@@ -500,20 +504,20 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 5,
+      "new_comments": 6,
       "new_topics": 2,
-      "rejected": 26,
+      "rejected": 27,
       "site": "gamcare",
       "target": 2
     },
     {
       "board": "new-members-intros-forum",
-      "duplicates": 0,
+      "duplicates": 1,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 2,
+      "new_comments": 14,
       "new_topics": 2,
-      "rejected": 5,
+      "rejected": 15,
       "site": "gamcare",
       "target": 2
     },
@@ -522,19 +526,19 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 9,
+      "new_comments": 6,
       "new_topics": 2,
-      "rejected": 36,
+      "rejected": 32,
       "site": "gamcare",
       "target": 2
     },
     {
-      "duplicates": 0,
+      "duplicates": 1,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 21,
+      "new_comments": 41,
       "new_topics": 8,
-      "rejected": 90,
+      "rejected": 97,
       "shortfall": 0,
       "site": "gamcare",
       "target": 8
@@ -629,13 +633,13 @@
       "site": "douban"
     },
     {
-      "duplicates": 0,
+      "duplicates": 1,
       "errors": 1,
       "event": "run_summary",
-      "new_comments": 21,
+      "new_comments": 41,
       "new_topics": 8,
       "ready_for_unattended_collect": true,
-      "rejected": 96,
+      "rejected": 103,
       "shortfall": 10,
       "target": 18
     }
@@ -644,29 +648,29 @@
   "production_database_writes": false,
   "reason_counts": {
     "empty_post_or_reply": 2,
-    "forum_total_posts_unavailable": 37,
+    "forum_total_posts_unavailable": 34,
     "http_403": 1,
-    "invalid_gambling_topic": 18,
+    "invalid_gambling_topic": 24,
     "invalid_story_url": 4,
     "pagination_required_but_unavailable": 3,
-    "personal_identifier_in_public_content": 30,
+    "personal_identifier_in_public_content": 34,
     "reply_too_long": 1,
     "story_text_container_missing_or_ambiguous": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 46199654864,
+  "run_id": 46227335116,
   "run_summary": {
-    "duplicates": 0,
+    "duplicates": 1,
     "errors": 1,
     "event": "run_summary",
-    "new_comments": 21,
+    "new_comments": 41,
     "new_topics": 8,
     "ready_for_unattended_collect": true,
-    "rejected": 96,
+    "rejected": 103,
     "shortfall": 10,
     "target": 18
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46199654864",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46227335116",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -713,12 +717,12 @@
       "target": 2
     },
     {
-      "duplicates": 0,
+      "duplicates": 1,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 21,
+      "new_comments": 41,
       "new_topics": 8,
-      "rejected": 90,
+      "rejected": 97,
       "shortfall": 0,
       "site": "gamcare",
       "target": 8
@@ -757,5 +761,5 @@
       "site": "douban"
     }
   ],
-  "trigger_commit": "c501b2eaeb508fa0abbb1b428e6e9c7d7bc1528b"
+  "trigger_commit": "11089ac44c694df2b99fa12c6c544471aec0adc4"
 }
