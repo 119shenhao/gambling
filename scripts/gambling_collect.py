@@ -6,6 +6,7 @@ inspect can discover candidates, but collect will not copy forum content.
 """
 import argparse
 import hashlib
+from http.client import IncompleteRead
 import json
 import re
 import sys
@@ -53,17 +54,16 @@ def http(url, payload=None):
             return body
     except HTTPError as e:
         raise ValueError("http_" + str(e.code)) from None
-    except (URLError, TimeoutError, OSError):
+    except (URLError, TimeoutError, OSError, IncompleteRead):
         raise ValueError("network_error_or_timeout") from None
 
 
 def fetch_source(url):
-    """Retry one transient read of a public PsychForums page."""
+    """Retry one transient read of a public source page; never retry API writes."""
     try:
         return http(url)
     except ValueError as error:
-        if (urlsplit(url).hostname != "www.psychforums.com"
-                or str(error) != "network_error_or_timeout"):
+        if str(error) != "network_error_or_timeout":
             raise
         time.sleep(2)
         return http(url)
