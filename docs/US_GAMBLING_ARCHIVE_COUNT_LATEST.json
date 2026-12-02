@@ -1,0 +1,25 @@
+{
+  "run_id": 46826852944,
+  "trigger_commit": "f509b631b8714d225d9bdf91896bf68ba01a5b1f",
+  "database_writes": false,
+  "scope": "2010-2025; US candidate sites; no Reddit; metadata and public board navigation only",
+  "errors": [],
+  "dailystrength": {
+    "archived_unique_topic_paths": 277,
+    "index_rows": 282,
+    "possibly_truncated": false,
+    "complete_threads_verified": false
+  },
+  "psychforums": {
+    "board_index_rows": 0,
+    "unique_board_urls": 0,
+    "board_sample_attempted": 0,
+    "board_sample_readable": 0,
+    "distinct_topic_ids_linked_from_sample": 0,
+    "exact_topic_index_sample_checked": 0,
+    "exact_topic_index_sample_archived": 0,
+    "full_inventory_verified": false,
+    "complete_threads_verified": false
+  },
+  "job_result": "success"
+}
