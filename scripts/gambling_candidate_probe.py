@@ -14,7 +14,7 @@ JP = "gafa-official.org"
 DE_BOARD = f"https://{DE}/forum/index.php/board,10.0.html"
 JP_LIST = f"https://{JP}/story/"
 UA = "GamblingCommunityCollector/2.0"
-PRIVATE = re.compile(r"[\\w.+-]+@[\\w.-]+\\.[a-z]{2,}|(?<!\\d)(?:[+]?\\d[ -]?){10,15}(?!\\d)", re.I)
+PRIVATE = re.compile(r"[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?<!\d)(?:[+]?\d[ -]?){10,15}(?!\d)", re.I)
 
 def require(ok, reason):
     if not ok:
@@ -23,15 +23,15 @@ def require(ok, reason):
 def de_ref(url):
     u = urlsplit(url)
     require(u.scheme == "https" and u.netloc == DE, "wrong_origin")
-    m = re.fullmatch(r"/forum/index\\.php/topic,(\\d+)\\.(\\d+)\\.html", u.path)
+    m = re.fullmatch(r"/forum/index\.php/topic,(\d+)\.(\d+)\.html", u.path)
     if not m and u.path == "/forum/index.php":
-        m = re.fullmatch(r"topic=(\\d+)\\.(\\d+)", u.query)
+        m = re.fullmatch(r"topic=(\d+)\.(\d+)", u.query)
     require(m is not None, "invalid_topic")
     return tuple(map(int, m.groups()))
 
 def jp_ref(url):
     u = urlsplit(url)
-    m = re.fullmatch(r"/story/story-(\\d+)/?", u.path)
+    m = re.fullmatch(r"/story/story-(\d+)/?", u.path)
     require(u.scheme == "https" and u.netloc == JP and not u.query and m, "invalid_story")
     return m[1]
 
@@ -55,9 +55,9 @@ def de_page(url, html):
     doc = BeautifulSoup(html, "html.parser")
     posts = []
     for node in doc.select("div.post[id^=msg_]"):
-        m = re.fullmatch(r"msg_(\\d+)", node.get("id", ""))
+        m = re.fullmatch(r"msg_(\d+)", node.get("id", ""))
         require(m and node.get_text(strip=True), "invalid_post")
-        posts.append((m[1], node.get_text("\\n", strip=True)))
+        posts.append((m[1], node.get_text("\n", strip=True)))
     require(posts and len({p[0] for p in posts}) == len(posts), "missing_or_duplicate_posts")
     pages = {offset: url}
     for a in doc.select(".pagelinks a[href], .pagination a[href], .pages a[href]"):
@@ -106,7 +106,7 @@ def jp_story(url, html):
     require(len(sections) == 1, "ambiguous_or_missing_story_body")
     section = sections[0]
     require(not section.select("aside, nav, form, script, .related-posts"), "story_contains_nonbody_elements")
-    body = section.get_text("\\n", strip=True)
+    body = section.get_text("\n", strip=True)
     require(len(body) >= 100 and len(section.select("p")) >= 2, "incomplete_story")
     return {"story": ident, "characters": len(body), "privacy_flag": bool(PRIVATE.search(body))}
 
