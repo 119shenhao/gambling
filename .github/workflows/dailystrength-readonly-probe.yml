@@ -1,0 +1,125 @@
+name: DailyStrength public forum read-only probe
+on:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/dailystrength-readonly-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.repository == '119shenhao/gambling'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - name: Inspect public listing and discussion availability
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, re, time, hashlib
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlsplit, urljoin
+          from urllib.error import HTTPError, URLError
+          from bs4 import BeautifulSoup
+          root='https://www.dailystrength.org/group/gambling-addiction-recovery'
+          report={'run_id':int(os.environ['GITHUB_RUN_ID']),'trigger_commit':os.environ['GITHUB_SHA'],'listings':[],'topics':[],'errors':[],'database_writes':False}
+          def get(url):
+              with urlopen(Request(url,headers={'User-Agent':'GamblingCommunityCollector/2.0 (public pages)','Accept':'text/html'}),timeout=20) as r:
+                  dest=r.geturl()
+                  assert urlsplit(dest).hostname in ('www.dailystrength.org','dailystrength.org'), 'unexpected_redirect'
+                  assert not re.search(r'/(login|sign-in|signin|register)(/|$)',urlsplit(dest).path,re.I), 'login_required'
+                  raw=r.read(4000001)
+                  assert len(raw)<=4000000, 'oversized_response'
+                  return BeautifulSoup(raw,'html.parser'),dest
+          def error(stage,e):
+              report['errors'].append({'stage':stage,'type':type(e).__name__,'reason':str(e)[:160] if isinstance(e,(HTTPError,URLError,AssertionError)) else type(e).__name__})
+          found={}
+          for listing in [root,root+'/discussions']:
+              try:
+                  doc,dest=get(listing)
+                  links={}
+                  for a in doc.select('a[href]'):
+                      u=urljoin(dest,a['href'])
+                      p=urlsplit(u)
+                      if p.hostname in ('www.dailystrength.org','dailystrength.org') and re.match(r'^/group/gambling-addiction-recovery/discussion/[^/]+/?$',p.path):
+                          links[p.path.rstrip('/')]='https://www.dailystrength.org'+p.path.rstrip('/')
+                  report['listings'].append({'url':listing,'http':200,'topic_links':len(links),'final_path':urlsplit(dest).path,'new_unique':len(set(links)-set(found))})
+                  found.update(links)
+              except Exception as e:
+                  error('listing',e)
+              time.sleep(2)
+          report['discovered_topics']=len(found)
+          for url in list(found.values())[:4]:
+              row={'url':url,'full_text_verified':False,'reply_completeness_verified':False}
+              try:
+                  doc,dest=get(url)
+                  row['http']=200
+                  row['final_path']=urlsplit(dest).path
+                  assert urlsplit(dest).path.rstrip('/')==urlsplit(url).path.rstrip('/'),'not_original_discussion'
+                  row['headline_present']=bool(doc.select_one('h1'))
+                  row['body_candidates']=[]
+                  for sel in ['.discussion-body','.discussion-content','.post-body','.post-content','article .entry-content','[itemprop="articleBody"]']:
+                      nodes=doc.select(sel)
+                      if nodes:
+                          row['body_candidates'].append({'selector':sel,'count':len(nodes),'text_lengths':[len(n.get_text(' ',strip=True)) for n in nodes[:8]]})
+                  row['reply_candidates']=[]
+                  for sel in ['.comment-body','.comment-content','.reply-body','.reply-content','[itemprop="comment"]']:
+                      nodes=doc.select(sel)
+                      if nodes:
+                          row['reply_candidates'].append({'selector':sel,'count':len(nodes),'nonempty':sum(bool(n.get_text(strip=True)) for n in nodes)})
+                  visible=' '.join(doc.stripped_strings)
+                  row['displayed_reply_counts']=sorted(set(int(x.replace(',','')) for x in re.findall(r'\b([0-9][0-9,]*)\s+(?:replies|comments)\b',visible,re.I)))[:20]
+                  row['pagination_links']=len(doc.select('a[rel="next"], .pagination a[href], .pager a[href]'))
+                  row['login_wall_signal']=bool(re.search(r'(?:log in|sign in|join dailystrength)\s+to\s+(?:view|read|see)',visible,re.I))
+                  row['structural_candidate_present']=bool(row['body_candidates'])
+                  # Initial probe only: never declare completeness on a guessed selector or count.
+              except Exception as e:
+                  error('topic',e)
+              report['topics'].append(row)
+              time.sleep(2)
+          report['status']='structure_observed_requires_validation' if any(x.get('structural_candidate_present') for x in report['topics']) else 'public_full_text_not_verified'
+          with open('dailystrength-probe.json','w') as f: json.dump(report,f,indent=2)
+          print(json.dumps(report,indent=2))
+          # A discovery diagnostic is not an acceptance pass.
+          raise SystemExit(0 if report['status']=='structure_observed_requires_validation' else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dailystrength-probe
+          path: dailystrength-probe.json
+          retention-days: 3
+  report:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: dailystrength-probe
+      - name: Record sanitized diagnostic result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.probe.result }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,json,base64,urllib.request,urllib.error,pathlib
+          p=pathlib.Path('dailystrength-probe.json')
+          report=json.loads(p.read_text()) if p.exists() else {}
+          report.update(run_id=int(os.environ['GITHUB_RUN_ID']),trigger_commit=os.environ['GITHUB_SHA'],job_result=os.environ['PROBE_RESULT'])
+          url='https://api.github.com/repos/119shenhao/gambling/contents/docs/DAILYSTRENGTH_PROBE_LATEST.json'
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'dailystrength-probe'}
+          payload={'message':'ci: record DailyStrength public diagnostic','branch':'dev','content':base64.b64encode((json.dumps(report,indent=2)+'\n').encode()).decode()}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url+'?ref=dev',headers=headers),timeout=20) as r: payload['sha']=json.load(r)['sha']
+          except urllib.error.HTTPError as e:
+              if e.code!=404: raise
+          with urllib.request.urlopen(urllib.request.Request(url,headers=headers,data=json.dumps(payload).encode(),method='PUT'),timeout=20) as r: print('report status',r.status)
+          PY
