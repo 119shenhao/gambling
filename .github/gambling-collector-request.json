@@ -1,21 +1,14 @@
 {
-  "request_id": "gambling_20261202_de_jp_dev_acceptance_v1",
+  "request_id": "gambling_20261202_fr_dev_acceptance_v1",
   "mode": "collect",
   "sites": [
-    "gluecksspielsucht",
-    "gafa"
+    "joueursinfoservice"
   ],
   "candidates": {
-    "gluecksspielsucht": [
-      "https://www.forum-gluecksspielsucht.de/forum/index.php?topic=1969.0",
-      "https://www.forum-gluecksspielsucht.de/forum/index.php?topic=6899.0",
-      "https://www.forum-gluecksspielsucht.de/forum/index.php?topic=7490.0"
-    ],
-    "gafa": [
-      "https://gafa-official.org/story/story-5882/",
-      "https://gafa-official.org/story/story-5788/",
-      "https://gafa-official.org/story/story-5795/",
-      "https://gafa-official.org/story/story-5497/"
+    "joueursinfoservice": [
+      "https://www.joueurs-info-service.fr/Forums/Forums-pour-les-joueurs/Endettee-deprimee-besoin-de-parler",
+      "https://www.joueurs-info-service.fr/Forums/Forums-pour-les-joueurs/Addiction-Jeux-d-argent",
+      "https://www.joueurs-info-service.fr/Forums/Forums-pour-les-joueurs/Addiction-au-jeux-en-ligne"
     ]
   },
   "limit": 2

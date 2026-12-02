@@ -220,6 +220,22 @@
         "https://gafa-official.org/story/story-5497/"
       ],
       "note": "Run 46819589922 verified all four listed stories. DEV-only import acceptance pending; no fabricated replies."
+    },
+    {
+      "id": "joueursinfoservice",
+      "name": "Joueurs Info Service — France",
+      "host": "www.joueurs-info-service.fr",
+      "listings": [
+        "https://www.joueurs-info-service.fr/Forums/Forums-pour-les-joueurs"
+      ],
+      "adapter": "gambling_forums",
+      "approved": true,
+      "parser_verified": true,
+      "reuse_allowed": true,
+      "permission_evidence": "User confirmed in conversation on 2026-12-02 that full-text reuse permission had been obtained and explicitly approved formal integration after successful read-only run 46820885336. This records user confirmation, not an independently reviewed agreement.",
+      "parser_sample": "https://www.joueurs-info-service.fr/Forums/Forums-pour-les-joueurs/Endettee-deprimee-besoin-de-parler",
+      "parser_sample_replies": 61,
+      "note": "Read-only run 46820885336 verified all three threads (6, 2, 61 replies; seven pages for long thread). First DEV import and complete readback pending; skip incomplete/private threads, preserve existing 500-reply cap; no production writes."
     }
   ]
 }

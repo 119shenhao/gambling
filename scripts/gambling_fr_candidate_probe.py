@@ -1,4 +1,4 @@
-"""Read-only Joueurs Info Service candidate probe; no post content in logs."""
+"""Joueurs Info Service full-thread parser and read-only probe; no content in logs."""
 import json
 import re
 import time
@@ -6,8 +6,6 @@ from urllib.parse import unquote, urlsplit, urljoin
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 from bs4 import BeautifulSoup, Tag
-from gambling_collect import validate
-from gambling_link_cleanup import clean_collected_draft
 
 HOST = "www.joueurs-info-service.fr"
 ROOT = "https://" + HOST
@@ -26,6 +24,12 @@ def ref(url):
     m = re.fullmatch(r"/Forums/(Forums-pour-les-joueurs)/([A-Za-z0-9_-]+)(?:/\(offset\)/(\d+))?/?", unquote(u.path))
     require(u.scheme == "https" and u.netloc == HOST and not u.query and m, "invalid_topic_url")
     return m[2], int(m[3] or 0)
+
+def source_id(url):
+    key, offset = ref(url)
+    require(offset == 0 and len(key) <= 128, "invalid_first_topic_url")
+    return key
+
 
 def discover(html):
     result = {}
@@ -126,27 +130,38 @@ def parse_page(url, raw):
             continue
     return title, body, values, count, pages
 
-def parse_thread(url, fetch):
-    key, offset = ref(url)
-    require(offset == 0, "must_start_at_zero")
-    title, body, replies, total, pages = parse_page(url, fetch(url))
+def parse_topic_pages(expected_id, url, first_html, fetch):
+    require(source_id(url) == expected_id, "source_id_mismatch")
+    title, body, replies, total, pages = parse_page(url, first_html)
+    require(body and 0 < total and replies, "missing_body_or_replies")
     seen = {0}
+    batches = {tuple(replies)}
     while len(replies) < min(total,500):
         require(len(replies) in pages, "pagination_gap")
         off = len(replies)
         require(off not in seen, "pagination_loop")
         t, _, batch, count, new_pages = parse_page(pages[off], fetch(pages[off]))
         require(t == title and count == total and batch, "source_changed_or_empty_page")
+        require(tuple(batch) not in batches, "repeated_reply_page")
+        batches.add(tuple(batch))
         seen.add(off)
         replies.extend(batch)
         pages.update(new_pages)
     require(len(replies) <= total and (len(replies) == total or len(replies) >= 500), "reply_count_mismatch")
     require(not PRIVATE.search("\n".join([title,body,*replies[:500]])), "private_contact_in_thread")
     draft = {"title":title,"body":body,"source_lang":"fr","comments":[{"body":r,"source_lang":"fr"} for r in replies[:500]]}
+    return draft, {"pages":len(seen), "source_total":total, "captured":len(draft["comments"]), "capped":total>500}
+
+
+def parse_thread(url, fetch):
+    from gambling_collect import validate
+    from gambling_link_cleanup import clean_collected_draft
+    key = source_id(url)
+    draft, meta = parse_topic_pages(key, url, fetch(url), fetch)
     clean_collected_draft(draft)
     n = validate(draft)
-    require(n == min(total,500), "reply_count_changed")
-    return {"source_id":key,"pages":len(seen),"source_total":total,"captured":n,"title_chars":len(draft["title"]),"body_chars":len(draft["body"])}
+    require(n == min(meta["source_total"],500), "reply_count_changed")
+    return {"source_id":key, **meta, "title_chars":len(draft["title"]), "body_chars":len(draft["body"])}
 
 def main():
     robots=RobotFileParser(ROOT+"/robots.txt")
