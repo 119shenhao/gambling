@@ -3,43 +3,6 @@
   "events": [
     {
       "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "stuart-little-1999-starring-michael-j-fox"
-    },
-    {
-      "board": "family-friends",
-      "candidates": 7,
-      "event": "listing_checked",
-      "page": 2,
-      "site": "gamcare"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "trying-to-hold-a-marriage-together-after-another-relapse"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "i-feel-so-alone-3"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "invalid_gambling_topic",
-      "site": "gamcare",
-      "source_id": "doing-it-solo"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "pagination_required_but_unavailable",
-      "site": "gamcare",
-      "source_id": "pokemon-trading"
-    },
-    {
-      "event": "candidate_rejected",
       "reason": "pagination_required_but_unavailable",
       "site": "gamcare",
       "source_id": "hes-doing-it-again-i-think"
@@ -397,97 +360,122 @@
       "board": "family-friends",
       "candidates": 16,
       "event": "listing_checked",
-      "page": 11,
+      "page": 5,
       "site": "gamcare"
+    },
+    {
+      "event": "imported",
+      "replies": 29,
+      "site": "gamcare",
+      "source_id": "devastated-and-alone",
+      "topic_id": "6d22595d-dd24-4cb8-8386-3dd1e6459106"
     },
     {
       "event": "candidate_rejected",
       "reason": "personal_identifier_in_public_content",
       "site": "gamcare",
-      "source_id": "confronting-my-husband-and-what-happens-next"
-    },
-    {
-      "event": "imported",
-      "replies": 4,
-      "site": "gamcare",
-      "source_id": "how-can-i-help-my-wife",
-      "topic_id": "46334850-2615-4171-b4f5-8777f220c847"
+      "source_id": "help-and-advice-needed-2"
     },
     {
       "event": "imported",
       "replies": 3,
       "site": "gamcare",
-      "source_id": "what-next",
-      "topic_id": "992c85ac-13d0-42d8-856c-7e116af0c16c"
+      "source_id": "partner-gambled-christmas-wages",
+      "topic_id": "81e203aa-d125-4048-8394-38cdb123aef1"
     },
     {
       "board": "overcoming-problem-gambling",
-      "candidates": 16,
+      "candidates": 15,
       "event": "listing_checked",
-      "page": 11,
+      "page": 5,
       "site": "gamcare"
-    },
-    {
-      "event": "imported",
-      "replies": 3,
-      "site": "gamcare",
-      "source_id": "crypto-gambling",
-      "topic_id": "443e3f9f-2a5c-451c-a6e3-412e4c896fe4"
     },
     {
       "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
+      "reason": "forum_total_posts_unavailable",
       "site": "gamcare",
-      "source_id": "ruining-my-life-with-gambling-feel-reaching-the-end"
+      "source_id": "you-still-gamble-its-not-your-fault-and-it-never-was"
     },
     {
-      "event": "imported",
-      "replies": 1,
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
       "site": "gamcare",
-      "source_id": "and-family-very-diifficult-coping-just-mow",
-      "topic_id": "78a51512-0cda-441a-8c7b-e0f55477c3d3"
-    },
-    {
-      "board": "new-members-intros-forum",
-      "candidates": 15,
-      "event": "listing_checked",
-      "page": 11,
-      "site": "gamcare"
+      "source_id": "free"
     },
     {
       "event": "imported",
       "replies": 5,
       "site": "gamcare",
-      "source_id": "a-glimmer-of-hope-2",
-      "topic_id": "001365ee-b2ec-4577-b80a-91a1836c40e4"
+      "source_id": "winning-big-is-a-curse",
+      "topic_id": "c090332f-df5e-4b0c-946c-0ce599129305"
     },
     {
-      "board": "recovery-diaries",
-      "candidates": 15,
-      "event": "listing_checked",
-      "page": 11,
-      "site": "gamcare"
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "blocking-software-for-internet-access-via-a-console"
     },
     {
       "event": "imported",
-      "replies": 1,
+      "replies": 5,
       "site": "gamcare",
-      "source_id": "big-mommas-house-2000-starring-martin-lawrence",
-      "topic_id": "79a17d62-641a-4db9-ae77-e789939a1aa0"
+      "source_id": "has-anyone-ever-got-compensation-for-irresponsible-lending",
+      "topic_id": "cbf3a87a-7ff3-401f-ba25-b50e37291e87"
+    },
+    {
+      "board": "new-members-intros-forum",
+      "candidates": 16,
+      "event": "listing_checked",
+      "page": 5,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "this-needs-to-stop-now"
+    },
+    {
+      "event": "imported",
+      "replies": 2,
+      "site": "gamcare",
+      "source_id": "tough-with-the-start-of-the-footy-season",
+      "topic_id": "51d67ddf-5212-4705-b2ed-698ceeaa728c"
     },
     {
       "event": "imported",
       "replies": 6,
       "site": "gamcare",
-      "source_id": "gambling-addiction-bankruptcy-and-me",
-      "topic_id": "8f1327fc-747e-4a0e-9ae5-acebc0e28d29"
+      "source_id": "the-first-step-2",
+      "topic_id": "bd04f692-6f31-4f59-a5ea-7e99fdd1094d"
+    },
+    {
+      "board": "recovery-diaries",
+      "candidates": 16,
+      "event": "listing_checked",
+      "page": 5,
+      "site": "gamcare"
+    },
+    {
+      "event": "imported",
+      "replies": 4,
+      "site": "gamcare",
+      "source_id": "battle-of-britain-1969-starring-michael-caine",
+      "topic_id": "3327df28-d8b1-41a4-8d22-f1242bc5cbd3"
+    },
+    {
+      "event": "imported",
+      "replies": 4,
+      "site": "gamcare",
+      "source_id": "milestones-the-road-to-3000-days-2",
+      "topic_id": "d299de85-2f33-492c-bcb5-c38070f9ca4a"
     },
     {
       "board": "family-friends",
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 7,
+      "new_comments": 32,
       "new_topics": 2,
       "rejected": 24,
       "site": "gamcare",
@@ -498,20 +486,20 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 4,
+      "new_comments": 10,
       "new_topics": 2,
-      "rejected": 27,
+      "rejected": 29,
       "site": "gamcare",
       "target": 2
     },
     {
       "board": "new-members-intros-forum",
-      "duplicates": 1,
+      "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 6,
+      "new_comments": 8,
       "new_topics": 2,
-      "rejected": 15,
+      "rejected": 16,
       "site": "gamcare",
       "target": 2
     },
@@ -520,31 +508,31 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 7,
+      "new_comments": 8,
       "new_topics": 2,
       "rejected": 31,
       "site": "gamcare",
       "target": 2
     },
     {
-      "duplicates": 1,
+      "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 24,
+      "new_comments": 58,
       "new_topics": 8,
-      "rejected": 97,
+      "rejected": 100,
       "shortfall": 0,
       "site": "gamcare",
       "target": 8
     },
     {
-      "candidates": 19,
+      "candidates": 17,
       "event": "listing_checked",
       "site": "gluecksspielsucht"
     },
     {
-      "candidates": 19,
-      "eligible": 19,
+      "candidates": 17,
+      "eligible": 17,
       "event": "plan",
       "excluded": 0,
       "import_allowed": true,
@@ -557,121 +545,131 @@
       "source_id": "5060"
     },
     {
-      "event": "imported",
-      "replies": 10,
-      "site": "gluecksspielsucht",
-      "source_id": "7490",
-      "topic_id": "c479834a-4d65-4021-b68e-6002098cfa65"
-    },
-    {
       "event": "candidate_rejected",
       "reason": "other_error",
       "site": "gluecksspielsucht",
       "source_id": "7118"
     },
     {
-      "event": "imported",
-      "replies": 2,
+      "event": "candidate_rejected",
+      "reason": "other_error",
       "site": "gluecksspielsucht",
-      "source_id": "7504",
-      "topic_id": "b9aa72cd-0ffb-4c47-bd75-ac6a0702873f"
+      "source_id": "7348"
+    },
+    {
+      "event": "imported",
+      "replies": 124,
+      "site": "gluecksspielsucht",
+      "source_id": "7157",
+      "topic_id": "0dbbfe4b-83fb-4863-afb0-06c4094809b9"
+    },
+    {
+      "event": "imported",
+      "replies": 46,
+      "site": "gluecksspielsucht",
+      "source_id": "6312",
+      "topic_id": "e40f309e-0be0-4a8a-8780-8efce5557333"
     },
     {
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 12,
+      "new_comments": 170,
       "new_topics": 2,
-      "rejected": 2,
+      "rejected": 3,
       "shortfall": 0,
       "site": "gluecksspielsucht",
       "target": 2
     },
     {
-      "candidates": 2,
+      "candidates": 0,
       "event": "listing_checked",
       "site": "gafa"
     },
     {
-      "candidates": 2,
-      "eligible": 2,
+      "candidates": 0,
+      "eligible": 0,
       "event": "plan",
       "excluded": 0,
       "import_allowed": true,
       "site": "gafa"
-    },
-    {
-      "event": "imported",
-      "replies": 0,
-      "site": "gafa",
-      "source_id": "5795",
-      "topic_id": "2dfa4323-f0a5-49d4-ab39-44533484c60d"
-    },
-    {
-      "event": "imported",
-      "replies": 0,
-      "site": "gafa",
-      "source_id": "5497",
-      "topic_id": "6fbb1323-c93e-46bf-a48e-f113a2a1a8e4"
     },
     {
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
       "new_comments": 0,
-      "new_topics": 2,
+      "new_topics": 0,
       "rejected": 0,
-      "shortfall": 0,
+      "shortfall": 2,
       "site": "gafa",
       "target": 2
     },
     {
-      "candidates": 9,
+      "candidates": 7,
       "event": "listing_checked",
       "site": "joueursinfoservice"
     },
     {
-      "candidates": 9,
-      "eligible": 9,
+      "candidates": 7,
+      "eligible": 7,
       "event": "plan",
       "excluded": 0,
       "import_allowed": true,
       "site": "joueursinfoservice"
     },
     {
-      "event": "imported",
-      "replies": 3,
+      "event": "candidate_rejected",
+      "reason": "other_error",
       "site": "joueursinfoservice",
-      "source_id": "Honte-Culpabilite-Regrets",
-      "topic_id": "3254a4f8-0ec1-41a8-9120-117cebedcc96"
+      "source_id": "Jeu-Grattage"
     },
     {
       "event": "imported",
-      "replies": 2,
+      "replies": 3,
       "site": "joueursinfoservice",
-      "source_id": "Astuces-pour-gagner-au-poker2",
-      "topic_id": "1faf2b99-822d-45de-8e0f-da8e81f2b1e0"
+      "source_id": "Comment-faire3",
+      "topic_id": "42a749ab-cf3a-48d6-9f60-fbf78427c1e2"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "other_error",
+      "site": "joueursinfoservice",
+      "source_id": "Groupe-de-discussion"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "other_error",
+      "site": "joueursinfoservice",
+      "source_id": "Aide6"
+    },
+    {
+      "event": "imported",
+      "replies": 3,
+      "site": "joueursinfoservice",
+      "source_id": "Maudit-soit-l-addiction",
+      "topic_id": "b2cd8b33-1fdc-4a9f-8c27-52b848038888"
     },
     {
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 5,
+      "new_comments": 6,
       "new_topics": 2,
-      "rejected": 0,
+      "rejected": 3,
       "shortfall": 0,
       "site": "joueursinfoservice",
       "target": 2
     },
     {
-      "duplicates": 1,
+      "duplicates": 0,
       "errors": 0,
       "event": "run_summary",
-      "new_comments": 41,
-      "new_topics": 14,
+      "new_comments": 234,
+      "new_topics": 12,
       "ready_for_unattended_collect": true,
-      "rejected": 99,
-      "shortfall": 0,
+      "rejected": 106,
+      "shortfall": 2,
       "target": 14
     }
   ],
@@ -679,35 +677,35 @@
   "production_database_writes": false,
   "reason_counts": {
     "empty_post_or_reply": 2,
-    "forum_total_posts_unavailable": 32,
-    "invalid_gambling_topic": 24,
-    "other_error": 2,
+    "forum_total_posts_unavailable": 33,
+    "invalid_gambling_topic": 27,
+    "other_error": 6,
     "pagination_required_but_unavailable": 3,
-    "personal_identifier_in_public_content": 35,
+    "personal_identifier_in_public_content": 34,
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 46829253059,
+  "run_id": 46846299543,
   "run_summary": {
-    "duplicates": 1,
+    "duplicates": 0,
     "errors": 0,
     "event": "run_summary",
-    "new_comments": 41,
-    "new_topics": 14,
+    "new_comments": 234,
+    "new_topics": 12,
     "ready_for_unattended_collect": true,
-    "rejected": 99,
-    "shortfall": 0,
+    "rejected": 106,
+    "shortfall": 2,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46829253059",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46846299543",
   "site_summaries": [
     {
-      "duplicates": 1,
+      "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 24,
+      "new_comments": 58,
       "new_topics": 8,
-      "rejected": 97,
+      "rejected": 100,
       "shortfall": 0,
       "site": "gamcare",
       "target": 8
@@ -716,9 +714,9 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 12,
+      "new_comments": 170,
       "new_topics": 2,
-      "rejected": 2,
+      "rejected": 3,
       "shortfall": 0,
       "site": "gluecksspielsucht",
       "target": 2
@@ -728,9 +726,9 @@
       "errors": 0,
       "event": "site_summary",
       "new_comments": 0,
-      "new_topics": 2,
+      "new_topics": 0,
       "rejected": 0,
-      "shortfall": 0,
+      "shortfall": 2,
       "site": "gafa",
       "target": 2
     },
@@ -738,14 +736,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 5,
+      "new_comments": 6,
       "new_topics": 2,
-      "rejected": 0,
+      "rejected": 3,
       "shortfall": 0,
       "site": "joueursinfoservice",
       "target": 2
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "2936dec21e79e6c8581a231577fcd1867d9325e5"
+  "trigger_commit": "3923fe7c3e822884ed6bce4ab5ab18cae1150e38"
 }
