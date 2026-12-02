@@ -1,0 +1,101 @@
+name: Historical gambling archive count probe
+on:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/gambling-archive-count-probe.yml]
+permissions:
+  contents: read
+jobs:
+  count:
+    if: github.repository == '119shenhao/gambling'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Count archive search metadata without fetching post bodies
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, re, time
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlencode, urlsplit
+          from concurrent.futures import ThreadPoolExecutor
+          report={'run_id':int(os.environ['GITHUB_RUN_ID']),'trigger_commit':os.environ['GITHUB_SHA'],'database_writes':False,'scope':'2010-2025; public archive metadata only; no Reddit','keyword_results':[],'url_results':[]}
+          def get(base, params):
+              req=Request(base+'?'+urlencode(params),headers={'User-Agent':'GamblingCommunityCollector/2.0 (archive metadata count)','Accept':'application/json'})
+              with urlopen(req,timeout=70) as r:
+                  raw=r.read(3000001)
+                  if len(raw)>3000000: raise ValueError('response_over_limit')
+                  return json.loads(raw)
+          def keyword(q):
+              result={'query':q,'unit':'estimated matching archived pages, not posts'}
+              try:
+                  data=get('https://arquivo.pt/textsearch',{'q':q,'from':'20100101000000','to':'20251231235959','maxItems':1})
+                  n=data.get('estimated_nr_results')
+                  if type(n) is not int: raise ValueError('missing_estimate')
+                  result.update(estimated_matching_pages=n,status='ok')
+              except Exception as e:
+                  result.update(status='unavailable',error_type=type(e).__name__,http_status=getattr(e,'code',None))
+              return result
+          def urls(label,pattern,kind):
+              result={'source':label,'pattern':pattern,'unit':'unique archived URLs; not verified complete posts'}
+              try:
+                  data=get('https://web.archive.org/cdx/search/cdx',{'url':pattern,'from':'2010','to':'2025','output':'json','filter':'statuscode:200','collapse':'urlkey','fl':'original','limit':'5001'})
+                  if not isinstance(data,list): raise ValueError('invalid_index_response')
+                  rows=data[1:] if data and data[0]==['original'] else data
+                  paths=set()
+                  for row in rows:
+                      if not isinstance(row,list) or not row: continue
+                      path=urlsplit(row[0]).path.rstrip('/')
+                      if kind=='dailystrength' and not re.fullmatch(r'/group/gambling-addiction-recovery/discussion/[^/]+',path): continue
+                      if kind=='gamtalk' and not re.fullmatch(r'/topic/[^/]+',path): continue
+                      if kind=='board' and not path.startswith('/gambling-addiction-forum-f204'): continue
+                      paths.add(path)
+                  result.update(status='ok',index_rows=len(rows),unique_normalized_paths=len(paths),possibly_truncated=len(rows)>=5001)
+              except Exception as e:
+                  result.update(status='unavailable',error_type=type(e).__name__,http_status=getattr(e,'code',None))
+              return result
+          with ThreadPoolExecutor(max_workers=2) as pool:
+              report['keyword_results']=list(pool.map(keyword,['gambling','"gambling stories"','"problem gambling"','"gambling addiction"','"quit gambling"']))
+          for label,pattern,kind in [('DailyStrength','www.dailystrength.org/group/gambling-addiction-recovery/discussion/*','dailystrength'),('GamTalk','gamtalk.org/topic/*','gamtalk'),('PsychForums board snapshots only','www.psychforums.com/gambling-addiction-forum-f204/*','board')]:
+              report['url_results'].append(urls(label,pattern,kind))
+              time.sleep(2)
+          with open('archive-count.json','w') as f: json.dump(report,f,indent=2)
+          print(json.dumps(report,indent=2))
+          raise SystemExit(0 if any(r.get('status')=='ok' for r in report['keyword_results']+report['url_results']) else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: archive-count
+          path: archive-count.json
+          retention-days: 3
+  report:
+    needs: count
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: archive-count
+      - name: Save aggregate metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.count.result }}
+        run: |
+          python - <<'PY'
+          import os,json,base64,urllib.request,urllib.error,pathlib
+          p=pathlib.Path('archive-count.json')
+          report=json.loads(p.read_text()) if p.exists() else {}
+          report.update(run_id=int(os.environ['GITHUB_RUN_ID']),trigger_commit=os.environ['GITHUB_SHA'],job_result=os.environ['PROBE_RESULT'])
+          url='https://api.github.com/repos/119shenhao/gambling/contents/docs/GAMBLING_ARCHIVE_COUNT_LATEST.json'
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'gambling-archive-count'}
+          payload={'message':'ci: record historical archive count metadata','branch':'dev','content':base64.b64encode((json.dumps(report,indent=2)+'\n').encode()).decode()}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url+'?ref=dev',headers=headers),timeout=20) as r: payload['sha']=json.load(r)['sha']
+          except urllib.error.HTTPError as e:
+              if e.code!=404: raise
+          with urllib.request.urlopen(urllib.request.Request(url,headers=headers,data=json.dumps(payload).encode(),method='PUT'),timeout=20) as r: print('report status',r.status)
+          PY
