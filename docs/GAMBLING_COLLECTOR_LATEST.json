@@ -1,5 +1,5 @@
 {
-  "collector_job_result": "success",
+  "collector_job_result": "failure",
   "events": [
     {
       "configured_sources": 13,
@@ -8,80 +8,47 @@
       "preview": true
     },
     {
-      "candidates": 3,
-      "eligible": 3,
-      "event": "plan",
-      "excluded": 0,
-      "import_allowed": true,
-      "site": "joueursinfoservice"
+      "event": "listing_unavailable",
+      "reason": "network_error_or_timeout",
+      "site": "psychforums"
     },
     {
-      "event": "imported",
-      "replies": 61,
-      "site": "joueursinfoservice",
-      "source_id": "Endettee-deprimee-besoin-de-parler",
-      "topic_id": "68794472-1d38-4347-83a0-675db6741408"
-    },
-    {
-      "event": "imported",
-      "replies": 6,
-      "site": "joueursinfoservice",
-      "source_id": "Addiction-Jeux-d-argent",
-      "topic_id": "7094fa6f-cb35-46a8-8b60-c98c4240076f"
+      "event": "site_error",
+      "reason": "network_error_or_timeout",
+      "site": "psychforums"
     },
     {
       "duplicates": 0,
-      "errors": 0,
-      "event": "site_summary",
-      "new_comments": 67,
-      "new_topics": 2,
-      "rejected": 0,
-      "shortfall": 0,
-      "site": "joueursinfoservice",
-      "target": 2
-    },
-    {
-      "duplicates": 0,
-      "errors": 0,
+      "errors": 1,
       "event": "run_summary",
-      "new_comments": 67,
-      "new_topics": 2,
+      "new_comments": 0,
+      "new_topics": 0,
       "ready_for_unattended_collect": true,
       "rejected": 0,
       "shortfall": 0,
-      "target": 2
+      "target": 0
     }
   ],
   "has_run_summary": true,
   "production_database_writes": false,
-  "reason_counts": {},
+  "reason_counts": {
+    "network_error_or_timeout": 1
+  },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 46821196226,
+  "run_id": 46822648738,
   "run_summary": {
     "duplicates": 0,
-    "errors": 0,
+    "errors": 1,
     "event": "run_summary",
-    "new_comments": 67,
-    "new_topics": 2,
+    "new_comments": 0,
+    "new_topics": 0,
     "ready_for_unattended_collect": true,
     "rejected": 0,
     "shortfall": 0,
-    "target": 2
+    "target": 0
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46821196226",
-  "site_summaries": [
-    {
-      "duplicates": 0,
-      "errors": 0,
-      "event": "site_summary",
-      "new_comments": 67,
-      "new_topics": 2,
-      "rejected": 0,
-      "shortfall": 0,
-      "site": "joueursinfoservice",
-      "target": 2
-    }
-  ],
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46822648738",
+  "site_summaries": [],
   "source_not_enabled": [],
-  "trigger_commit": "112369164c8314b602a3a0168e281cba3ff2d9be"
+  "trigger_commit": "d5a2996b53a6caaee6c704375c8927effebbf4a0"
 }
