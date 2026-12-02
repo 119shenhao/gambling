@@ -1,9 +1,22 @@
 {
-  "request_id": "gambling_20261202_065805_collect",
+  "request_id": "gambling_20261202_de_jp_dev_acceptance_v1",
   "mode": "collect",
   "sites": [
-    "all"
+    "gluecksspielsucht",
+    "gafa"
   ],
-  "candidates": {},
+  "candidates": {
+    "gluecksspielsucht": [
+      "https://www.forum-gluecksspielsucht.de/forum/index.php?topic=1969.0",
+      "https://www.forum-gluecksspielsucht.de/forum/index.php?topic=6899.0",
+      "https://www.forum-gluecksspielsucht.de/forum/index.php?topic=7490.0"
+    ],
+    "gafa": [
+      "https://gafa-official.org/story/story-5882/",
+      "https://gafa-official.org/story/story-5788/",
+      "https://gafa-official.org/story/story-5795/",
+      "https://gafa-official.org/story/story-5497/"
+    ]
+  },
   "limit": 2
 }

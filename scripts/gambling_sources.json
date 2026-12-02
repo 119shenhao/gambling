@@ -182,6 +182,44 @@
       "reuse_allowed": false,
       "permission_evidence": "",
       "note": "Candidate only. Public access may require human login; probe only. No bypass and no importer until exact full thread structure and permission verified."
+    },
+    {
+      "id": "gluecksspielsucht",
+      "name": "Forum Glücksspielsucht",
+      "host": "www.forum-gluecksspielsucht.de",
+      "listings": [
+        "https://www.forum-gluecksspielsucht.de/forum/index.php/board,10.0.html"
+      ],
+      "adapter": "gambling_forums",
+      "approved": true,
+      "parser_verified": true,
+      "reuse_allowed": true,
+      "permission_evidence": "User confirmed in conversation on 2026-12-02 that full-text reuse authorization had been obtained for this source, and explicitly approved integration after read-only acceptance run 46819589922 passed. This records the user's confirmation, not an independently reviewed agreement.",
+      "parser_sample": "https://www.forum-gluecksspielsucht.de/forum/index.php?topic=1969.0",
+      "parser_sample_replies": 274,
+      "note": "Run 46819589922 verified three topics with 274, 45 and 10 replies, all captured; rejected two unsafe/incomplete candidates. DEV-only import acceptance pending. Preserve stable source IDs and 500-reply cap; reject incomplete topics."
+    },
+    {
+      "id": "gafa",
+      "name": "GAFA — ギャンブル依存症家族の会",
+      "host": "gafa-official.org",
+      "listings": [
+        "https://gafa-official.org/story/"
+      ],
+      "adapter": "gambling_forums",
+      "approved": true,
+      "parser_verified": true,
+      "reuse_allowed": true,
+      "permission_evidence": "User confirmed in conversation on 2026-12-02 that full-text reuse authorization had been obtained for this source, and explicitly approved integration after read-only acceptance run 46819589922 passed. This records the user's confirmation, not an independently reviewed agreement.",
+      "parser_sample": "https://gafa-official.org/story/story-5882/",
+      "parser_sample_replies": 0,
+      "seed_topics": [
+        "https://gafa-official.org/story/story-5882/",
+        "https://gafa-official.org/story/story-5788/",
+        "https://gafa-official.org/story/story-5795/",
+        "https://gafa-official.org/story/story-5497/"
+      ],
+      "note": "Run 46819589922 verified all four listed stories. DEV-only import acceptance pending; no fabricated replies."
     }
   ]
 }
