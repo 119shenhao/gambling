@@ -1,0 +1,160 @@
+name: US historical forum thread recovery probe
+on:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/us-archive-thread-recovery.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.repository == '119shenhao/gambling'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'beautifulsoup4==4.13.4'
+      - name: Recover publicly available archived thread samples without storing user text
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, re, sys, time, datetime
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from urllib.parse import urlencode, urlsplit
+          from bs4 import BeautifulSoup
+          sys.path.insert(0,'scripts')
+          from gambling_psychforums import parse_topic_pages, source_id
+          from gambling_collect import clean_collected_draft, validate
+          report={'run_id':int(os.environ['GITHUB_RUN_ID']),'trigger_commit':os.environ['GITHUB_SHA'],'scope':'public archive samples only, US candidate forums, no Reddit','database_writes':False,'dailystrength':[],'psychforums':[],'errors':[]}
+          class ArchiveOnly(HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  if urlsplit(newurl).hostname != 'web.archive.org':
+                      raise ValueError('archive_redirect_outside_allowed_host')
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          opener=build_opener(ArchiveOnly())
+          def get(url):
+              if urlsplit(url).hostname!='web.archive.org': raise ValueError('non_archive_request')
+              with opener.open(Request(url,headers={'User-Agent':'GamblingCommunityCollector/2.0 (public archive sample audit)'}),timeout=25) as r:
+                  raw=r.read(4000001)
+                  if len(raw)>4000000: raise ValueError('response_cap')
+                  return raw,r.geturl()
+          def index(pattern,limit=1000,collapse=False):
+              params={'url':pattern,'from':'2010','to':'2025','output':'json','filter':'statuscode:200','fl':'timestamp,original','limit':str(limit)}
+              if collapse: params['collapse']='urlkey'
+              raw,_=get('https://web.archive.org/cdx/search/cdx?'+urlencode(params))
+              rows=json.loads(raw)
+              return [r for r in rows if isinstance(r,list) and len(r)==2 and re.fullmatch(r'\d{14}',r[0])]
+          def original_key(url):
+              p=urlsplit(url)
+              return ((p.hostname or '').removeprefix('www.'),p.path.rstrip('/'),p.query)
+          def archived_page(original,stamp):
+              raw,final=get('https://web.archive.org/web/'+stamp+'id_/'+original)
+              m=re.match(r'^/web/(\d{14})(?:id_)?/(https?://.+)$',urlsplit(final).path)
+              if not m: raise ValueError('archive_replay_identity_unverified')
+              actual=m[2]+('?' + urlsplit(final).query if urlsplit(final).query else '')
+              if original_key(actual)!=original_key(original): raise ValueError('archived_original_url_mismatch')
+              a=datetime.datetime.strptime(m[1],'%Y%m%d%H%M%S')
+              b=datetime.datetime.strptime(stamp,'%Y%m%d%H%M%S')
+              if abs((a-b).total_seconds())>7*86400: raise ValueError('snapshot_date_mismatch')
+              return raw
+          def err(e):
+              return {'error_type':type(e).__name__,'http_status':getattr(e,'code',None),'reason':str(e) if isinstance(e,ValueError) and re.fullmatch(r'[a-z0-9_]{1,100}',str(e)) else 'request_or_parse_failed'}
+          try:
+              rows=index('www.dailystrength.org/group/gambling-addiction-recovery/discussion/*',1000,True)
+              unique={}
+              for stamp,url in rows:
+                  if re.fullmatch(r'/group/gambling-addiction-recovery/discussion/[^/]+/?',urlsplit(url).path):
+                      unique.setdefault(original_key(url), (stamp,url))
+              report['dailystrength_candidate_paths']=len(unique)
+              # Spread the small sample across the available archive listing.
+              values=list(unique.values())
+              indices=sorted(set([0,len(values)//2,len(values)-1])) if values else []
+              for i in indices:
+                  stamp,url=values[i]
+                  row={'sample_number':i+1,'capture_year':stamp[:4],'full_thread_verified':False}
+                  try:
+                      raw=archived_page(url,stamp)
+                      doc=BeautifulSoup(raw,'html.parser')
+                      row['archive_response_bytes']=len(raw)
+                      row['headline_count']=len(doc.select('h1,h2'))
+                      row['body_shapes']=[]
+                      for sel in ['.discussion-body','.discussion-content','.post-body','.post-content','[itemprop="articleBody"]','article .entry-content','.discussion-description']:
+                          nodes=doc.select(sel)
+                          if nodes: row['body_shapes'].append({'selector':sel,'count':len(nodes),'text_lengths':[len(n.get_text(' ',strip=True)) for n in nodes[:5]]})
+                      row['reply_shapes']=[]
+                      for sel in ['.comment-body','.comment-content','.reply-body','.reply-content','[itemprop="comment"]','.comment-text']:
+                          nodes=doc.select(sel)
+                          if nodes: row['reply_shapes'].append({'selector':sel,'count':len(nodes),'nonempty':sum(bool(n.get_text(strip=True)) for n in nodes)})
+                      visible=' '.join(doc.stripped_strings)
+                      row['displayed_reply_counts']=sorted(set(int(n.replace(',','')) for n in re.findall(r'\b([0-9][0-9,]*)\s+(?:replies|comments)\b',visible,re.I)))[:20]
+                      row['pagination_links']=len(doc.select('a[rel="next"], .pagination a[href], .pager a[href]'))
+                      row['login_wall_signal']=bool(re.search(r'(?:log in|sign in|join dailystrength)\s+to\s+(?:view|read|see)',visible,re.I))
+                      row['status']='structure_observed_not_yet_validated' if row['body_shapes'] else 'body_not_verified'
+                  except Exception as e:
+                      row.update(err(e))
+                  report['dailystrength'].append(row)
+                  time.sleep(2)
+          except Exception as e: report['errors'].append({'stage':'dailystrength_index',**err(e)})
+          try:
+              sample='https://www.psychforums.com/lost-1k-today-for-the-last-time/topic224726.html'
+              rows=index(sample,100)
+              report['psychforums_known_topic_captures']=len(rows)
+              for stamp,url in sorted(rows,reverse=True)[:2]:
+                  row={'capture_year':stamp[:4],'full_thread_verified':False}
+                  try:
+                      def fetch(original):
+                          time.sleep(2)
+                          return archived_page(original,stamp)
+                      draft,meta=parse_topic_pages(source_id(sample),sample,archived_page(sample,stamp),fetch)
+                      clean_collected_draft(draft)
+                      count=validate(draft)
+                      row.update(pages=meta['pages'],source_replies=meta['source_total'],captured_replies=count,capped=meta['capped'],body_characters=len(draft['body']),full_thread_verified=(count==meta['source_total'] and not meta['capped']),status='parser_verified')
+                  except Exception as e: row.update(err(e))
+                  report['psychforums'].append(row)
+                  time.sleep(2)
+          except Exception as e: report['errors'].append({'stage':'psychforums_index',**err(e)})
+          report['verified_complete_threads']=sum(x['full_thread_verified'] for x in report['dailystrength']+report['psychforums'])
+          with open('us-archive-thread-recovery.json','w') as f: json.dump(report,f,indent=2)
+          print(json.dumps(report,indent=2))
+          raise SystemExit(0 if report['verified_complete_threads'] else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: us-archive-thread-recovery
+          path: us-archive-thread-recovery.json
+          retention-days: 3
+  report:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: us-archive-thread-recovery
+      - name: Record aggregate recovery result only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.probe.result }}
+        run: |
+          python - <<'PY'
+          import os,json,base64,urllib.request,urllib.error,pathlib
+          p=pathlib.Path('us-archive-thread-recovery.json')
+          report=json.loads(p.read_text()) if p.exists() else {}
+          report.update(run_id=int(os.environ['GITHUB_RUN_ID']),trigger_commit=os.environ['GITHUB_SHA'],job_result=os.environ['PROBE_RESULT'])
+          url='https://api.github.com/repos/119shenhao/gambling/contents/docs/US_ARCHIVE_THREAD_RECOVERY_LATEST.json'
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'gambling-archive-recovery'}
+          payload={'message':'ci: record historical thread recovery metrics only','branch':'dev','content':base64.b64encode((json.dumps(report,indent=2)+'\n').encode()).decode()}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url+'?ref=dev',headers=headers),timeout=20) as r: payload['sha']=json.load(r)['sha']
+          except urllib.error.HTTPError as e:
+              if e.code!=404: raise
+          with urllib.request.urlopen(urllib.request.Request(url,headers=headers,data=json.dumps(payload).encode(),method='PUT'),timeout=20) as r: print('report status',r.status)
+          PY
