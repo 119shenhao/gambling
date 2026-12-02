@@ -1,8 +1,11 @@
 {
-  "request_id": "gambling_20261202_psychforums_readonly_recheck_v1",
-  "mode": "inspect",
+  "request_id": "gambling_20261202_150058_collect",
+  "mode": "collect",
   "sites": [
-    "psychforums"
+    "gamcare",
+    "gluecksspielsucht",
+    "gafa",
+    "joueursinfoservice"
   ],
   "candidates": {},
   "limit": 2
