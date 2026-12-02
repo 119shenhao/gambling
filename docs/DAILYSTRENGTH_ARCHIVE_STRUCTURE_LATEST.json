@@ -1,0 +1,1437 @@
+{
+  "run_id": 46827600906,
+  "trigger_commit": "c348cda19e375a202c8cb99268efec2981085460",
+  "scope": "public archived DailyStrength HTML metadata only",
+  "user_confirmed_full_post_and_reply_reuse_permission": true,
+  "database_writes": false,
+  "samples": [
+    {
+      "sample_number": 1,
+      "year": "2021",
+      "complete_thread_verified": false,
+      "bytes": 45531,
+      "actual_capture_year": "2021",
+      "paragraph_count": 2,
+      "article_count": 0,
+      "structural_classes": [
+        {
+          "class": "discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 9156
+        },
+        {
+          "class": "right-sidebar-layout__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 9156
+        },
+        {
+          "class": "group-discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 8462
+        },
+        {
+          "class": "comments",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5743
+        },
+        {
+          "class": "group-discussion-container__post",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 2718
+        },
+        {
+          "class": "posts__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 2678
+        },
+        {
+          "class": "comments__item",
+          "nodes": 11,
+          "nonempty": 11,
+          "max_chars": 1616
+        },
+        {
+          "class": "comments__text-block",
+          "nodes": 11,
+          "nonempty": 11,
+          "max_chars": 1616
+        },
+        {
+          "class": "comments__comment",
+          "nodes": 11,
+          "nonempty": 11,
+          "max_chars": 1616
+        },
+        {
+          "class": "comments__comment-text",
+          "nodes": 11,
+          "nonempty": 11,
+          "max_chars": 1592
+        },
+        {
+          "class": "posts-interested-in",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 693
+        },
+        {
+          "class": "hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-breadcrumb__discussion",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 66
+        },
+        {
+          "class": "posts__byline",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 59
+        },
+        {
+          "class": "newsfeed__last-reply",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 36
+        },
+        {
+          "class": "right-sidebar-layout__content-header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "posts-interested-in__header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "group-breadcrumb__discussion-title",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 26
+        },
+        {
+          "class": "newsfeed__posted-by",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 22
+        },
+        {
+          "class": "comment__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 21
+        },
+        {
+          "class": "journal__btns",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 18
+        },
+        {
+          "class": "group-hero__discussion-count",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 11
+        },
+        {
+          "class": "navbar__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5
+        },
+        {
+          "class": "report-dropdown__comments",
+          "nodes": 11,
+          "nonempty": 0,
+          "max_chars": 0
+        },
+        {
+          "class": "content_module",
+          "nodes": 1,
+          "nonempty": 0,
+          "max_chars": 0
+        }
+      ],
+      "structured_data_types": [
+        "Organization"
+      ],
+      "embedded_json_key_counts": {},
+      "visible_chars": 9307,
+      "long_paragraphs": 0,
+      "displayed_reply_counts": [],
+      "login_signal": false,
+      "archive_error_signal": false,
+      "pagination_links": 0,
+      "status": "structure_only_not_verified"
+    },
+    {
+      "sample_number": 56,
+      "year": "2021",
+      "complete_thread_verified": false,
+      "bytes": 28479,
+      "actual_capture_year": "2021",
+      "paragraph_count": 2,
+      "article_count": 0,
+      "structural_classes": [
+        {
+          "class": "discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 1182
+        },
+        {
+          "class": "right-sidebar-layout__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 1182
+        },
+        {
+          "class": "posts-interested-in",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 852
+        },
+        {
+          "class": "hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 329
+        },
+        {
+          "class": "group-discussion-container__post",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 187
+        },
+        {
+          "class": "posts__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 145
+        },
+        {
+          "class": "comments",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 141
+        },
+        {
+          "class": "comments__item",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 119
+        },
+        {
+          "class": "comments__text-block",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 119
+        },
+        {
+          "class": "comments__comment",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 119
+        },
+        {
+          "class": "comments__comment-text",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 95
+        },
+        {
+          "class": "group-breadcrumb__discussion",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 66
+        },
+        {
+          "class": "posts__byline",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 56
+        },
+        {
+          "class": "newsfeed__last-reply",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 33
+        },
+        {
+          "class": "right-sidebar-layout__content-header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "posts-interested-in__header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "newsfeed__posted-by",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 22
+        },
+        {
+          "class": "comment__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 21
+        },
+        {
+          "class": "journal__btns",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 17
+        },
+        {
+          "class": "group-hero__discussion-count",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 11
+        },
+        {
+          "class": "navbar__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5
+        },
+        {
+          "class": "group-breadcrumb__discussion-title",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5
+        },
+        {
+          "class": "report-dropdown__comments",
+          "nodes": 1,
+          "nonempty": 0,
+          "max_chars": 0
+        },
+        {
+          "class": "content_module",
+          "nodes": 1,
+          "nonempty": 0,
+          "max_chars": 0
+        }
+      ],
+      "structured_data_types": [
+        "Organization"
+      ],
+      "embedded_json_key_counts": {},
+      "visible_chars": 1312,
+      "long_paragraphs": 0,
+      "displayed_reply_counts": [],
+      "login_signal": false,
+      "archive_error_signal": false,
+      "pagination_links": 0,
+      "status": "structure_only_not_verified"
+    },
+    {
+      "sample_number": 111,
+      "year": "2021",
+      "complete_thread_verified": false,
+      "bytes": 39212,
+      "actual_capture_year": "2021",
+      "paragraph_count": 2,
+      "article_count": 0,
+      "structural_classes": [
+        {
+          "class": "discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5007
+        },
+        {
+          "class": "right-sidebar-layout__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5007
+        },
+        {
+          "class": "group-discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 4045
+        },
+        {
+          "class": "comments",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 3531
+        },
+        {
+          "class": "posts-interested-in",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 961
+        },
+        {
+          "class": "comments__item",
+          "nodes": 9,
+          "nonempty": 9,
+          "max_chars": 659
+        },
+        {
+          "class": "comments__text-block",
+          "nodes": 9,
+          "nonempty": 9,
+          "max_chars": 659
+        },
+        {
+          "class": "comments__comment",
+          "nodes": 9,
+          "nonempty": 9,
+          "max_chars": 659
+        },
+        {
+          "class": "comments__comment-text",
+          "nodes": 9,
+          "nonempty": 9,
+          "max_chars": 635
+        },
+        {
+          "class": "group-discussion-container__post",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 513
+        },
+        {
+          "class": "posts__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 471
+        },
+        {
+          "class": "hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-breadcrumb__discussion",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 66
+        },
+        {
+          "class": "posts__byline",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 53
+        },
+        {
+          "class": "newsfeed__last-reply",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 33
+        },
+        {
+          "class": "right-sidebar-layout__content-header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "posts-interested-in__header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "comment__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 21
+        },
+        {
+          "class": "newsfeed__posted-by",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 19
+        },
+        {
+          "class": "journal__btns",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 17
+        },
+        {
+          "class": "group-hero__discussion-count",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 11
+        },
+        {
+          "class": "group-breadcrumb__discussion-title",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 6
+        },
+        {
+          "class": "navbar__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5
+        },
+        {
+          "class": "report-dropdown__comments",
+          "nodes": 9,
+          "nonempty": 0,
+          "max_chars": 0
+        },
+        {
+          "class": "content_module",
+          "nodes": 1,
+          "nonempty": 0,
+          "max_chars": 0
+        }
+      ],
+      "structured_data_types": [
+        "Organization"
+      ],
+      "embedded_json_key_counts": {},
+      "visible_chars": 5138,
+      "long_paragraphs": 0,
+      "displayed_reply_counts": [],
+      "login_signal": false,
+      "archive_error_signal": false,
+      "pagination_links": 0,
+      "status": "structure_only_not_verified"
+    },
+    {
+      "sample_number": 167,
+      "year": "2019",
+      "complete_thread_verified": false,
+      "bytes": 51101,
+      "actual_capture_year": "2019",
+      "paragraph_count": 2,
+      "article_count": 0,
+      "structural_classes": [
+        {
+          "class": "discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 10018
+        },
+        {
+          "class": "right-sidebar-layout__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 10018
+        },
+        {
+          "class": "group-discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 8965
+        },
+        {
+          "class": "comments",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 7928
+        },
+        {
+          "class": "comments__item",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 1580
+        },
+        {
+          "class": "comments__text-block",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 1580
+        },
+        {
+          "class": "comments__comment",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 1580
+        },
+        {
+          "class": "comments__comment-text",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 1556
+        },
+        {
+          "class": "posts-interested-in",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 1052
+        },
+        {
+          "class": "group-discussion-container__post",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 1036
+        },
+        {
+          "class": "posts__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 993
+        },
+        {
+          "class": "hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-breadcrumb__discussion",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 66
+        },
+        {
+          "class": "posts__byline",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 61
+        },
+        {
+          "class": "group-breadcrumb__discussion-title",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 49
+        },
+        {
+          "class": "newsfeed__last-reply",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 34
+        },
+        {
+          "class": "right-sidebar-layout__content-header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "posts-interested-in__header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "newsfeed__posted-by",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 26
+        },
+        {
+          "class": "comment__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 21
+        },
+        {
+          "class": "journal__btns",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 18
+        },
+        {
+          "class": "group-hero__discussion-count",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 11
+        },
+        {
+          "class": "navbar__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5
+        },
+        {
+          "class": "report-dropdown__comments",
+          "nodes": 15,
+          "nonempty": 0,
+          "max_chars": 0
+        },
+        {
+          "class": "content_module",
+          "nodes": 1,
+          "nonempty": 0,
+          "max_chars": 0
+        }
+      ],
+      "structured_data_types": [
+        "Organization"
+      ],
+      "embedded_json_key_counts": {},
+      "visible_chars": 10192,
+      "long_paragraphs": 0,
+      "displayed_reply_counts": [],
+      "login_signal": false,
+      "archive_error_signal": false,
+      "pagination_links": 0,
+      "status": "structure_only_not_verified"
+    },
+    {
+      "sample_number": 167,
+      "year": "2020",
+      "complete_thread_verified": false,
+      "bytes": 50344,
+      "actual_capture_year": "2020",
+      "paragraph_count": 2,
+      "article_count": 0,
+      "structural_classes": [
+        {
+          "class": "discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 9930
+        },
+        {
+          "class": "right-sidebar-layout__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 9930
+        },
+        {
+          "class": "group-discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 8965
+        },
+        {
+          "class": "comments",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 7928
+        },
+        {
+          "class": "comments__item",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 1580
+        },
+        {
+          "class": "comments__text-block",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 1580
+        },
+        {
+          "class": "comments__comment",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 1580
+        },
+        {
+          "class": "comments__comment-text",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 1556
+        },
+        {
+          "class": "group-discussion-container__post",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 1036
+        },
+        {
+          "class": "posts__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 993
+        },
+        {
+          "class": "posts-interested-in",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 964
+        },
+        {
+          "class": "hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-breadcrumb__discussion",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 66
+        },
+        {
+          "class": "posts__byline",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 59
+        },
+        {
+          "class": "group-breadcrumb__discussion-title",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 49
+        },
+        {
+          "class": "newsfeed__last-reply",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 37
+        },
+        {
+          "class": "right-sidebar-layout__content-header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "posts-interested-in__header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "comment__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 21
+        },
+        {
+          "class": "newsfeed__posted-by",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 21
+        },
+        {
+          "class": "journal__btns",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 18
+        },
+        {
+          "class": "group-hero__discussion-count",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 11
+        },
+        {
+          "class": "navbar__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5
+        },
+        {
+          "class": "report-dropdown__comments",
+          "nodes": 15,
+          "nonempty": 0,
+          "max_chars": 0
+        },
+        {
+          "class": "content_module",
+          "nodes": 1,
+          "nonempty": 0,
+          "max_chars": 0
+        }
+      ],
+      "structured_data_types": [
+        "Organization"
+      ],
+      "embedded_json_key_counts": {},
+      "visible_chars": 10104,
+      "long_paragraphs": 0,
+      "displayed_reply_counts": [],
+      "login_signal": false,
+      "archive_error_signal": false,
+      "pagination_links": 0,
+      "status": "structure_only_not_verified"
+    },
+    {
+      "sample_number": 222,
+      "year": "2021",
+      "complete_thread_verified": false,
+      "bytes": 48638,
+      "actual_capture_year": "2021",
+      "paragraph_count": 2,
+      "article_count": 0,
+      "structural_classes": [
+        {
+          "class": "discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 7649
+        },
+        {
+          "class": "right-sidebar-layout__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 7649
+        },
+        {
+          "class": "group-discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 6960
+        },
+        {
+          "class": "comments",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5952
+        },
+        {
+          "class": "group-discussion-container__post",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 992
+        },
+        {
+          "class": "posts__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 952
+        },
+        {
+          "class": "posts-interested-in",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 688
+        },
+        {
+          "class": "comments__item",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 672
+        },
+        {
+          "class": "comments__text-block",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 672
+        },
+        {
+          "class": "comments__comment",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 672
+        },
+        {
+          "class": "comments__comment-text",
+          "nodes": 15,
+          "nonempty": 15,
+          "max_chars": 654
+        },
+        {
+          "class": "hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-breadcrumb__discussion",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 66
+        },
+        {
+          "class": "posts__byline",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 59
+        },
+        {
+          "class": "newsfeed__last-reply",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 36
+        },
+        {
+          "class": "right-sidebar-layout__content-header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "posts-interested-in__header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "newsfeed__posted-by",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 22
+        },
+        {
+          "class": "comment__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 21
+        },
+        {
+          "class": "journal__btns",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 18
+        },
+        {
+          "class": "group-hero__discussion-count",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 11
+        },
+        {
+          "class": "group-breadcrumb__discussion-title",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 6
+        },
+        {
+          "class": "navbar__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5
+        },
+        {
+          "class": "report-dropdown__comments",
+          "nodes": 15,
+          "nonempty": 0,
+          "max_chars": 0
+        },
+        {
+          "class": "content_module",
+          "nodes": 1,
+          "nonempty": 0,
+          "max_chars": 0
+        }
+      ],
+      "structured_data_types": [
+        "Organization"
+      ],
+      "embedded_json_key_counts": {},
+      "visible_chars": 7765,
+      "long_paragraphs": 0,
+      "displayed_reply_counts": [],
+      "login_signal": false,
+      "archive_error_signal": false,
+      "pagination_links": 0,
+      "status": "structure_only_not_verified"
+    },
+    {
+      "sample_number": 277,
+      "year": "2019",
+      "complete_thread_verified": false,
+      "bytes": 51537,
+      "actual_capture_year": "2019",
+      "paragraph_count": 2,
+      "article_count": 0,
+      "structural_classes": [
+        {
+          "class": "discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 13455
+        },
+        {
+          "class": "right-sidebar-layout__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 13455
+        },
+        {
+          "class": "group-discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 12738
+        },
+        {
+          "class": "comments",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 10925
+        },
+        {
+          "class": "comments__item",
+          "nodes": 13,
+          "nonempty": 13,
+          "max_chars": 3849
+        },
+        {
+          "class": "comments__text-block",
+          "nodes": 13,
+          "nonempty": 13,
+          "max_chars": 3849
+        },
+        {
+          "class": "comments__comment",
+          "nodes": 13,
+          "nonempty": 13,
+          "max_chars": 3849
+        },
+        {
+          "class": "comments__comment-text",
+          "nodes": 13,
+          "nonempty": 13,
+          "max_chars": 3829
+        },
+        {
+          "class": "group-discussion-container__post",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 1812
+        },
+        {
+          "class": "posts__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 1769
+        },
+        {
+          "class": "posts-interested-in",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 716
+        },
+        {
+          "class": "hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-breadcrumb__discussion",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 66
+        },
+        {
+          "class": "posts__byline",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 59
+        },
+        {
+          "class": "newsfeed__last-reply",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 35
+        },
+        {
+          "class": "right-sidebar-layout__content-header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "posts-interested-in__header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "group-breadcrumb__discussion-title",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 24
+        },
+        {
+          "class": "newsfeed__posted-by",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 23
+        },
+        {
+          "class": "comment__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 21
+        },
+        {
+          "class": "journal__btns",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 18
+        },
+        {
+          "class": "group-hero__discussion-count",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 11
+        },
+        {
+          "class": "navbar__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5
+        },
+        {
+          "class": "report-dropdown__comments",
+          "nodes": 13,
+          "nonempty": 0,
+          "max_chars": 0
+        },
+        {
+          "class": "content_module",
+          "nodes": 1,
+          "nonempty": 0,
+          "max_chars": 0
+        }
+      ],
+      "structured_data_types": [
+        "Organization"
+      ],
+      "embedded_json_key_counts": {},
+      "visible_chars": 13604,
+      "long_paragraphs": 0,
+      "displayed_reply_counts": [],
+      "login_signal": false,
+      "archive_error_signal": false,
+      "pagination_links": 0,
+      "status": "structure_only_not_verified"
+    },
+    {
+      "sample_number": 277,
+      "year": "2021",
+      "complete_thread_verified": false,
+      "bytes": 51682,
+      "actual_capture_year": "2021",
+      "paragraph_count": 2,
+      "article_count": 0,
+      "structural_classes": [
+        {
+          "class": "discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 13591
+        },
+        {
+          "class": "right-sidebar-layout__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 13591
+        },
+        {
+          "class": "group-discussion-container",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 12738
+        },
+        {
+          "class": "comments",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 10925
+        },
+        {
+          "class": "comments__item",
+          "nodes": 13,
+          "nonempty": 13,
+          "max_chars": 3849
+        },
+        {
+          "class": "comments__text-block",
+          "nodes": 13,
+          "nonempty": 13,
+          "max_chars": 3849
+        },
+        {
+          "class": "comments__comment",
+          "nodes": 13,
+          "nonempty": 13,
+          "max_chars": 3849
+        },
+        {
+          "class": "comments__comment-text",
+          "nodes": 13,
+          "nonempty": 13,
+          "max_chars": 3829
+        },
+        {
+          "class": "group-discussion-container__post",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 1812
+        },
+        {
+          "class": "posts__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 1769
+        },
+        {
+          "class": "posts-interested-in",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 852
+        },
+        {
+          "class": "hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-hero__content",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 456
+        },
+        {
+          "class": "group-breadcrumb__discussion",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 66
+        },
+        {
+          "class": "posts__byline",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 56
+        },
+        {
+          "class": "newsfeed__last-reply",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 33
+        },
+        {
+          "class": "right-sidebar-layout__content-header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "posts-interested-in__header",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 30
+        },
+        {
+          "class": "group-breadcrumb__discussion-title",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 24
+        },
+        {
+          "class": "newsfeed__posted-by",
+          "nodes": 2,
+          "nonempty": 2,
+          "max_chars": 22
+        },
+        {
+          "class": "comment__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 21
+        },
+        {
+          "class": "journal__btns",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 18
+        },
+        {
+          "class": "group-hero__discussion-count",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 11
+        },
+        {
+          "class": "navbar__login",
+          "nodes": 1,
+          "nonempty": 1,
+          "max_chars": 5
+        },
+        {
+          "class": "report-dropdown__comments",
+          "nodes": 13,
+          "nonempty": 0,
+          "max_chars": 0
+        },
+        {
+          "class": "content_module",
+          "nodes": 1,
+          "nonempty": 0,
+          "max_chars": 0
+        }
+      ],
+      "structured_data_types": [
+        "Organization"
+      ],
+      "embedded_json_key_counts": {},
+      "visible_chars": 13740,
+      "long_paragraphs": 0,
+      "displayed_reply_counts": [],
+      "login_signal": false,
+      "archive_error_signal": false,
+      "pagination_links": 0,
+      "status": "structure_only_not_verified"
+    }
+  ],
+  "errors": [],
+  "complete_threads_verified": 0,
+  "unique_paths": 277,
+  "job_result": "success"
+}
