@@ -1,0 +1,124 @@
+name: MNAPG public story read-only probe
+on:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/mnapg-readonly-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.repository == '119shenhao/gambling'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - name: Read public listings and verify story boundaries
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, re, time, os, hashlib
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlsplit, urljoin
+          from bs4 import BeautifulSoup
+          root = 'https://mnapg.org/gambling-addiction/gambling-stories/'
+          report = {'run_id': int(os.environ['GITHUB_RUN_ID']), 'trigger_commit': os.environ['GITHUB_SHA'], 'listings': [], 'stories': [], 'errors': [], 'database_writes': False}
+          def get(url):
+              req = Request(url, headers={'User-Agent':'GamblingCommunityCollector/2.0 (public pages)', 'Accept':'text/html'})
+              with urlopen(req, timeout=20) as r:
+                  assert urlsplit(r.geturl()).hostname == 'mnapg.org', 'unexpected_host'
+                  assert r.status == 200, 'non_200'
+                  raw = r.read(4000001)
+                  assert len(raw) < 4000001, 'response_too_large'
+                  return BeautifulSoup(raw, 'html.parser')
+          def paths(doc, url):
+              found = {}
+              for a in doc.select('a[href]'):
+                  target = urljoin(url,a['href'])
+                  p = urlsplit(target)
+                  if p.hostname == 'mnapg.org' and re.fullmatch(r'/in-their-own-words-[a-z0-9-]+/?',p.path):
+                      found[p.path.rstrip('/')] = 'https://mnapg.org'+p.path.rstrip('/')+'/'
+              return found
+          found = {}
+          for page in [root, root+'?et_blog=&paged=2']:
+              try:
+                  doc = get(page)
+                  entries = paths(doc,page)
+                  assert entries, 'no_story_links'
+                  fresh = set(entries)-set(found)
+                  assert fresh, 'pagination_no_new_stories'
+                  found.update(entries)
+                  report['listings'].append({'url':page,'status':200,'stories':len(entries),'new_unique':len(fresh)})
+              except Exception as e:
+                  report['errors'].append({'stage':'listing','type':type(e).__name__,'reason':str(e)[:180]})
+              time.sleep(1)
+          for path,url in list(found.items())[:6]:
+              try:
+                  doc = get(url)
+                  canonical = doc.select_one('link[rel=canonical][href]')
+                  assert canonical and urlsplit(canonical['href']).path.rstrip('/') == path, 'canonical_mismatch'
+                  headline = doc.select_one('h1.entry-title, article h1, main h1, h1')
+                  assert headline and headline.get_text(strip=True), 'missing_title'
+                  selectors = ['article .entry-content','article .et_pb_post_content','.et_pb_post_content','article .post-content','.entry-content']
+                  body = None
+                  chosen = None
+                  for sel in selectors:
+                      nodes = [n for n in doc.select(sel) if len(n.select('p')) >= 3]
+                      if len(nodes)==1:
+                          body,chosen=nodes[0],sel
+                          break
+                  assert body is not None, 'ambiguous_or_missing_body'
+                  paragraphs = [p.get_text(' ',strip=True) for p in body.select('p') if p.get_text(strip=True) and not p.find_parent(['aside','nav','footer','blockquote'])]
+                  assert len(paragraphs)>=3 and sum(map(len,paragraphs))>=300, 'short_body'
+                  assert re.search(r'gambl|casino|betting', ' '.join(paragraphs),re.I), 'not_gambling_story'
+                  public_comments = len(doc.select('#comments li.comment, .comment-list li.comment, .commentlist li.comment'))
+                  comment_signal = bool(doc.select_one('#respond, #comments, .commentlist, .comment-list, form.comment-form'))
+                  assert not comment_signal, 'comment_section_requires_separate_verification'
+                  report['stories'].append({'url':url,'status':200,'paragraphs':len(paragraphs),'characters':sum(map(len,paragraphs)),'body_selector':chosen,'public_comments':public_comments,'comment_section_detected':comment_signal,'body_sha256':hashlib.sha256('\n\n'.join(paragraphs).encode()).hexdigest()})
+              except Exception as e:
+                  report['errors'].append({'stage':'story','url':url,'type':type(e).__name__,'reason':str(e)[:180]})
+              time.sleep(1)
+          report['pass'] = len(report['listings'])==2 and len(report['stories'])>=2 and not report['errors']
+          with open('mnapg-probe.json','w') as f: json.dump(report,f,indent=2)
+          print(json.dumps(report,indent=2))
+          raise SystemExit(0 if report['pass'] else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mnapg-probe
+          path: mnapg-probe.json
+          retention-days: 3
+  report:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mnapg-probe
+      - name: Publish sanitized diagnostic result only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.probe.result }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,json,base64,urllib.request,urllib.error,pathlib
+          p=pathlib.Path('mnapg-probe.json')
+          report=json.loads(p.read_text()) if p.exists() else {}
+          report.update(run_id=int(os.environ['GITHUB_RUN_ID']),trigger_commit=os.environ['GITHUB_SHA'],job_result=os.environ['PROBE_RESULT'])
+          url='https://api.github.com/repos/119shenhao/gambling/contents/docs/MNAPG_PROBE_LATEST.json'
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'mnapg-probe'}
+          payload={'message':'ci: record MNAPG read-only probe result','branch':'dev','content':base64.b64encode((json.dumps(report,indent=2)+'\n').encode()).decode()}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url+'?ref=dev',headers=headers),timeout=20) as r: payload['sha']=json.load(r)['sha']
+          except urllib.error.HTTPError as e:
+              if e.code!=404: raise
+          with urllib.request.urlopen(urllib.request.Request(url,headers=headers,data=json.dumps(payload).encode(),method='PUT'),timeout=20) as r: print('report status',r.status)
+          PY
