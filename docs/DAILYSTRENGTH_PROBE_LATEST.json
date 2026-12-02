@@ -1,0 +1,25 @@
+{
+  "run_id": 46824649064,
+  "trigger_commit": "05053e8037210e726d4d770bba111aa095ca7b9a",
+  "listings": [
+    {
+      "url": "https://www.dailystrength.org/group/gambling-addiction-recovery",
+      "http": 200,
+      "topic_links": 0,
+      "final_path": "/group/gambling-addiction-recovery",
+      "new_unique": 0
+    }
+  ],
+  "topics": [],
+  "errors": [
+    {
+      "stage": "listing",
+      "type": "HTTPError",
+      "reason": "HTTP Error 404: Not Found"
+    }
+  ],
+  "database_writes": false,
+  "discovered_topics": 0,
+  "status": "public_full_text_not_verified",
+  "job_result": "failure"
+}
