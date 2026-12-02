@@ -54,7 +54,7 @@ def de_page(url, html):
     topic, offset = de_ref(url)
     doc = BeautifulSoup(html, "html.parser")
     posts = []
-    for node in doc.select("div.post[id^=msg_]"):
+    for node in doc.select("div.post[id^=msg_], div.post div.inner[id^=msg_]"):
         m = re.fullmatch(r"msg_(\d+)", node.get("id", ""))
         require(m and node.get_text(strip=True), "invalid_post")
         posts.append((m[1], node.get_text("\n", strip=True)))
@@ -133,7 +133,7 @@ def self_test():
     a = f"https://{DE}/forum/index.php?topic=12.0"
     b = f"https://{DE}/forum/index.php/topic,12.2.html"
     html1 = '<div class="post" id="msg_1">Example opening</div><div class="post" id="msg_2">Reply</div><div class="pagelinks"><a href="'+b+'">2</a></div>'
-    html2 = '<div class="post" id="msg_3">Another reply</div>'
+    html2 = '<div class="post"><div class="inner" id="msg_3">Another reply</div></div>'
     result = de_thread(a, {a: html1,b: html2}.__getitem__)
     require(result["replies"] == 2 and result["pages"] == 2, "fixture_failed")
     try:
