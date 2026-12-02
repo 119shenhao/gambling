@@ -537,3 +537,9 @@
 ## 2026-11-27 用户确认恢复原 UTC 统计
 - 用户取消北京时间统计，恢复原 14 列每日 UTC 表、7/30 天范围及原汇总查询；不再读取额外北京时间汇总、不在后台额外检查 schema。
 - 0021 仅停用三个重复写入触发器，保留旧派生表作为不读不写的静态快照，避免滚动部署时旧 Worker 查询失败。原 UTC 汇总、帖子、回复、流量、来源和采集修复不变。
+
+
+## 2026-12-03 DEV: D1 write amplification reduction
+- Coalesce ordinary invalidations for brand-new, never-published topic projections only when no lease, reserved key, or retry exists. Preserve all feed invalidations, published/leased versions, and high-priority withdrawals. Add migration 0022 and isolated SQLite coverage for 500 repeated invalidations and safety fences.
+- Skip translation job leases for fully exhausted/blocked Azure budgets when no alternate-scope cached translation exists; leave the atomic reservation, language verification, and provider/financial guards unchanged. Full-topic teaser uses one guarded upsert, and identical teasers retain their keys rather than rewriting. Added contract assertions.
+- No production deployment, production D1 write, source count, scheduling, or sync changes. Actual account-wide D1 savings require Cloudflare per-database metrics; DEV CI and deployment must be verified separately.

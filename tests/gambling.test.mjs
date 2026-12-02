@@ -551,3 +551,60 @@ test('UTC rollback removes duplicate writes without touching provenance or origi
   assert.equal(db.prepare('SELECT count(*) n FROM content_origins').get().n,2);
  }finally{db.close();}
 });
+
+test('new unpublished topic invalidations coalesce without weakening published or reserved cache fences',async()=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const db=new DatabaseSync(':memory:');
+ try{
+  db.exec(`CREATE TABLE topics(id TEXT PRIMARY KEY,status TEXT);
+   CREATE TABLE comments(id TEXT,topic_id TEXT,status TEXT);
+   CREATE TABLE topic_terms(topic_id TEXT,term_id TEXT);
+   CREATE TABLE users(id TEXT);
+   CREATE TABLE taxonomy_terms(id TEXT);
+  `);
+  // Extract the real base table/view and demand schema; keep this fixture
+  // independent of unrelated application migrations.
+  const base=read('migrations/v1/0008_public_projection.sql');
+  db.exec(base.slice(base.indexOf('CREATE TABLE public_projection ('),base.indexOf('CREATE TRIGGER public_projection_invalidate_write')));
+  const demand=read('migrations/v1/0011_public_projection_demand.sql');
+  db.exec(demand.slice(demand.indexOf('CREATE TABLE public_projection_demand'),demand.indexOf('-- A title edit')));
+  const old=read('migrations/v1/0010_public_projection_operational_limits.sql');
+  db.exec(old.slice(old.indexOf('CREATE TRIGGER public_projection_invalidate_write'),old.indexOf('-- Repeated progress')));
+  db.exec(read('migrations/v1/0022_coalesce_new_topic_projection.sql'));
+  const invalid=db.prepare("INSERT INTO public_projection_invalidate VALUES(?,?,?)");
+  const get=(scope,target)=>db.prepare("SELECT * FROM public_projection WHERE scope=? AND target=?").get(scope,target);
+  invalid.run('topic','new',1);
+  const initial=get('topic','new');
+  for(let i=0;i<500;i++)invalid.run('topic','new',1);
+  assert.equal(get('topic','new').version,initial.version);
+  invalid.run('topic','new',2);
+  assert.equal(get('topic','new').version,initial.version+1);
+  for(const [key,sql] of [
+   ['published',"published_version=1"],
+   ['reserved',"last_object=1"],
+   ['lease',"lease='active',lease_until=unixepoch()+90"],
+   ['retry',"attempts=1,last_error='test'"],
+   ['done',"state='done'"]
+  ]){
+   invalid.run('topic',key,1);
+   db.exec("UPDATE public_projection SET "+sql+" WHERE target='"+key+"'");
+   invalid.run('topic',key,1);
+   assert.equal(get('topic',key).version,2,key);
+  }
+  invalid.run('topic','demand',1);
+  db.exec("INSERT INTO public_projection_demand(scope,target,object_index,reserved) VALUES('topic','demand',1,1)");
+  invalid.run('topic','demand',1);
+  assert.equal(get('topic','demand').version,2);
+  invalid.run('feed','latest',1);invalid.run('feed','latest',1);
+  assert.equal(get('feed','latest').version,2);
+ }finally{db.close();}
+});
+test('translation budget preflight precedes lease and full teaser uses a guarded single upsert',()=>{
+ const s=read('src/translation.ts');
+ assert.ok(s.indexOf('const available=await one(db,')<s.indexOf('const lock=await one(db,'));
+ assert.match(s,/if\(!alternate\)return result\('translation_quota_reached'\)/);
+ assert.match(s,/ON CONFLICT\(topic_id,locale,scope\) DO UPDATE SET/);
+ assert.match(s,/topic_translations\.source_version=excluded\.source_version/);
+ assert.match(s,/topic_translations\.body_text IS NOT excluded\.body_text/);
+ assert.match(s,/const reservation=await one\(db,/);
+});
