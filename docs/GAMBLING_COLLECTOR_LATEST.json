@@ -1,54 +1,751 @@
 {
-  "collector_job_result": "failure",
+  "collector_job_result": "success",
   "events": [
     {
-      "configured_sources": 13,
-      "event": "readiness",
-      "importable_sources": 9,
-      "preview": true
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "stuart-little-1999-starring-michael-j-fox"
     },
     {
-      "event": "listing_unavailable",
-      "reason": "network_error_or_timeout",
-      "site": "psychforums"
+      "board": "family-friends",
+      "candidates": 7,
+      "event": "listing_checked",
+      "page": 2,
+      "site": "gamcare"
     },
     {
-      "event": "site_error",
-      "reason": "network_error_or_timeout",
-      "site": "psychforums"
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "trying-to-hold-a-marriage-together-after-another-relapse"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "i-feel-so-alone-3"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "doing-it-solo"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "pagination_required_but_unavailable",
+      "site": "gamcare",
+      "source_id": "pokemon-trading"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "pagination_required_but_unavailable",
+      "site": "gamcare",
+      "source_id": "hes-doing-it-again-i-think"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "should-i-leavw-my-gambling-boyfriend"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "should-i-leavw-my-gambling-boyfriend-2"
+    },
+    {
+      "board": "overcoming-problem-gambling",
+      "candidates": 9,
+      "event": "listing_checked",
+      "page": 2,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "quote-8"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "humiliating"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "looking-for-advice-6"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "pagination_required_but_unavailable",
+      "site": "gamcare",
+      "source_id": "21-years-in-the-fight-adhd-and-the-truth-about-foolproof-bans"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "list-of-reasons-why-an-addict-gambles-and-some-suggestions"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "still-waiting-on-gamcare-counselling"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "still-waiting-on-gamcare-counselling-5"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "quote-of-the-day-9"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "join-the-guru-challenge"
+    },
+    {
+      "board": "new-members-intros-forum",
+      "candidates": 4,
+      "event": "listing_checked",
+      "page": 2,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "help-29"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "hello-everyone-5"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "day-1-50"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "first-day-9"
+    },
+    {
+      "board": "recovery-diaries",
+      "candidates": 8,
+      "event": "listing_checked",
+      "page": 2,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "april-fools"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "tinker-tailor-soldier-spy-1979-starring-alec-guiness"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "the-last-bath-2020-starring-anabella-moreira"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "dear-oh-dear-oh-dear-diary-number-53"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "cheese-chasers-1951-starring-mel-blanc"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "homeward-bound-the-incredible-journey-1993-starring-michael-j-fox"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "maybe-a-little-late"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "quotes-7"
+    },
+    {
+      "board": "family-friends",
+      "candidates": 7,
+      "event": "listing_checked",
+      "page": 3,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "sick-of-husbands-gambling-and-feel-really-depressed"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "dont-know-if-i-can-get-over-the-betrayal"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "what-do-i-do-3"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "hurt-2"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "reflection-3"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "relapse-and-ready-to-leave"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "what-has-worked-for-you-would-love-to-hear-from-affected-other"
+    },
+    {
+      "board": "overcoming-problem-gambling",
+      "candidates": 7,
+      "event": "listing_checked",
+      "page": 3,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "quote-of-the-day-7"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "another-day-another-quote"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "quote-of-the-day-6"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "when-gambling-becomes-a-real-problem"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "gambling-husband-2"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "how-to-get-the-money-to-get-myself-out-of-the-rut"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "quote-of-the-day-2"
+    },
+    {
+      "board": "new-members-intros-forum",
+      "candidates": 5,
+      "event": "listing_checked",
+      "page": 3,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "im-on-week-2-and-never-felt-this-good-in-years"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "any-suggest"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "struggling-to-breathe"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "failed-as-a-parent"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "has-anyone-been-to-the-gordon-moody-treatment-centre"
+    },
+    {
+      "board": "recovery-diaries",
+      "candidates": 8,
+      "event": "listing_checked",
+      "page": 3,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "quotes-6"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "trying-my-best-2"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "everything-everywhere-all-at-once-2022-starring-michelle-yeoh-2"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "clash-of-the-titans-2010-starring-sam-worth"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "christopher-robin-2018-starring-ewan-mcgregor"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "24-hours-to-live-2018-starring-ethan-hawke"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "addams-family-values-1993-starring-anjelica-huston"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "empty_post_or_reply",
+      "site": "gamcare",
+      "source_id": "gctid104132"
+    },
+    {
+      "board": "family-friends",
+      "candidates": 16,
+      "event": "listing_checked",
+      "page": 11,
+      "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "confronting-my-husband-and-what-happens-next"
+    },
+    {
+      "event": "imported",
+      "replies": 4,
+      "site": "gamcare",
+      "source_id": "how-can-i-help-my-wife",
+      "topic_id": "46334850-2615-4171-b4f5-8777f220c847"
+    },
+    {
+      "event": "imported",
+      "replies": 3,
+      "site": "gamcare",
+      "source_id": "what-next",
+      "topic_id": "992c85ac-13d0-42d8-856c-7e116af0c16c"
+    },
+    {
+      "board": "overcoming-problem-gambling",
+      "candidates": 16,
+      "event": "listing_checked",
+      "page": 11,
+      "site": "gamcare"
+    },
+    {
+      "event": "imported",
+      "replies": 3,
+      "site": "gamcare",
+      "source_id": "crypto-gambling",
+      "topic_id": "443e3f9f-2a5c-451c-a6e3-412e4c896fe4"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "ruining-my-life-with-gambling-feel-reaching-the-end"
+    },
+    {
+      "event": "imported",
+      "replies": 1,
+      "site": "gamcare",
+      "source_id": "and-family-very-diifficult-coping-just-mow",
+      "topic_id": "78a51512-0cda-441a-8c7b-e0f55477c3d3"
+    },
+    {
+      "board": "new-members-intros-forum",
+      "candidates": 15,
+      "event": "listing_checked",
+      "page": 11,
+      "site": "gamcare"
+    },
+    {
+      "event": "imported",
+      "replies": 5,
+      "site": "gamcare",
+      "source_id": "a-glimmer-of-hope-2",
+      "topic_id": "001365ee-b2ec-4577-b80a-91a1836c40e4"
+    },
+    {
+      "board": "recovery-diaries",
+      "candidates": 15,
+      "event": "listing_checked",
+      "page": 11,
+      "site": "gamcare"
+    },
+    {
+      "event": "imported",
+      "replies": 1,
+      "site": "gamcare",
+      "source_id": "big-mommas-house-2000-starring-martin-lawrence",
+      "topic_id": "79a17d62-641a-4db9-ae77-e789939a1aa0"
+    },
+    {
+      "event": "imported",
+      "replies": 6,
+      "site": "gamcare",
+      "source_id": "gambling-addiction-bankruptcy-and-me",
+      "topic_id": "8f1327fc-747e-4a0e-9ae5-acebc0e28d29"
+    },
+    {
+      "board": "family-friends",
+      "duplicates": 0,
+      "errors": 0,
+      "event": "board_summary",
+      "new_comments": 7,
+      "new_topics": 2,
+      "rejected": 24,
+      "site": "gamcare",
+      "target": 2
+    },
+    {
+      "board": "overcoming-problem-gambling",
+      "duplicates": 0,
+      "errors": 0,
+      "event": "board_summary",
+      "new_comments": 4,
+      "new_topics": 2,
+      "rejected": 27,
+      "site": "gamcare",
+      "target": 2
+    },
+    {
+      "board": "new-members-intros-forum",
+      "duplicates": 1,
+      "errors": 0,
+      "event": "board_summary",
+      "new_comments": 6,
+      "new_topics": 2,
+      "rejected": 15,
+      "site": "gamcare",
+      "target": 2
+    },
+    {
+      "board": "recovery-diaries",
+      "duplicates": 0,
+      "errors": 0,
+      "event": "board_summary",
+      "new_comments": 7,
+      "new_topics": 2,
+      "rejected": 31,
+      "site": "gamcare",
+      "target": 2
+    },
+    {
+      "duplicates": 1,
+      "errors": 0,
+      "event": "site_summary",
+      "new_comments": 24,
+      "new_topics": 8,
+      "rejected": 97,
+      "shortfall": 0,
+      "site": "gamcare",
+      "target": 8
+    },
+    {
+      "candidates": 19,
+      "event": "listing_checked",
+      "site": "gluecksspielsucht"
+    },
+    {
+      "candidates": 19,
+      "eligible": 19,
+      "event": "plan",
+      "excluded": 0,
+      "import_allowed": true,
+      "site": "gluecksspielsucht"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "other_error",
+      "site": "gluecksspielsucht",
+      "source_id": "5060"
+    },
+    {
+      "event": "imported",
+      "replies": 10,
+      "site": "gluecksspielsucht",
+      "source_id": "7490",
+      "topic_id": "c479834a-4d65-4021-b68e-6002098cfa65"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "other_error",
+      "site": "gluecksspielsucht",
+      "source_id": "7118"
+    },
+    {
+      "event": "imported",
+      "replies": 2,
+      "site": "gluecksspielsucht",
+      "source_id": "7504",
+      "topic_id": "b9aa72cd-0ffb-4c47-bd75-ac6a0702873f"
     },
     {
       "duplicates": 0,
-      "errors": 1,
-      "event": "run_summary",
+      "errors": 0,
+      "event": "site_summary",
+      "new_comments": 12,
+      "new_topics": 2,
+      "rejected": 2,
+      "shortfall": 0,
+      "site": "gluecksspielsucht",
+      "target": 2
+    },
+    {
+      "candidates": 2,
+      "event": "listing_checked",
+      "site": "gafa"
+    },
+    {
+      "candidates": 2,
+      "eligible": 2,
+      "event": "plan",
+      "excluded": 0,
+      "import_allowed": true,
+      "site": "gafa"
+    },
+    {
+      "event": "imported",
+      "replies": 0,
+      "site": "gafa",
+      "source_id": "5795",
+      "topic_id": "2dfa4323-f0a5-49d4-ab39-44533484c60d"
+    },
+    {
+      "event": "imported",
+      "replies": 0,
+      "site": "gafa",
+      "source_id": "5497",
+      "topic_id": "6fbb1323-c93e-46bf-a48e-f113a2a1a8e4"
+    },
+    {
+      "duplicates": 0,
+      "errors": 0,
+      "event": "site_summary",
       "new_comments": 0,
-      "new_topics": 0,
-      "ready_for_unattended_collect": true,
+      "new_topics": 2,
       "rejected": 0,
       "shortfall": 0,
-      "target": 0
+      "site": "gafa",
+      "target": 2
+    },
+    {
+      "candidates": 9,
+      "event": "listing_checked",
+      "site": "joueursinfoservice"
+    },
+    {
+      "candidates": 9,
+      "eligible": 9,
+      "event": "plan",
+      "excluded": 0,
+      "import_allowed": true,
+      "site": "joueursinfoservice"
+    },
+    {
+      "event": "imported",
+      "replies": 3,
+      "site": "joueursinfoservice",
+      "source_id": "Honte-Culpabilite-Regrets",
+      "topic_id": "3254a4f8-0ec1-41a8-9120-117cebedcc96"
+    },
+    {
+      "event": "imported",
+      "replies": 2,
+      "site": "joueursinfoservice",
+      "source_id": "Astuces-pour-gagner-au-poker2",
+      "topic_id": "1faf2b99-822d-45de-8e0f-da8e81f2b1e0"
+    },
+    {
+      "duplicates": 0,
+      "errors": 0,
+      "event": "site_summary",
+      "new_comments": 5,
+      "new_topics": 2,
+      "rejected": 0,
+      "shortfall": 0,
+      "site": "joueursinfoservice",
+      "target": 2
+    },
+    {
+      "duplicates": 1,
+      "errors": 0,
+      "event": "run_summary",
+      "new_comments": 41,
+      "new_topics": 14,
+      "ready_for_unattended_collect": true,
+      "rejected": 99,
+      "shortfall": 0,
+      "target": 14
     }
   ],
   "has_run_summary": true,
   "production_database_writes": false,
   "reason_counts": {
-    "network_error_or_timeout": 1
+    "empty_post_or_reply": 2,
+    "forum_total_posts_unavailable": 32,
+    "invalid_gambling_topic": 24,
+    "other_error": 2,
+    "pagination_required_but_unavailable": 3,
+    "personal_identifier_in_public_content": 35,
+    "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 46822648738,
+  "run_id": 46829253059,
   "run_summary": {
-    "duplicates": 0,
-    "errors": 1,
+    "duplicates": 1,
+    "errors": 0,
     "event": "run_summary",
-    "new_comments": 0,
-    "new_topics": 0,
+    "new_comments": 41,
+    "new_topics": 14,
     "ready_for_unattended_collect": true,
-    "rejected": 0,
+    "rejected": 99,
     "shortfall": 0,
-    "target": 0
+    "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46822648738",
-  "site_summaries": [],
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46829253059",
+  "site_summaries": [
+    {
+      "duplicates": 1,
+      "errors": 0,
+      "event": "site_summary",
+      "new_comments": 24,
+      "new_topics": 8,
+      "rejected": 97,
+      "shortfall": 0,
+      "site": "gamcare",
+      "target": 8
+    },
+    {
+      "duplicates": 0,
+      "errors": 0,
+      "event": "site_summary",
+      "new_comments": 12,
+      "new_topics": 2,
+      "rejected": 2,
+      "shortfall": 0,
+      "site": "gluecksspielsucht",
+      "target": 2
+    },
+    {
+      "duplicates": 0,
+      "errors": 0,
+      "event": "site_summary",
+      "new_comments": 0,
+      "new_topics": 2,
+      "rejected": 0,
+      "shortfall": 0,
+      "site": "gafa",
+      "target": 2
+    },
+    {
+      "duplicates": 0,
+      "errors": 0,
+      "event": "site_summary",
+      "new_comments": 5,
+      "new_topics": 2,
+      "rejected": 0,
+      "shortfall": 0,
+      "site": "joueursinfoservice",
+      "target": 2
+    }
+  ],
   "source_not_enabled": [],
-  "trigger_commit": "d5a2996b53a6caaee6c704375c8927effebbf4a0"
+  "trigger_commit": "2936dec21e79e6c8581a231577fcd1867d9325e5"
 }
