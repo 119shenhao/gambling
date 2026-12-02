@@ -1,15 +1,9 @@
 {
-  "request_id": "gambling_20261202_fr_dev_acceptance_v1",
-  "mode": "collect",
+  "request_id": "gambling_20261202_psychforums_readonly_recheck_v1",
+  "mode": "inspect",
   "sites": [
-    "joueursinfoservice"
+    "psychforums"
   ],
-  "candidates": {
-    "joueursinfoservice": [
-      "https://www.joueurs-info-service.fr/Forums/Forums-pour-les-joueurs/Endettee-deprimee-besoin-de-parler",
-      "https://www.joueurs-info-service.fr/Forums/Forums-pour-les-joueurs/Addiction-Jeux-d-argent",
-      "https://www.joueurs-info-service.fr/Forums/Forums-pour-les-joueurs/Addiction-au-jeux-en-ligne"
-    ]
-  },
+  "candidates": {},
   "limit": 2
 }
