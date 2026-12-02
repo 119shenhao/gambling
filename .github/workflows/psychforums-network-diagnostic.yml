@@ -1,0 +1,42 @@
+name: PsychForums public network diagnostic
+on:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/psychforums-network-diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  network:
+    if: github.repository == '119shenhao/gambling'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Diagnose DNS, TLS and public HTTP GET
+        shell: bash
+        run: |
+          set -u
+          host=www.psychforums.com
+          url="https://$host/gambling-addiction-forum-f204/"
+          echo '--- DNS ---'
+          getent ahosts "$host" || true
+          echo '--- TLS ---'
+          timeout 20 openssl s_client -connect "$host:443" -servername "$host" -verify_return_error -brief </dev/null 2>&1 || true
+          echo '--- HTTP GET (same collector identification) ---'
+          curl --silent --show-error --location --max-redirs 3 --connect-timeout 12 --max-time 25 --user-agent 'GamblingCommunityCollector/2.0 (public pages)' --header 'Accept: application/json,text/html' --output /dev/null --write-out 'http=%{http_code} dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} first_byte=%{time_starttransfer} total=%{time_total}\n' "$url" || echo "curl_exit=$?"
+          echo '--- Python exact request / raw exception ---'
+          python - <<'PY'
+          import time, urllib.request, urllib.error
+          url = 'https://www.psychforums.com/gambling-addiction-forum-f204/'
+          req = urllib.request.Request(url, headers={'User-Agent':'GamblingCommunityCollector/2.0 (public pages)', 'Accept':'application/json,text/html'})
+          start=time.monotonic()
+          try:
+              with urllib.request.urlopen(req, timeout=18) as response:
+                  body=response.read(4_000_001)
+                  print('status=',response.status,'bytes=',len(body))
+          except Exception as e:
+              print('exception_type=',type(e).__name__,'detail=',str(e))
+              if isinstance(e, urllib.error.URLError):
+                  print('underlying_type=',type(e.reason).__name__,'underlying_detail=',str(e.reason))
+          finally:
+              print('seconds=',round(time.monotonic()-start,2))
+          PY
