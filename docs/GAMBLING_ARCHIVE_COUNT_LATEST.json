@@ -1,0 +1,68 @@
+{
+  "run_id": 46826286144,
+  "trigger_commit": "7ec92a62463e7271308561feb112b48c48ba462f",
+  "database_writes": false,
+  "scope": "2010-2025; public archive metadata only; no Reddit",
+  "keyword_results": [
+    {
+      "query": "gambling",
+      "unit": "estimated matching archived pages, not posts",
+      "estimated_matching_pages": 11477884,
+      "status": "ok"
+    },
+    {
+      "query": "\"gambling stories\"",
+      "unit": "estimated matching archived pages, not posts",
+      "estimated_matching_pages": 21354,
+      "status": "ok"
+    },
+    {
+      "query": "\"problem gambling\"",
+      "unit": "estimated matching archived pages, not posts",
+      "estimated_matching_pages": 242651,
+      "status": "ok"
+    },
+    {
+      "query": "\"gambling addiction\"",
+      "unit": "estimated matching archived pages, not posts",
+      "estimated_matching_pages": 326335,
+      "status": "ok"
+    },
+    {
+      "query": "\"quit gambling\"",
+      "unit": "estimated matching archived pages, not posts",
+      "estimated_matching_pages": 3913,
+      "status": "ok"
+    }
+  ],
+  "url_results": [
+    {
+      "source": "DailyStrength",
+      "pattern": "www.dailystrength.org/group/gambling-addiction-recovery/discussion/*",
+      "unit": "unique archived URLs; not verified complete posts",
+      "status": "ok",
+      "index_rows": 282,
+      "unique_normalized_paths": 277,
+      "possibly_truncated": false
+    },
+    {
+      "source": "GamTalk",
+      "pattern": "gamtalk.org/topic/*",
+      "unit": "unique archived URLs; not verified complete posts",
+      "status": "ok",
+      "index_rows": 93,
+      "unique_normalized_paths": 93,
+      "possibly_truncated": false
+    },
+    {
+      "source": "PsychForums board snapshots only",
+      "pattern": "www.psychforums.com/gambling-addiction-forum-f204/*",
+      "unit": "unique archived URLs; not verified complete posts",
+      "status": "ok",
+      "index_rows": 0,
+      "unique_normalized_paths": 0,
+      "possibly_truncated": false
+    }
+  ],
+  "job_result": "success"
+}
