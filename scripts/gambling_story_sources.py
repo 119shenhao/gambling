@@ -5,6 +5,7 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 ARTICLE_SOURCES = {
+    "gafa": ("gafa-official.org", r"/story/story-(\d+)/?", "h1"),
     "tacklinggamblingstigma": (
         "tacklinggamblingstigma.com", r"/contributor/([a-z0-9-]+)/?", "main h1, h1",
     ),
@@ -39,6 +40,10 @@ def discover(site, listing_url, html, excluded=(), maximum=60):
     root = urlsplit(listing_url)
     if root.scheme != "https" or root.netloc != ARTICLE_SOURCES[site][0]:
         raise ValueError("invalid_story_listing_host")
+    if site == "gafa":
+        from gambling_candidate_probe import discover as candidate_discover, jp_ref
+        found = candidate_discover(listing_url, html, jp_ref)
+        return dict([(k, v) for k, v in found.items() if k not in excluded][:maximum])
     doc = BeautifulSoup(html, "html.parser")
     found = {}
     for anchor in doc.select("main a[href]"):
@@ -91,6 +96,9 @@ def _sections(site, doc):
 
 
 def parse_story(site, expected_id, page_url, html):
+    if site == "gafa":
+        from gambling_candidate_probe import jp_parse
+        return jp_parse(expected_id, page_url, html)
     if source_id(site, page_url) != expected_id:
         raise ValueError("story_id_mismatch")
     doc = BeautifulSoup(html, "html.parser")

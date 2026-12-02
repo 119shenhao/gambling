@@ -32,6 +32,9 @@ CONTENT_SELECTOR = (
 
 def source_id(site, url):
     """Use the forum's canonical topic slug, never a generated random ID."""
+    if site == "gluecksspielsucht":
+        from gambling_candidate_probe import de_source_id
+        return de_source_id(url)
     if site in stories.ARTICLE_SOURCES:
         return stories.source_id(site, url)
     if site == "psychforums":
@@ -62,6 +65,13 @@ def source_id(site, url):
 
 def discover(site, listing_url, html, excluded=(), maximum=60):
     """Return stable ID->canonical URL pairs without loading full thread bodies."""
+    if site == "gluecksspielsucht":
+        from gambling_candidate_probe import DE, de_ref, discover as candidate_discover
+        root = urlsplit(listing_url)
+        if root.scheme != "https" or root.netloc != DE:
+            raise ValueError("invalid_listing_host")
+        found = candidate_discover(listing_url, html, de_ref)
+        return dict([(str(k), v) for k, v in found.items() if str(k) not in excluded][:maximum])
     if site in stories.ARTICLE_SOURCES:
         return stories.discover(site, listing_url, html, excluded, maximum)
     if site == "psychforums":
@@ -243,6 +253,9 @@ def parse_topic_pages(site, expected_id, page_url, first_html, fetch):
     if site == "moneysavingexpert":
         from gambling_mse import parse_topic_pages as mse_pages
         return mse_pages(expected_id, page_url, first_html, fetch)
+    if site == "gluecksspielsucht":
+        from gambling_candidate_probe import de_parse
+        return de_parse(expected_id, page_url, first_html, fetch)
     if site != "gamcare":
         raise ValueError("long_pagination_adapter_unavailable")
     base = page_url.rstrip("/") + "/"

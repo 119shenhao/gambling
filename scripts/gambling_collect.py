@@ -26,7 +26,7 @@ PREVIEW = "https://dev-gambling-community.119shenhao.workers.dev"
 SITE_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,31}$")
 SOURCE_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
 MAX_BYTES = 150_000
-PAGINATED_SITES = ("gamcare", "moneysavingexpert", "v2ex", "psychforums")
+PAGINATED_SITES = ("gamcare", "moneysavingexpert", "v2ex", "psychforums", "gluecksspielsucht")
 
 
 class RejectedCandidate(ValueError):
