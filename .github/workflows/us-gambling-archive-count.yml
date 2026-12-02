@@ -1,0 +1,113 @@
+name: US gambling forum archive index count
+on:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/us-gambling-archive-count.yml]
+permissions:
+  contents: read
+jobs:
+  count:
+    if: github.repository == '119shenhao/gambling'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Count historical US forum topic references and archived URL matches
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,json,re,time
+          from urllib.request import Request,urlopen
+          from urllib.parse import urlencode,urlsplit
+          from concurrent.futures import ThreadPoolExecutor
+          report={'run_id':int(os.environ['GITHUB_RUN_ID']),'trigger_commit':os.environ['GITHUB_SHA'],'database_writes':False,'scope':'2010-2025; US candidate sites; no Reddit; metadata and public board navigation only','errors':[]}
+          def get(url, cap=5000000):
+              with urlopen(Request(url,headers={'User-Agent':'GamblingCommunityCollector/2.0 (archive index audit)'}),timeout=35) as r:
+                  raw=r.read(cap+1)
+                  if len(raw)>cap: raise ValueError('response_cap')
+                  return raw
+          def cdx(pattern,fields,limit=5001,extra=None):
+              params={'url':pattern,'from':'2010','to':'2025','output':'json','filter':'statuscode:200','fl':fields,'limit':str(limit)}
+              params.update(extra or {})
+              data=json.loads(get('https://web.archive.org/cdx/search/cdx?'+urlencode(params)))
+              header=fields.split(',')
+              if not isinstance(data,list): raise ValueError('invalid_index_response')
+              return data[1:] if data and data[0]==header else data
+          try:
+              rows=cdx('www.dailystrength.org/group/gambling-addiction-recovery/discussion/*','original',extra={'collapse':'urlkey'})
+              paths={urlsplit(row[0]).path.rstrip('/') for row in rows if row and re.fullmatch(r'/group/gambling-addiction-recovery/discussion/[^/]+/?',urlsplit(row[0]).path)}
+              report['dailystrength']={'archived_unique_topic_paths':len(paths),'index_rows':len(rows),'possibly_truncated':len(rows)>=5001,'complete_threads_verified':False}
+          except Exception as e:
+              report['errors'].append({'stage':'dailystrength','type':type(e).__name__,'http_status':getattr(e,'code',None)})
+          try:
+              # The board URL ends in .html or -<offset>.html, not /topic/...;
+              # board captures reveal topic IDs without counting unrelated subforums.
+              rows=cdx('www.psychforums.com/gambling-addiction-forum-f204*','timestamp,original',limit=1001,extra={'collapse':'urlkey'})
+              board=[row for row in rows if len(row)==2 and re.fullmatch(r'/gambling-addiction-forum-f204(?:-[0-9]+)?/?(?:\.html)?',urlsplit(row[1]).path)]
+              ids={}
+              ok=0
+              sample=board[:12]
+              for stamp,url in sample:
+                  try:
+                      html=get('https://web.archive.org/web/'+stamp+'id_/'+url).decode('utf-8','replace')
+                      # Only parse link metadata, never print names, titles or content.
+                      links=re.findall(r'href\s*=\s*["\x27]([^"\x27]+)',html,re.I)
+                      for link in links:
+                          m=re.search(r'/([a-z0-9_-]+)/topic(\d+)(?:-[0-9]+)?\.html',link,re.I)
+                          if m: ids.setdefault(m.group(2),'www.psychforums.com/'+m.group(1)+'/topic'+m.group(2)+'.html')
+                      ok+=1
+                  except Exception as e:
+                      report['errors'].append({'stage':'board_snapshot','type':type(e).__name__,'http_status':getattr(e,'code',None)})
+                  time.sleep(1)
+              # Bounded sample: check exact topic URL captures, no topic body fetch.
+              checked=0
+              archived=0
+              for url in list(ids.values())[:8]:
+                  try:
+                      found=cdx(url,'original',limit=1)
+                      checked+=1
+                      archived+=bool(found)
+                  except Exception as e:
+                      report['errors'].append({'stage':'topic_index_sample','type':type(e).__name__,'http_status':getattr(e,'code',None)})
+                  time.sleep(1)
+              report['psychforums']={'board_index_rows':len(rows),'unique_board_urls':len(board),'board_sample_attempted':len(sample),'board_sample_readable':ok,'distinct_topic_ids_linked_from_sample':len(ids),'exact_topic_index_sample_checked':checked,'exact_topic_index_sample_archived':archived,'full_inventory_verified':False,'complete_threads_verified':False}
+          except Exception as e:
+              report['errors'].append({'stage':'psychforums','type':type(e).__name__,'http_status':getattr(e,'code',None)})
+          with open('us-archive-count.json','w') as f: json.dump(report,f,indent=2)
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: us-archive-count
+          path: us-archive-count.json
+          retention-days: 3
+  report:
+    needs: count
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: us-archive-count
+      - name: Publish aggregate results only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.count.result }}
+        run: |
+          python - <<'PY'
+          import os,json,base64,urllib.request,urllib.error,pathlib
+          p=pathlib.Path('us-archive-count.json')
+          report=json.loads(p.read_text()) if p.exists() else {}
+          report.update(run_id=int(os.environ['GITHUB_RUN_ID']),trigger_commit=os.environ['GITHUB_SHA'],job_result=os.environ['PROBE_RESULT'])
+          url='https://api.github.com/repos/119shenhao/gambling/contents/docs/US_GAMBLING_ARCHIVE_COUNT_LATEST.json'
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'gambling-archive-count'}
+          payload={'message':'ci: record US historical archive count metadata','branch':'dev','content':base64.b64encode((json.dumps(report,indent=2)+'\n').encode()).decode()}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url+'?ref=dev',headers=headers),timeout=20) as r: payload['sha']=json.load(r)['sha']
+          except urllib.error.HTTPError as e:
+              if e.code!=404: raise
+          with urllib.request.urlopen(urllib.request.Request(url,headers=headers,data=json.dumps(payload).encode(),method='PUT'),timeout=20) as r: print('report status',r.status)
+          PY
