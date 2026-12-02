@@ -1,0 +1,77 @@
+{
+  "run_id": 46823871577,
+  "trigger_commit": "4c08cfbc18ef5486e046aa4c2cde105e3f97272c",
+  "listings": [
+    {
+      "url": "https://mnapg.org/gambling-addiction/gambling-stories/",
+      "status": 200,
+      "stories": 5,
+      "new_unique": 5
+    },
+    {
+      "url": "https://mnapg.org/gambling-addiction/gambling-stories/?et_blog=&paged=2",
+      "status": 200,
+      "stories": 4,
+      "new_unique": 2
+    }
+  ],
+  "stories": [
+    {
+      "url": "https://mnapg.org/in-their-own-words-carmens-story/",
+      "status": 200,
+      "paragraphs": 11,
+      "characters": 2555,
+      "body_selector": "article .entry-content",
+      "public_comments": 0,
+      "comment_section_detected": false,
+      "body_sha256": "168191cb1c00a1a0299d46cbca286265c1f18f2ca0fb3fd20b8950dadb4454b5"
+    },
+    {
+      "url": "https://mnapg.org/in-their-own-words-dorothys-story/",
+      "status": 200,
+      "paragraphs": 18,
+      "characters": 4740,
+      "body_selector": "article .entry-content",
+      "public_comments": 0,
+      "comment_section_detected": false,
+      "body_sha256": "05d31e2116434ef92734e8f163349c6e40671efecad91907726ff2a8197524a5"
+    },
+    {
+      "url": "https://mnapg.org/in-their-own-words-maudes-story/",
+      "status": 200,
+      "paragraphs": 13,
+      "characters": 4192,
+      "body_selector": "article .entry-content",
+      "public_comments": 0,
+      "comment_section_detected": false,
+      "body_sha256": "553e2472d388e7854b711ecbc7b2f47c7ab265e102c71c49be43253066ae1bf9"
+    },
+    {
+      "url": "https://mnapg.org/in-their-own-words-crystals-story/",
+      "status": 200,
+      "paragraphs": 19,
+      "characters": 4837,
+      "body_selector": "article .entry-content",
+      "public_comments": 0,
+      "comment_section_detected": false,
+      "body_sha256": "f2a405b5a1e15251673bd1e39a1cca34b4df20f731e25a8936bc03c5f8c25c56"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "story",
+      "url": "https://mnapg.org/in-their-own-words-randalls-story/",
+      "type": "AssertionError",
+      "reason": "ambiguous_or_missing_body"
+    },
+    {
+      "stage": "story",
+      "url": "https://mnapg.org/in-their-own-words-mayahs-story/",
+      "type": "AssertionError",
+      "reason": "ambiguous_or_missing_body"
+    }
+  ],
+  "database_writes": false,
+  "pass": false,
+  "job_result": "failure"
+}
