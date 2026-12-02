@@ -1,0 +1,153 @@
+name: DailyStrength archived HTML structure audit
+on:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/dailystrength-archive-structure.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.repository == '119shenhao/gambling'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - name: Inspect multiple public capture dates and document structures
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, re, time, collections
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from urllib.parse import urlencode, urlsplit
+          from bs4 import BeautifulSoup
+          class ArchiveOnly(HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  if urlsplit(newurl).hostname != 'web.archive.org':
+                      raise ValueError('non_archive_redirect')
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          opener=build_opener(ArchiveOnly())
+          def get(url):
+              if urlsplit(url).hostname!='web.archive.org': raise ValueError('non_archive_request')
+              with opener.open(Request(url,headers={'User-Agent':'GamblingCommunityCollector/2.0 (public archive structure audit)'}),timeout=25) as r:
+                  raw=r.read(4000001)
+                  if len(raw)>4000000: raise ValueError('response_cap')
+                  return raw,r.geturl()
+          def index(pattern,limit,collapse=False):
+              p={'url':pattern,'from':'2010','to':'2025','output':'json','filter':'statuscode:200','fl':'timestamp,original','limit':str(limit)}
+              if collapse:p['collapse']='urlkey'
+              raw,_=get('https://web.archive.org/cdx/search/cdx?'+urlencode(p))
+              return [r for r in json.loads(raw) if isinstance(r,list) and len(r)==2 and re.fullmatch(r'\d{14}',r[0])]
+          def key(url):
+              p=urlsplit(url)
+              return ((p.hostname or '').removeprefix('www.'),p.path.rstrip('/'))
+          def reason(e):
+              return {'error_type':type(e).__name__,'http_status':getattr(e,'code',None),'reason':str(e) if isinstance(e,ValueError) and re.fullmatch(r'[a-z0-9_]{1,80}',str(e)) else 'request_or_parse_failed'}
+          report={'run_id':int(os.environ['GITHUB_RUN_ID']),'trigger_commit':os.environ['GITHUB_SHA'],'scope':'public archived DailyStrength HTML metadata only','user_confirmed_full_post_and_reply_reuse_permission':True,'database_writes':False,'samples':[],'errors':[],'complete_threads_verified':0}
+          try:
+              rows=index('www.dailystrength.org/group/gambling-addiction-recovery/discussion/*',1000,True)
+              unique={}
+              for stamp,url in rows:
+                  if re.fullmatch(r'/group/gambling-addiction-recovery/discussion/[^/]+/?',urlsplit(url).path):
+                      unique.setdefault(key(url),(stamp,url))
+              report['unique_paths']=len(unique)
+              values=list(unique.values())
+              indices=sorted(set(round((len(values)-1)*i/5) for i in range(6))) if values else []
+              for i in indices:
+                  stamp,url=values[i]
+                  try:
+                      all_rows=index(url,150)
+                      # Include the oldest and newest capture and prefer distinct years.
+                      by_year={}
+                      for t,u in all_rows:
+                          if key(u)==key(url): by_year.setdefault(t[:4],(t,u))
+                      chosen=sorted(by_year.values())
+                      chosen=([chosen[0],chosen[-1]] if len(chosen)>1 else chosen) or [(stamp,url)]
+                      for t,u in chosen:
+                          row={'sample_number':i+1,'year':t[:4],'complete_thread_verified':False}
+                          try:
+                              raw,final=get('https://web.archive.org/web/'+t+'id_/'+u)
+                              m=re.match(r'^/web/(\d{14})(?:id_)?/(https?://.+)$',urlsplit(final).path)
+                              if not m or key(m[2])!=key(u):raise ValueError('archive_original_mismatch')
+                              doc=BeautifulSoup(raw,'html.parser')
+                              row.update(bytes=len(raw),actual_capture_year=m[1][:4],paragraph_count=len(doc.select('p')),article_count=len(doc.select('article')))
+                              # Record only structural names from an allowlist, never user text, IDs or raw markup.
+                              allowed=re.compile(r'(?i)^(?:[a-z0-9_-]{0,25})(?:discussion|comment|reply|post|message|thread|content|body|journal|login|sign-in)(?:[a-z0-9_-]{0,25})$')
+                              stats=collections.defaultdict(lambda:[0,0,0])
+                              for node in doc.find_all(['div','section','article','p','li']):
+                                  for cls in node.get('class',[]):
+                                      if not allowed.fullmatch(cls):continue
+                                      size=len(node.get_text(' ',strip=True))
+                                      s=stats[cls];s[0]+=1;s[1]+=int(size>0);s[2]=max(s[2],size)
+                              row['structural_classes']=[{'class':k,'nodes':v[0],'nonempty':v[1],'max_chars':v[2]} for k,v in sorted(stats.items(),key=lambda x:-x[1][2])[:35]]
+                              row['structured_data_types']=[]
+                              row['embedded_json_key_counts']={}
+                              keys={'body','text','content','articleBody','comments','comment','replies','commentCount','replyCount','discussion','posts'}
+                              def walk(obj,depth=0):
+                                  if depth>25:return
+                                  if isinstance(obj,dict):
+                                      for k,v in obj.items():
+                                          if k in keys: row['embedded_json_key_counts'][k]=row['embedded_json_key_counts'].get(k,0)+1
+                                          if k=='@type' and isinstance(v,str) and v in ('DiscussionForumPosting','Comment','Article','WebPage','Organization','BreadcrumbList'):row['structured_data_types'].append(v)
+                                          walk(v,depth+1)
+                                  elif isinstance(obj,list):
+                                      for v in obj[:1000]:walk(v,depth+1)
+                              for script in doc.find_all('script'):
+                                  if script.get('type') in ('application/json','application/ld+json'):
+                                      try:walk(json.loads(script.string or script.get_text()))
+                                      except (ValueError,TypeError):pass
+                              for tag in doc.select('script,style,nav,footer,header,aside'):tag.decompose()
+                              visible=' '.join(doc.stripped_strings)
+                              row['visible_chars']=len(visible)
+                              row['long_paragraphs']=sum(len(p.get_text(' ',strip=True))>=100 for p in doc.select('p'))
+                              row['displayed_reply_counts']=sorted(set(int(x.replace(',','')) for x in re.findall(r'\b([0-9][0-9,]*)\s+(?:replies|comments)\b',visible,re.I)))[:20]
+                              row['login_signal']=bool(re.search(r'(?:log in|sign in|join)\s+to\s+(?:view|read|see)',visible,re.I))
+                              row['archive_error_signal']=bool(re.search(r'(?:wayback machine has not archived|page cannot be displayed|this page is not available)',visible,re.I))
+                              row['pagination_links']=len(doc.select('a[rel="next"], .pagination a[href], .pager a[href]'))
+                              row['status']='structure_only_not_verified'
+                          except Exception as e:row.update(reason(e))
+                          report['samples'].append(row)
+                          time.sleep(2)
+                  except Exception as e:report['errors'].append({'stage':'capture_index','sample_number':i+1,**reason(e)})
+          except Exception as e:report['errors'].append({'stage':'index',**reason(e)})
+          with open('dailystrength-archive-structure.json','w') as f:json.dump(report,f,indent=2)
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dailystrength-archive-structure
+          path: dailystrength-archive-structure.json
+          retention-days: 3
+  report:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: dailystrength-archive-structure
+      - name: Record metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.probe.result }}
+        run: |
+          python - <<'PY'
+          import os,json,base64,urllib.request,urllib.error,pathlib
+          p=pathlib.Path('dailystrength-archive-structure.json')
+          report=json.loads(p.read_text()) if p.exists() else {}
+          report.update(run_id=int(os.environ['GITHUB_RUN_ID']),trigger_commit=os.environ['GITHUB_SHA'],job_result=os.environ['PROBE_RESULT'])
+          url='https://api.github.com/repos/119shenhao/gambling/contents/docs/DAILYSTRENGTH_ARCHIVE_STRUCTURE_LATEST.json'
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'gambling-archive-structure'}
+          payload={'message':'ci: record archived DailyStrength structure metadata','branch':'dev','content':base64.b64encode((json.dumps(report,indent=2)+'\n').encode()).decode()}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url+'?ref=dev',headers=headers),timeout=20) as r:payload['sha']=json.load(r)['sha']
+          except urllib.error.HTTPError as e:
+              if e.code!=404:raise
+          with urllib.request.urlopen(urllib.request.Request(url,headers=headers,data=json.dumps(payload).encode(),method='PUT'),timeout=20) as r:print('report status',r.status)
+          PY
