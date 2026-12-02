@@ -1,0 +1,117 @@
+name: Gambling D1 write optimization release and acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/gambling-d1-write-release.yml
+      - migrations/v1/0022_coalesce_new_topic_projection.sql
+permissions:
+  contents: read
+concurrency:
+  group: gambling-d1-write-release
+  cancel-in-progress: false
+jobs:
+  migrate:
+    if: github.repository == '119shenhao/gambling' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 12
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.GAMBLING_PROD_D1_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: "289976272520a38732bef34108585e11"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify
+      - name: Verify target and prepare exactly one approved migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          const prod=JSON.parse(readFileSync('wrangler.production-sync.jsonc','utf8'));
+          const app=JSON.parse(readFileSync('wrangler.jsonc','utf8'));
+          const db=prod.d1_databases?.[0];
+          if(prod.d1_databases?.length!==1 || db.binding!=='PRODUCTION_DB'|| db.database_name!=='gambling-community-prod'||db.database_id!=='7bba9ada-589f-493b-8fcf-60265fc0efac' ||
+             app.name!=='gambling-community'||app.d1_databases?.[0]?.database_id!==db.database_id||
+             app.previews?.d1_databases?.[0]?.database_id!=='a92cf620-2a0b-46e1-a0ff-2e0c94218f37'||
+             app.vars.APP_ENV!=='production'||app.vars.IMPORT_ENABLED!=='false'||app.vars.COLLECT_ENABLED!=='false')
+            throw Error('Wrong target; no D1 writes');
+          const dir=join(process.env.RUNNER_TEMP,'gambling-d1-write');
+          mkdirSync(join(dir,'migrations'),{recursive:true});
+          copyFileSync('migrations/v1/0022_coalesce_new_topic_projection.sql',join(dir,'migrations','0022_coalesce_new_topic_projection.sql'));
+          writeFileSync(join(dir,'wrangler.json'),JSON.stringify({name:prod.name,compatibility_date:prod.compatibility_date,d1_databases:[{...db,migrations_dir:'migrations'}]}));
+          NODE
+          echo "CFG=$RUNNER_TEMP/gambling-d1-write/wrangler.json" >> "$GITHUB_ENV"
+      - name: Verify prerequisite trigger and recovery point before migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/wrangler d1 execute PRODUCTION_DB --remote --config "$CFG" --command "SELECT name,type FROM sqlite_master WHERE (type='table' AND name IN ('public_projection','public_projection_demand')) OR (type='trigger' AND name='public_projection_invalidate_write')" --json > "$RUNNER_TEMP/schema.json"
+          ./node_modules/.bin/wrangler d1 time-travel info gambling-community-prod --config "$CFG" --json > "$RUNNER_TEMP/restore.json"
+          python3 - <<'PY'
+          import json,os
+          p=os.environ['RUNNER_TEMP']
+          names={r['name'] for x in json.load(open(p+'/schema.json')) for r in x.get('results',[])}
+          assert names=={'public_projection','public_projection_demand','public_projection_invalidate_write'}, 'Missing prerequisite schema'
+          assert json.load(open(p+'/restore.json')).get('bookmark'), 'No restore point'
+          print('PASS: isolated production D1, prerequisite schema and Time Travel restore point verified')
+          PY
+      - name: Apply only approved D1 write optimization migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/wrangler d1 migrations apply PRODUCTION_DB --remote --config "$CFG"
+      - name: Read back the exact production trigger safeguards
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/wrangler d1 execute PRODUCTION_DB --remote --config "$CFG" --command "SELECT sql FROM sqlite_master WHERE type='trigger' AND name='public_projection_invalidate_write'" --json > "$RUNNER_TEMP/trigger.json"
+          python3 - <<'PY'
+          import json,os,re
+          rows=json.load(open(os.environ['RUNNER_TEMP']+'/trigger.json'))[0]['results']
+          assert len(rows)==1
+          expected=open('migrations/v1/0022_coalesce_new_topic_projection.sql').read().split('CREATE TRIGGER ',1)[1]
+          normalize=lambda s: re.sub(r'\s+',' ',s.strip().rstrip(';')).strip()
+          assert normalize(rows[0]['sql'])==normalize('CREATE TRIGGER '+expected), 'Unexpected trigger definition'
+          print('PASS: exact D1 write optimization trigger installed and read back; no content rewritten')
+          PY
+  live:
+    needs: migrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify actual production deployment and public content
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          const base='https://gambling.nbn369.com';
+          const get=p=>fetch(base+p,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(12000)});
+          for(let i=0;i<24;i++){
+            try{
+              const r=await get('/api/health'),h=await r.json();
+              if(!r.ok||h.environment!=='production'||h.databaseReady!==true||h.d1WriteOptimization!=='20261203-v1'||
+                 h.translationConfigured!==true||h.collectEnabled!==false||h.importEnabled!==false||
+                 h.contentStatisticsTimeZone!=='UTC'||!h.publicContent?.ready||!h.publicContent?.purgeConfigured)
+                throw Error('Production release or existing capabilities not ready');
+              const home=await get('/'),html=await home.text();
+              if(!home.ok||!html.includes('Gambling Stories'))throw Error('Production homepage unavailable');
+              const list=await get('/api/topics'),data=await list.json();
+              if(!list.ok||!Array.isArray(data.topics)||!data.topics.length)throw Error('Production topic list unavailable');
+              const me=await get('/api/me'),account=await me.json();
+              if(!me.ok||account.identityConfigured!==true)throw Error('Production SSO not ready');
+              console.log('PASS: actual production Worker optimization version, D1, home, topic list, translation, SSO and R2/CDN ready. Topics returned: '+data.topics.length);
+              process.exit(0);
+            }catch(e){console.log('Attempt '+(i+1)+': '+e.message);}
+            if(i<23)await new Promise(r=>setTimeout(r,12000));
+          }
+          throw Error('Production live deployment not verified');
+          NODE

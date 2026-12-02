@@ -241,6 +241,26 @@ async function generate(env:Env,entry:Item,row:Row,locale:string,config:Settings
   let source=evidence.language;
   const needsAutoDetection=source==='und';
   if(sameLanguage(source,locale))return {translated:false,reason:'same_language',languageConfirmed:Boolean(evidence.newlyConfirmed)};
+  // A fully exhausted budget cannot fund a new translation. Do not create and
+  // delete a D1 lease for every repeated miss. Alternate-scope reuse can still
+  // be free; leave those requests to the existing lease and reservation path.
+  const selectedForLease=await translationProviderSettings(env);
+  if(selectedForLease.activeProvider!=='azure')return result('translation_not_configured');
+  const dayForLease=new Date().toISOString().slice(0,10),monthForLease=dayForLease.slice(0,7);
+  const available=await one(db,`SELECT 1 yes FROM translation_budget WHERE id=1
+    AND day_utc<=? AND date('now')=? AND cooldown_until<=unixepoch() AND provider_blocked_at<?
+    AND (CASE WHEN day_utc=? THEN day_chars ELSE 0 END)<?
+    AND (CASE WHEN month_utc=? THEN month_chars ELSE 0 END)<?
+    AND COALESCE((SELECT sum(characters) FROM translation_usage_daily WHERE provider='azure' AND day_utc>=date(?,'-31 day')),0)<?
+    AND (SELECT value FROM settings WHERE key='translation_enabled')='true'`,
+    dayForLease,dayForLease,config.verifiedAt,dayForLease,selectedForLease.azure.daily,
+    monthForLease,selectedForLease.azure.monthly,dayForLease,selectedForLease.azure.monthly);
+  if(!available){
+    const alternate=await one(db,`SELECT 1 yes FROM ${topic?'topic_translations':'comment_translations'}
+      WHERE ${topic?'topic_id':'comment_id'}=? AND locale=? AND source_version=? AND scope<>?
+        AND provider='azure' AND product_id=? AND source_language=?`,c.id,locale,version,entry.scope,PRODUCT,source);
+    if(!alternate)return result('translation_quota_reached');
+  }
   const token=id(),lease=[entry.type,c.id,locale,version,token];
   const lock=await one(db,`INSERT INTO translation_jobs(content_type,content_id,locale,source_version,lease_token,expires_at)
     VALUES(?,?,?,?,?,unixepoch()+35) ON CONFLICT(content_type,content_id,locale) DO UPDATE SET
@@ -376,20 +396,24 @@ async function generate(env:Env,entry:Item,row:Row,locale:string,config:Settings
       // gets its own cryptographic projection token and keeps the same source version.
       const teaser=excerptText(translatedBody,FEED_EXCERPT_LIMIT);
       const teaserToken=id(),teaserKey=b64(crypto.getRandomValues(new Uint8Array(32)));
-      await stmt(db,`INSERT OR IGNORE INTO topic_translations(
+      await stmt(db,`INSERT INTO topic_translations(
         scope,topic_id,locale,source_version,title_text,body_text,provider,
         source_language,product_id,engine_type,projection_token,projection_key)
         SELECT 'summary',?,?,?,?,?,'azure',?,?,?,?,?
-        WHERE ${validLease} AND EXISTS(${currentSql})`,
+        WHERE ${validLease} AND EXISTS(${currentSql})
+        ON CONFLICT(topic_id,locale,scope) DO UPDATE SET
+          title_text=excluded.title_text,body_text=excluded.body_text,
+          engine_type=excluded.engine_type,product_id=excluded.product_id,
+          source_language=excluded.source_language,projection_token=excluded.projection_token,
+          projection_key=excluded.projection_key,created_at=unixepoch()
+        WHERE topic_translations.provider='azure'
+          AND topic_translations.source_version=excluded.source_version
+          AND (topic_translations.title_text IS NOT excluded.title_text
+            OR topic_translations.body_text IS NOT excluded.body_text
+            OR topic_translations.engine_type IS NOT excluded.engine_type
+            OR topic_translations.product_id IS NOT excluded.product_id
+            OR topic_translations.source_language IS NOT excluded.source_language)`,
         c.id,locale,version,translatedTitle,teaser,source,PRODUCT,SUMMARY_TRANSLATION_ENGINE,teaserToken,teaserKey,
-        ...lease,c.id,version).run();
-      await stmt(db,`UPDATE topic_translations SET title_text=?,body_text=?,
-        engine_type=?,product_id=?,source_language=?,
-        projection_token=?,projection_key=?,created_at=unixepoch()
-        WHERE topic_id=? AND locale=? AND source_version=? AND scope='summary'
-          AND provider='azure'
-          AND ${validLease} AND EXISTS(${currentSql})`,
-        translatedTitle,teaser,SUMMARY_TRANSLATION_ENGINE,PRODUCT,source,teaserToken,teaserKey,c.id,locale,version,
         ...lease,c.id,version).run();
     }
     return {translated:true,title:translatedTitle,body:translatedBody,provider:'azure',generated:true,languageConfirmed:needsAutoDetection||Boolean(evidence.newlyConfirmed)};
