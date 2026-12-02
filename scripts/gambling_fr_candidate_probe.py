@@ -56,42 +56,40 @@ def shape(node):
              "chars": len(x.get_text(" ", strip=True))}
             for x in [node, *list(node.parents)[:4]] if x.name != "[document]"]
 
-def extract_body(marker, markers):
-    # Find a bounded entry whose single date header is followed by body
-    # blocks, without including another entry or the forum controls.
-    choices = []
-    for box in marker.parents:
-        if box.name in ("body", "html", "[document]"):
+def extract_main(marker, heading):
+    # Live runner 46820698027: the opening text is a direct div sibling
+    # after header.surtitre, not a descendant of the date header.
+    header = marker.find_parent("header", class_="surtitre")
+    require(header is not None, "opening_header_missing")
+    article = header.find_parent("article", class_="block")
+    require(article is not None and heading.parent is article, "opening_boundary_mismatch")
+    between = []
+    for node in header.next_siblings:
+        if node is heading:
             break
-        contained = [x for x in markers if box in x.parents]
-        if len(contained) != 1:
-            break
-        if box.select_one("h1, h2, form, nav, .pagination"):
-            break
-        # Exclude header ancestors and nested duplicate body blocks.
-        candidates = []
-        for node in box.find_all(["p","div","blockquote"]):
-            if node is marker or node in marker.parents or marker in node.parents:
-                continue
-            if DATE.search(node.get_text(" ", strip=True)):
-                continue
-            if node.find_parent(["nav","form","aside"]):
-                continue
-            if node.name == "div" and node.find(["p","div","blockquote"]):
-                continue
-            if any(p in candidates for p in node.parents):
-                continue
-            value = node.get_text("\n", strip=True)
-            if value:
-                candidates.append(node)
-        if candidates:
-            body = "\n\n".join(n.get_text("\n", strip=True) for n in candidates)
-            if body.strip():
-                choices.append(body)
-    require(choices, "body_container_unverified")
-    body = max(choices, key=len)
-    require(not re.search(r"Fil précédent|Fil suivant|Répondre au fil|Vous n.êtes pas encore inscrit", body, re.I), "navigation_in_body")
+        if isinstance(node, Tag) and node.name == "div":
+            between.append(node)
+    require(len(between) == 1, "opening_body_missing_or_ambiguous")
+    return clean_body(between[0])
+
+
+def clean_body(node):
+    require(not node.select("nav, form, script, article.comment, .pagination"), "nonbody_inside_post")
+    body = node.get_text("\n", strip=True)
+    require(body and not re.search(r"Fil précédent|Fil suivant|Répondre au fil|Vous n.êtes pas encore inscrit", body, re.I), "empty_or_navigation_body")
     return body
+
+
+def extract_reply(marker):
+    # Live runner: article.view.comment consists of p.meta + content p.
+    article = marker.find_parent("article", class_="comment")
+    require(article is not None and "view" in article.get("class", []), "reply_container_missing")
+    meta = article.select(":scope > p.meta")
+    require(len(meta) == 1 and (marker is meta[0] or meta[0] in marker.parents), "reply_meta_mismatch")
+    nodes = [n for n in article.children if isinstance(n, Tag) and n is not meta[0]]
+    require(nodes and all(n.name in ("p","div","blockquote") for n in nodes), "reply_body_shape_unverified")
+    return "\n\n".join(clean_body(n) for n in nodes)
+
 
 def parse_page(url, raw):
     key, offset = ref(url)
@@ -111,8 +109,12 @@ def parse_page(url, raw):
         "main_markers":len(main),"reply_markers":len(replies),"main_shape":shape(main[0]) if main else [],
         "reply_shape":shape(replies[0]) if replies else []}), flush=True)
     require(len(main)==1, "main_marker_missing_or_ambiguous")
-    body = extract_body(main[0], markers) if offset == 0 else None
-    values = [extract_body(m, markers) for m in replies]
+    body = extract_main(main[0], headings[0]) if offset == 0 else None
+    reply_articles = [m.find_parent("article", class_="comment") for m in replies]
+    require(all(x is not None for x in reply_articles), "reply_article_missing")
+    require(len({id(x) for x in reply_articles}) == len(replies), "duplicate_reply_container")
+    require(len(doc.select("article.view.comment")) == len(replies), "reply_marker_count_mismatch")
+    values = [extract_reply(m) for m in replies]
     pages = {}
     for a in doc.select("a[href]"):
         try:
