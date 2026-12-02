@@ -2,9 +2,9 @@
   "collector_job_result": "success",
   "events": [
     {
-      "configured_sources": 12,
+      "configured_sources": 13,
       "event": "readiness",
-      "importable_sources": 8,
+      "importable_sources": 9,
       "preview": true
     },
     {
@@ -13,119 +13,75 @@
       "event": "plan",
       "excluded": 0,
       "import_allowed": true,
-      "site": "gluecksspielsucht"
+      "site": "joueursinfoservice"
     },
     {
       "event": "imported",
-      "replies": 274,
-      "site": "gluecksspielsucht",
-      "source_id": "1969",
-      "topic_id": "b638851f-a8d6-46d9-92b0-fc7437bee557"
+      "replies": 61,
+      "site": "joueursinfoservice",
+      "source_id": "Endettee-deprimee-besoin-de-parler",
+      "topic_id": "68794472-1d38-4347-83a0-675db6741408"
     },
     {
       "event": "imported",
-      "replies": 45,
-      "site": "gluecksspielsucht",
-      "source_id": "6899",
-      "topic_id": "525d5bc3-a180-4249-a3be-04aa3e91f36e"
+      "replies": 6,
+      "site": "joueursinfoservice",
+      "source_id": "Addiction-Jeux-d-argent",
+      "topic_id": "7094fa6f-cb35-46a8-8b60-c98c4240076f"
     },
     {
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 319,
+      "new_comments": 67,
       "new_topics": 2,
       "rejected": 0,
       "shortfall": 0,
-      "site": "gluecksspielsucht",
-      "target": 2
-    },
-    {
-      "candidates": 4,
-      "eligible": 4,
-      "event": "plan",
-      "excluded": 0,
-      "import_allowed": true,
-      "site": "gafa"
-    },
-    {
-      "event": "imported",
-      "replies": 0,
-      "site": "gafa",
-      "source_id": "5882",
-      "topic_id": "f41d9f36-f7a2-435d-a716-f93084d36fe1"
-    },
-    {
-      "event": "imported",
-      "replies": 0,
-      "site": "gafa",
-      "source_id": "5788",
-      "topic_id": "900cc83a-bcc9-451a-b86b-01faeb8ae00a"
-    },
-    {
-      "duplicates": 0,
-      "errors": 0,
-      "event": "site_summary",
-      "new_comments": 0,
-      "new_topics": 2,
-      "rejected": 0,
-      "shortfall": 0,
-      "site": "gafa",
+      "site": "joueursinfoservice",
       "target": 2
     },
     {
       "duplicates": 0,
       "errors": 0,
       "event": "run_summary",
-      "new_comments": 319,
-      "new_topics": 4,
+      "new_comments": 67,
+      "new_topics": 2,
       "ready_for_unattended_collect": true,
       "rejected": 0,
       "shortfall": 0,
-      "target": 4
+      "target": 2
     }
   ],
   "has_run_summary": true,
   "production_database_writes": false,
   "reason_counts": {},
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 46820077805,
+  "run_id": 46821196226,
   "run_summary": {
     "duplicates": 0,
     "errors": 0,
     "event": "run_summary",
-    "new_comments": 319,
-    "new_topics": 4,
+    "new_comments": 67,
+    "new_topics": 2,
     "ready_for_unattended_collect": true,
     "rejected": 0,
     "shortfall": 0,
-    "target": 4
+    "target": 2
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46820077805",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/46821196226",
   "site_summaries": [
     {
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 319,
+      "new_comments": 67,
       "new_topics": 2,
       "rejected": 0,
       "shortfall": 0,
-      "site": "gluecksspielsucht",
-      "target": 2
-    },
-    {
-      "duplicates": 0,
-      "errors": 0,
-      "event": "site_summary",
-      "new_comments": 0,
-      "new_topics": 2,
-      "rejected": 0,
-      "shortfall": 0,
-      "site": "gafa",
+      "site": "joueursinfoservice",
       "target": 2
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "4a1474fb09e28681d2c0aa3bbdb59bb1fae69245"
+  "trigger_commit": "112369164c8314b602a3a0168e281cba3ff2d9be"
 }
