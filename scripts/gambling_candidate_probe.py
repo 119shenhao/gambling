@@ -155,18 +155,25 @@ def main():
     if not args.live:
         return
     fetch = live_fetch()
+    failures = 0
     for site, listing, ref in [("de", DE_BOARD, de_ref),("jp",JP_LIST,jp_ref)]:
         try:
             items = discover(listing, fetch(listing), ref)
             print(json.dumps({"site":site,"discovered":len(items)}))
+            require(len(items) >= 2, "insufficient_candidates")
             for url in list(items.values())[:2]:
                 try:
                     data = de_thread(url,fetch) if site == "de" else jp_story(url,fetch(url))
                     print(json.dumps({"site":site,"event":"structural_probe","data":data}))
                 except Exception as exc:
+                    failures += 1
                     print(json.dumps({"site":site,"event":"probe_failed","reason":type(exc).__name__,"detail":str(exc)[:180]}))
         except Exception as exc:
+            failures += 1
             print(json.dumps({"site":site,"event":"listing_failed","reason":type(exc).__name__,"detail":str(exc)[:180]}))
+
+    if failures:
+        raise SystemExit(1)
 
 if __name__ == "__main__":
     main()
