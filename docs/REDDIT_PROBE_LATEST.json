@@ -1,0 +1,16 @@
+{
+  "run_id": 46825697684,
+  "trigger_commit": "4feba90252d514937eabd7f68af506fa5f3fe478",
+  "subreddit": "problemgambling",
+  "database_writes": false,
+  "listed": 0,
+  "topics": [],
+  "pass": false,
+  "status": "approved_api_credentials_missing",
+  "missing_secret_names": [
+    "REDDIT_CLIENT_ID",
+    "REDDIT_CLIENT_SECRET",
+    "REDDIT_USER_AGENT"
+  ],
+  "job_result": "failure"
+}
