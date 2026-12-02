@@ -1,0 +1,110 @@
+name: Reddit approved API read-only probe
+on:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/reddit-readonly-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.repository == '119shenhao/gambling'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official API client library
+        run: python -m pip install 'praw==7.8.1'
+      - name: Verify approved read-only API access and reply trees
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, time
+          import praw
+          from praw.models import MoreComments
+          report = {'run_id':int(os.environ['GITHUB_RUN_ID']),'trigger_commit':os.environ['GITHUB_SHA'],'subreddit':'problemgambling','database_writes':False,'listed':0,'topics':[],'pass':False}
+          required = ('REDDIT_CLIENT_ID','REDDIT_CLIENT_SECRET','REDDIT_USER_AGENT')
+          missing = [k for k in required if not os.getenv(k)]
+          try:
+              if missing:
+                  report.update(status='approved_api_credentials_missing',missing_secret_names=missing)
+              else:
+                  reddit = praw.Reddit(client_id=os.environ['REDDIT_CLIENT_ID'],client_secret=os.environ['REDDIT_CLIENT_SECRET'],user_agent=os.environ['REDDIT_USER_AGENT'],requestor_kwargs={'timeout':20})
+                  reddit.read_only=True
+                  sub=reddit.subreddit('problemgambling')
+                  submissions=list(sub.new(limit=25))
+                  report['listed']=len(submissions)
+                  report['unique_listing_ids']=len({s.id for s in submissions})
+                  for s in submissions:
+                      if len(report['topics'])>=4:
+                          break
+                      if s.stickied or not s.is_self or not s.selftext.strip() or s.selftext.strip() in ('[removed]','[deleted]') or not 1 <= s.num_comments <= 500:
+                          continue
+                      row={'title_present':bool(s.title.strip()),'body_characters':len(s.selftext),'source_reply_count':s.num_comments,'complete':False}
+                      try:
+                          s.comment_sort='old'
+                          unresolved=s.comments.replace_more(limit=8,threshold=0)
+                          comments=s.comments.list()
+                          if any(isinstance(c,MoreComments) for c in comments):
+                              raise ValueError('unresolved_comment_placeholder')
+                          ids={c.fullname for c in comments}
+                          parent_ok=all(c.parent_id==s.fullname or c.parent_id in ids for c in comments)
+                          nonempty=sum(bool(c.body.strip()) and c.body.strip() not in ('[deleted]','[removed]') for c in comments)
+                          row.update(fetched_replies=len(comments),unique_replies=len(ids),nonempty_public_replies=nonempty,nested_replies=sum(c.parent_id!=s.fullname for c in comments),parents_verified=parent_ok,unresolved_expansions=len(unresolved))
+                          row['complete']=bool(row['title_present'] and parent_ok and not unresolved and len(comments)==len(ids)==nonempty==row['source_reply_count'])
+                      except Exception as e:
+                          row['error_type']=type(e).__name__
+                          if getattr(e,'response',None) is not None: row['http_status']=getattr(e.response,'status_code',None)
+                      report['topics'].append(row)
+                      time.sleep(2)
+                  report['pass']=report['listed']>=2 and sum(x['complete'] for x in report['topics'])>=2
+                  report['status']='read_only_verified' if report['pass'] else 'reply_or_listing_completeness_not_verified'
+          except Exception as e:
+              report.update(status='api_access_failed',error_type=type(e).__name__)
+              if getattr(e,'response',None) is not None: report['http_status']=getattr(e.response,'status_code',None)
+          with open('reddit-probe.json','w') as f: json.dump(report,f,indent=2)
+          print(json.dumps(report,indent=2))
+          raise SystemExit(0 if report['pass'] else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reddit-probe
+          path: reddit-probe.json
+          retention-days: 3
+  report:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: reddit-probe
+      - name: Record aggregate diagnostics only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.probe.result }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,json,base64,urllib.request,urllib.error,pathlib
+          p=pathlib.Path('reddit-probe.json')
+          report=json.loads(p.read_text()) if p.exists() else {}
+          report.update(run_id=int(os.environ['GITHUB_RUN_ID']),trigger_commit=os.environ['GITHUB_SHA'],job_result=os.environ['PROBE_RESULT'])
+          url='https://api.github.com/repos/119shenhao/gambling/contents/docs/REDDIT_PROBE_LATEST.json'
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'gambling-reddit-probe'}
+          payload={'message':'ci: record Reddit approved API read-only probe','branch':'dev','content':base64.b64encode((json.dumps(report,indent=2)+'\n').encode()).decode()}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url+'?ref=dev',headers=headers),timeout=20) as r: payload['sha']=json.load(r)['sha']
+          except urllib.error.HTTPError as e:
+              if e.code!=404: raise
+          with urllib.request.urlopen(urllib.request.Request(url,headers=headers,data=json.dumps(payload).encode(),method='PUT'),timeout=20) as r: print('report status',r.status)
+          PY
