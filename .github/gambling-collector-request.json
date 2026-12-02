@@ -1,11 +1,11 @@
 {
-  "request_id": "gambling_20261203_045646_collect",
+  "request_id": "gambling_20261203_0752_collect_de_jp_fr_uk",
   "mode": "collect",
   "sites": [
-    "gamcare",
     "gluecksspielsucht",
     "gafa",
-    "joueursinfoservice"
+    "joueursinfoservice",
+    "gamcare"
   ],
   "candidates": {},
   "limit": 2
