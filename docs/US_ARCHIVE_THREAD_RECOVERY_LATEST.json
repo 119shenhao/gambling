@@ -1,0 +1,53 @@
+{
+  "run_id": 46827236078,
+  "trigger_commit": "ed308b99196fdafe949c5bf27b720a21fa67b82f",
+  "scope": "public archive samples only, US candidate forums, no Reddit",
+  "database_writes": false,
+  "dailystrength": [
+    {
+      "sample_number": 1,
+      "capture_year": "2021",
+      "full_thread_verified": false,
+      "archive_response_bytes": 45531,
+      "headline_count": 2,
+      "body_shapes": [],
+      "reply_shapes": [],
+      "displayed_reply_counts": [],
+      "pagination_links": 0,
+      "login_wall_signal": false,
+      "status": "body_not_verified"
+    },
+    {
+      "sample_number": 142,
+      "capture_year": "2021",
+      "full_thread_verified": false,
+      "archive_response_bytes": 37774,
+      "headline_count": 2,
+      "body_shapes": [],
+      "reply_shapes": [],
+      "displayed_reply_counts": [],
+      "pagination_links": 0,
+      "login_wall_signal": false,
+      "status": "body_not_verified"
+    },
+    {
+      "sample_number": 282,
+      "capture_year": "2019",
+      "full_thread_verified": false,
+      "archive_response_bytes": 51537,
+      "headline_count": 2,
+      "body_shapes": [],
+      "reply_shapes": [],
+      "displayed_reply_counts": [],
+      "pagination_links": 0,
+      "login_wall_signal": false,
+      "status": "body_not_verified"
+    }
+  ],
+  "psychforums": [],
+  "errors": [],
+  "dailystrength_candidate_paths": 282,
+  "psychforums_known_topic_captures": 0,
+  "verified_complete_threads": 0,
+  "job_result": "failure"
+}
