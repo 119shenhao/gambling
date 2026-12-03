@@ -543,3 +543,8 @@
 - Coalesce ordinary invalidations for brand-new, never-published topic projections only when no lease, reserved key, or retry exists. Preserve all feed invalidations, published/leased versions, and high-priority withdrawals. Add migration 0022 and isolated SQLite coverage for 500 repeated invalidations and safety fences.
 - Skip translation job leases for fully exhausted/blocked Azure budgets when no alternate-scope cached translation exists; leave the atomic reservation, language verification, and provider/financial guards unchanged. Full-topic teaser uses one guarded upsert, and identical teasers retain their keys rather than rewriting. Added contract assertions.
 - No production deployment, production D1 write, source count, scheduling, or sync changes. Actual account-wide D1 savings require Cloudflare per-database metrics; DEV CI and deployment must be verified separately.
+
+
+## 2026-12-03 日本与法国候选发现修复（仅 DEV）
+- 每个来源单次最多访问10个原站列表页（包含第一页，可配置1–10），只跟随同源同目录实际公布的分页链接，已采集ID/重复/不合格跳过，成功采满2篇即停止。独立故事保持零回复规则，法国完整回复和隐私门禁、500条回复上限不变；不猜测不存在的页面。德国和GamCare原有策略及生产同步不变。
+- 日本 GAFA 当前公开列表只有4篇且未见分页链接，若已采完则正常停止，不承诺每次有新帖；法国目录确有分页，近期零回复帖按现有论坛规则不导入。代码回归测试新增分页上限、跳过重复/拒绝、采满停止及无下一页行为；实际验收以CI与现场检测为准。

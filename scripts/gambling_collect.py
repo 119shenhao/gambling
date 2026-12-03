@@ -15,7 +15,8 @@ from collections import Counter
 from itertools import chain, zip_longest
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode, urlsplit, urljoin, unquote, parse_qsl
+from bs4 import BeautifulSoup
 from urllib.request import Request, urlopen
 
 from gambling_forums import discover, parse_topic, parse_topic_pages, source_id
@@ -322,6 +323,100 @@ def discover_source(source, excluded, cap=60):
     return dict(list(found.items())[:cap])
 
 
+# Listing pages, not individual thread reply pages. Keep the limit hard even
+# when a source advertises an unexpectedly large number of pagination links.
+MAX_LISTING_PAGES = 10
+BOUNDED_DISCOVERY_SITES = {"gafa", "joueursinfoservice"}
+
+
+def listing_page_number(site, base, url):
+    root, target = urlsplit(base), urlsplit(url)
+    if target.scheme != "https" or target.netloc != root.netloc:
+        return None
+    path, board = unquote(target.path).rstrip("/"), unquote(root.path).rstrip("/")
+    if site == "joueursinfoservice" and not target.query:
+        if path == board:
+            return 1
+        m = re.fullmatch(re.escape(board) + r"/\(offset\)/(\d+)", path)
+        if m:
+            n = int(m[1])
+            if n > 0 and n % 10 == 0:
+                return n // 10 + 1
+    if site == "gafa":
+        if path == board and not target.query:
+            return 1
+        if not target.query:
+            m = re.fullmatch(re.escape(board) + r"/page/([1-9]\d*)", path)
+            if m:
+                return int(m[1])
+        if path == board:
+            params = parse_qsl(target.query, keep_blank_values=True)
+            if len(params) == 1 and params[0][0] == "paged" and re.fullmatch(r"[1-9]\d*", params[0][1]):
+                return int(params[0][1])
+    return None
+
+
+def bounded_listing_candidates(source, excluded):
+    """Lazy discovery: only follow published same-catalog pagination links.
+    Stop on the success quota (consumer stops iteration), catalog exhaustion,
+    or the hard listing-page limit. No guessed pages or thread truncation.
+    """
+    site = source["id"]
+    configured = source.get("max_listing_pages", MAX_LISTING_PAGES)
+    if type(configured) is not int or not 1 <= configured <= MAX_LISTING_PAGES:
+        raise ValueError("invalid_max_listing_pages")
+    if site not in BOUNDED_DISCOVERY_SITES or len(source.get("listings", [])) != 1:
+        raise ValueError("invalid_bounded_listing_source")
+    base = source["listings"][0]
+    seen = set(excluded)
+    for url in source.get("seed_topics", [])[:80]:
+        try:
+            ident = source_id(site, url)
+        except ValueError:
+            emit("invalid_seed_skipped", site=site)
+            continue
+        if ident not in seen:
+            seen.add(ident)
+            yield ident, url
+    pending, visited = {1: base}, set()
+    fetched = 0
+    successful = 0
+    last_error = None
+    while pending and fetched < configured:
+        number = min(pending)
+        page_url = pending.pop(number)
+        if number in visited:
+            continue
+        visited.add(number)
+        fetched += 1
+        if fetched > 1:
+            time.sleep(1)
+        try:
+            html = fetch_source(page_url)
+            found = discover(site, page_url, html, seen, maximum=60)
+            successful += 1
+        except ValueError as error:
+            last_error = error
+            emit("listing_unavailable", site=site, page=number, reason=str(error))
+            continue
+        # Only use links actually advertised in the current catalog; reject
+        # other hosts, topic URLs, arbitrary queries and pagination cycles.
+        for a in BeautifulSoup(html, "html.parser").select("a[href]"):
+            url = urljoin(page_url, a["href"]).split("#")[0]
+            next_number = listing_page_number(site, base, url)
+            if next_number is not None and next_number > number and next_number not in visited:
+                pending.setdefault(next_number, url)
+        emit("listing_checked", site=site, page=number, candidates=len(found))
+        for ident, url in found.items():
+            if ident not in seen:
+                seen.add(ident)
+                yield ident, url
+    emit("listing_discovery_finished", site=site, pages=fetched,
+         reason="listing_page_limit" if pending else "catalog_exhausted")
+    if not successful and last_error:
+        raise last_error
+
+
 def load_request(file):
     obj = json.loads(file.read_text(encoding="utf-8"))
     if (not isinstance(obj, dict) or set(obj) !=
@@ -533,7 +628,7 @@ def older_board_candidates(site, listings, boards, limit, seen, pages=(2, 3)):
             yield from found.items()
 
 
-def collect_candidates(site, source, eligible, limit, export_dir, listings=(), excluded=(), older_pages=(2, 3)):
+def collect_candidates(site, source, eligible, limit, export_dir, listings=(), excluded=(), older_pages=(2, 3), additional_candidates=()):
     # The site's original IDs still deduplicate topics across boards. Only the
     # successful import count is scoped to each configured automatic listing.
     boards = {urlsplit(url).path.rstrip("/"): Counter() for url in listings}
@@ -542,7 +637,7 @@ def collect_candidates(site, source, eligible, limit, export_dir, listings=(), e
     total = Counter()
     target = limit * len(boards)
     older = older_board_candidates(site, listings, boards, limit, {*excluded, *eligible}, older_pages) if listings else ()
-    for identifier, url in chain(eligible.items(), older):
+    for identifier, url in chain(eligible.items(), older, additional_candidates):
         if total["new_topics"] >= target:
             break
         board = urlsplit(url).path.rstrip("/").rpartition("/")[0] if listings else ""
@@ -558,6 +653,8 @@ def collect_candidates(site, source, eligible, limit, export_dir, listings=(), e
             outcome = Counter(errors=1)
         counts.update(outcome)
         total.update(outcome)
+        if total["new_topics"] >= target:
+            break  # Do not advance a lazy listing generator after reaching quota.
     if listings:
         for board, counts in boards.items():
             emit("board_summary", site=site, board=board.rsplit("/", 1)[-1],
@@ -602,7 +699,12 @@ def main():
             excluded = excluded_ids(site)
             if not isinstance(explicit, list):
                 raise ValueError("invalid_candidate_list")
-            if explicit:
+            bounded = (site in BOUNDED_DISCOVERY_SITES and req["mode"] == "collect"
+                       and not explicit and not args.export_dir)
+            if bounded:
+                candidates = {}
+                emit("bounded_listing_plan", site=site, max_pages=source.get("max_listing_pages", MAX_LISTING_PAGES))
+            elif explicit:
                 candidates = {}
                 for value in explicit:
                     if not isinstance(value, str):
@@ -653,7 +755,8 @@ def main():
                 continue
             counts, target = collect_candidates(
                 site, source, eligible, req["limit"], args.export_dir, listings, excluded,
-                older_pages_for_request(req["request_id"]))
+                older_pages_for_request(req["request_id"]),
+                bounded_listing_candidates(source, excluded) if bounded else ())
             total_topics += counts["new_topics"]
             total_comments += counts["new_comments"]
             total_duplicates += counts["duplicates"]

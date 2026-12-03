@@ -94,6 +94,44 @@ class ParserTests(unittest.TestCase):
         self.assertEqual([call.args[2] for call in attempt.call_args_list],
                          ["family-one", "family-two", "intro-one", "intro-two"])
 
+    def test_fr_listing_follows_real_links_until_two_successes(self):
+        base = "https://www.joueurs-info-service.fr/Forums/Forums-pour-les-joueurs"
+        source = {"id": "joueursinfoservice", "listings": [base], "max_listing_pages": 10}
+        def listing(url):
+            page = collect.listing_page_number(source["id"], base, url)
+            return (f'<a href="{base}/topic-{page}">Topic</a>'
+                    f'<a href="{base}/%28offset%29/{page*10}">Next</a>'
+                    '<a href="https://example.com/story/page/2/">Wrong host</a>')
+        def outcome(site, src, identifier, url, export):
+            if identifier == "topic-2":
+                raise collect.RejectedCandidate("incomplete")
+            return (1, 2, 0)
+        with patch.object(collect, "fetch_source", side_effect=listing) as fetch, \
+                patch.object(collect, "collect_one", side_effect=outcome) as attempt, \
+                patch.object(collect.time, "sleep"):
+            counts, target = collect.collect_candidates(
+                source["id"], source, {}, 2, None,
+                additional_candidates=collect.bounded_listing_candidates(source, {"topic-1"}))
+        self.assertEqual((target, counts["new_topics"], counts["rejected"]), (2, 2, 1))
+        self.assertEqual(fetch.call_count, 4)
+        self.assertEqual([c.args[2] for c in attempt.call_args_list], ["topic-2", "topic-3", "topic-4"])
+
+    def test_listing_limit_and_no_guessed_japanese_pages(self):
+        base = "https://gafa-official.org/story/"
+        source = {"id": "gafa", "listings": [base], "max_listing_pages": 10}
+        def listing(url):
+            n = collect.listing_page_number("gafa", base, url)
+            return f'<a href="{base}page/{n+1}/">Next</a>'
+        with patch.object(collect, "fetch_source", side_effect=listing) as fetch, \
+                patch.object(collect.time, "sleep"):
+            self.assertEqual(list(collect.bounded_listing_candidates(source, {})), [])
+        self.assertEqual(fetch.call_count, 10)
+        with patch.object(collect, "fetch_source", return_value='<a href="/story/story-5882/">Story</a>') as fetch:
+            self.assertEqual(list(collect.bounded_listing_candidates(source, {"5882": "completed"})), [])
+        fetch.assert_called_once_with(base)
+        with self.assertRaisesRegex(ValueError, "invalid_max_listing_pages"):
+            list(collect.bounded_listing_candidates({**source, "max_listing_pages": 11}, {}))
+
     def test_older_page_rotation_is_bounded_and_replayable(self):
         pages = [collect.older_pages_for_request("request-" + str(i)) for i in range(20)]
         self.assertTrue(all(p[:2] == (2, 3) and 4 <= p[2] <= 15 for p in pages))

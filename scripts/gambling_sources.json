@@ -201,6 +201,7 @@
     },
     {
       "id": "gafa",
+      "max_listing_pages": 10,
       "name": "GAFA — ギャンブル依存症家族の会",
       "host": "gafa-official.org",
       "listings": [
@@ -223,6 +224,7 @@
     },
     {
       "id": "joueursinfoservice",
+      "max_listing_pages": 10,
       "name": "Joueurs Info Service — France",
       "host": "www.joueurs-info-service.fr",
       "listings": [
