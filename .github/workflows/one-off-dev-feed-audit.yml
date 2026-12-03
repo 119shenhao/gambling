@@ -1,0 +1,29 @@
+name: One-off DEV homepage feed audit
+on:
+  push:
+    branches: [audit/dev-feed-20261203]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read actual public homepage data without projection misses or mutations
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          const origin='https://dev-gambling-community.119shenhao.workers.dev';
+          const cdn='https://gambling-data-dev.nbn369.com';
+          const ids=new Set(['9ba44c6b-271d-4401-87ae-af1245382f5f','16ee8555-e6aa-419f-a171-dd1ad1d95fe9','8f109ec5-104f-450e-8857-8a872505b8bb','7d2671fc-dc9e-4550-8d0e-30f59c7b89fb','b3b304bf-48b1-4564-8f08-18fe6ee4b6d8','83445780-3a7f-4847-a65e-b20db88a543d','e133dd24-4c5a-4f6b-b920-82ffa6f59729','d793b174-08ff-4b22-928e-c14bd7762cb3','d336587b-e35b-4f35-8dcd-fbfae8907871','d5d55c98-f4dc-43df-9bda-4043d09d6593']);
+          const get=async(url)=>fetch(url,{headers:{Origin:origin},signal:AbortSignal.timeout(12000)});
+          const home=await get(origin+'/'); const html=await home.text();
+          console.log(JSON.stringify({target:'home',http:home.status,hasApp:html.includes('app.js')}));
+          for(const [target,url] of [['CDN',cdn+'/feeds/latest/page-1.json'],['Worker',origin+'/api/topics?sort=latest&offset=0']]){
+            try{
+              const r=await get(url); const b=await r.json(); const t=b.data?.topics??b.topics;
+              const topics=Array.isArray(t)?t.map(x=>({id:x.id,lang:x.source_lang,created_at:x.created_at,updated_at:x.updated_at,entered_at:x.entered_at,imported_at:x.imported_at,source_site:x.source_site})):null;
+              console.log('AUDIT '+JSON.stringify({target,http:r.status,cache:r.headers.get('cf-cache-status'),age:r.headers.get('age'),contentVersion:b.contentVersion,count:topics?.length,previousRunVisible:topics?.filter(x=>ids.has(x.id)).length,topics}));
+            }catch(e){console.log('AUDIT '+JSON.stringify({target,error:e.message}));}
+          }
+          NODE
