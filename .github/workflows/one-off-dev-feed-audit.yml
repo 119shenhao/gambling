@@ -1,4 +1,4 @@
-name: One-off DEV homepage feed audit
+name: One-off DEV homepage browser audit
 on:
   push:
     branches: [audit/dev-feed-20261203]
@@ -7,23 +7,23 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - name: Read actual public homepage data without projection misses or mutations
+      - run: npm install --prefix /tmp/feed-audit --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Read actual browser topic cards
         shell: bash
         run: |
           node --input-type=module <<'NODE'
-          const origin='https://dev-gambling-community.119shenhao.workers.dev';
-          const cdn='https://gambling-data-dev.nbn369.com';
-          const ids=new Set(['9ba44c6b-271d-4401-87ae-af1245382f5f','16ee8555-e6aa-419f-a171-dd1ad1d95fe9','8f109ec5-104f-450e-8857-8a872505b8bb','7d2671fc-dc9e-4550-8d0e-30f59c7b89fb','b3b304bf-48b1-4564-8f08-18fe6ee4b6d8','83445780-3a7f-4847-a65e-b20db88a543d','e133dd24-4c5a-4f6b-b920-82ffa6f59729','d793b174-08ff-4b22-928e-c14bd7762cb3','d336587b-e35b-4f35-8dcd-fbfae8907871','d5d55c98-f4dc-43df-9bda-4043d09d6593']);
-          const get=async(url)=>fetch(url,{headers:{Origin:origin},signal:AbortSignal.timeout(12000)});
-          const home=await get(origin+'/'); const html=await home.text();
-          console.log(JSON.stringify({target:'home',http:home.status,hasApp:html.includes('app.js')}));
-          for(const [target,url] of [['CDN',cdn+'/feeds/latest/page-1.json'],['Worker',origin+'/api/topics?sort=latest&offset=0']]){
-            try{
-              const r=await get(url); const b=await r.json(); const t=b.data?.topics??b.topics;
-              const topics=Array.isArray(t)?t.map(x=>({id:x.id,lang:x.source_lang,created_at:x.created_at,updated_at:x.updated_at,entered_at:x.entered_at,imported_at:x.imported_at,source_site:x.source_site})):null;
-              console.log('AUDIT '+JSON.stringify({target,http:r.status,cache:r.headers.get('cf-cache-status'),age:r.headers.get('age'),contentVersion:b.contentVersion,count:topics?.length,previousRunVisible:topics?.filter(x=>ids.has(x.id)).length,topics}));
-            }catch(e){console.log('AUDIT '+JSON.stringify({target,error:e.message}));}
-          }
+          import {chromium} from '/tmp/feed-audit/node_modules/playwright-core/index.mjs';
+          const ids=['5efbd132-ed6a-424f-9d97-3c9fb991d9b4','e3d07f34-37d1-4dee-974e-4146241bd6d5','f94f2a79-be42-4339-b6a9-08fa383f01a5','66430644-75fc-40ba-bfbd-5c38d89ca3e3','5b3d22ae-c124-4db8-bc9f-dbd53c5741b5','db5e956d-0a25-463b-92a4-1362de8361bb','9b8465da-6e2e-4ecb-86b8-c3a93f7d4369','cc592270-a4b7-442d-b761-d5d9b2673ad7','11c27bc6-cb56-4090-8376-0e779826bb74'];
+          const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          try{
+            const page=await browser.newPage({viewport:{width:393,height:852},locale:'en-US'});
+            await page.route('**/api/translate',r=>r.abort());
+            await page.route('**/api/analytics/**',r=>r.abort());
+            const response=await page.goto('https://dev-gambling-community.119shenhao.workers.dev/?sort=latest',{waitUntil:'domcontentloaded',timeout:20000});
+            await page.locator('.topic-card[data-topic]').first().waitFor({state:'visible',timeout:30000});
+            const shown=await page.locator('.topic-card[data-topic]').evaluateAll(els=>els.map(e=>e.dataset.topic));
+            console.log('BROWSER_AUDIT '+JSON.stringify({http:response.status(),totalCards:shown.length,sort:await page.locator('#sort').inputValue(),currentRunVisible:ids.filter(id=>shown.includes(id)).length,currentRunMissing:ids.filter(id=>!shown.includes(id)),firstNine:shown.slice(0,9)}));
+          }finally{await browser.close();}
           NODE
