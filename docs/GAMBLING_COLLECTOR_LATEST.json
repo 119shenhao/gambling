@@ -2,10 +2,17 @@
   "collector_job_result": "success",
   "events": [
     {
-      "event": "candidate_rejected",
-      "reason": "reply_too_long",
+      "event": "imported",
+      "replies": 1,
       "site": "gamcare",
-      "source_id": "stopping-sports-gambling-sharing-advice"
+      "source_id": "one-two-three-1961-starring-james-cagney",
+      "topic_id": "88aae652-5d14-464f-a898-a437a8c240f9"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "a-day-at-a-moment-123-living-in-this-moment-adam123"
     },
     {
       "event": "candidate_rejected",
@@ -18,18 +25,6 @@
       "reason": "personal_identifier_in_public_content",
       "site": "gamcare",
       "source_id": "starting-again-8"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "happy-gilmore-2-2025-starring-adam-sandler"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "spiritual-contact-the-movie-2013-starring-adam-wilson"
     },
     {
       "board": "family-friends",
@@ -143,7 +138,7 @@
     },
     {
       "board": "new-members-intros-forum",
-      "candidates": 4,
+      "candidates": 3,
       "event": "listing_checked",
       "page": 2,
       "site": "gamcare"
@@ -167,17 +162,23 @@
       "source_id": "day-1-50"
     },
     {
-      "event": "candidate_rejected",
-      "reason": "invalid_gambling_topic",
-      "site": "gamcare",
-      "source_id": "first-day-9"
-    },
-    {
       "board": "recovery-diaries",
-      "candidates": 10,
+      "candidates": 11,
       "event": "listing_checked",
       "page": 2,
       "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "happy-gilmore-2-2025-starring-adam-sandler"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "spiritual-contact-the-movie-2013-starring-adam-wilson"
     },
     {
       "event": "candidate_rejected",
@@ -232,12 +233,6 @@
       "reason": "personal_identifier_in_public_content",
       "site": "gamcare",
       "source_id": "homeward-bound-the-incredible-journey-1993-starring-michael-j-fox"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "maybe-a-little-late"
     },
     {
       "board": "family-friends",
@@ -339,10 +334,16 @@
     },
     {
       "board": "new-members-intros-forum",
-      "candidates": 5,
+      "candidates": 6,
       "event": "listing_checked",
       "page": 3,
       "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "first-day-9"
     },
     {
       "event": "candidate_rejected",
@@ -376,10 +377,16 @@
     },
     {
       "board": "recovery-diaries",
-      "candidates": 8,
+      "candidates": 7,
       "event": "listing_checked",
       "page": 3,
       "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "maybe-a-little-late"
     },
     {
       "event": "candidate_rejected",
@@ -418,20 +425,8 @@
       "source_id": "christopher-robin-2018-starring-ewan-mcgregor"
     },
     {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "24-hours-to-live-2018-starring-ethan-hawke"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "addams-family-values-1993-starring-anjelica-huston"
-    },
-    {
       "board": "family-friends",
-      "candidates": 18,
+      "candidates": 16,
       "event": "listing_checked",
       "page": 8,
       "site": "gamcare"
@@ -456,21 +451,21 @@
     },
     {
       "event": "imported",
-      "replies": 2,
+      "replies": 1,
       "site": "gamcare",
-      "source_id": "discarded-broken-help",
-      "topic_id": "524f6344-addf-4db3-ba72-d2302136bf49"
+      "source_id": "sister-long-term-cg-relapsed-asking-for-money",
+      "topic_id": "efc3a376-d654-481b-a8d4-8a127eedb8d5"
     },
     {
       "event": "imported",
-      "replies": 2,
+      "replies": 13,
       "site": "gamcare",
-      "source_id": "recent-partner-confession",
-      "topic_id": "f8a24a3d-d15b-483a-9fdb-b2a256208756"
+      "source_id": "help-27",
+      "topic_id": "06b8a5c2-1aa9-4f5b-80f7-bb352b49e503"
     },
     {
       "board": "overcoming-problem-gambling",
-      "candidates": 17,
+      "candidates": 15,
       "event": "listing_checked",
       "page": 8,
       "site": "gamcare"
@@ -480,13 +475,6 @@
       "reason": "invalid_gambling_topic",
       "site": "gamcare",
       "source_id": "157-days-i-just-cant-do-this-anymore"
-    },
-    {
-      "event": "imported",
-      "replies": 5,
-      "site": "gamcare",
-      "source_id": "telling-my-partner-2",
-      "topic_id": "5cc64ced-1c82-412e-8cf1-ac2a5eb99407"
     },
     {
       "event": "candidate_rejected",
@@ -532,14 +520,35 @@
     },
     {
       "event": "imported",
-      "replies": 2,
+      "replies": 3,
       "site": "gamcare",
-      "source_id": "today-is-last-straw",
-      "topic_id": "65af8350-3ba3-4070-b79b-c9cc315241a6"
+      "source_id": "im-hoping-to-change",
+      "topic_id": "4db8ded7-394d-4056-bfd6-95f652830cd9"
+    },
+    {
+      "event": "imported",
+      "replies": 1,
+      "site": "gamcare",
+      "source_id": "dealing-with-guilt-shame",
+      "topic_id": "4ce85c89-7d9d-4d13-b17b-9a06493fc4f7"
     },
     {
       "board": "new-members-intros-forum",
-      "candidates": 18,
+      "candidates": 16,
+      "event": "listing_checked",
+      "page": 8,
+      "site": "gamcare"
+    },
+    {
+      "event": "imported",
+      "replies": 3,
+      "site": "gamcare",
+      "source_id": "weatherspoons-slot-machines",
+      "topic_id": "e4e22f1c-9a71-44b8-a619-787753d0b088"
+    },
+    {
+      "board": "recovery-diaries",
+      "candidates": 16,
       "event": "listing_checked",
       "page": 8,
       "site": "gamcare"
@@ -548,49 +557,39 @@
       "event": "candidate_rejected",
       "reason": "personal_identifier_in_public_content",
       "site": "gamcare",
-      "source_id": "need-help-with-gambling-husband"
+      "source_id": "cant-find-my-diary-2"
     },
     {
-      "event": "imported",
-      "replies": 8,
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
       "site": "gamcare",
-      "source_id": "relapsed-multiple-times",
-      "topic_id": "82e04d9b-07a0-4079-8662-a5491685fb35"
+      "source_id": "runaway-train-1985-starring-jon-voight"
     },
     {
-      "event": "imported",
-      "replies": 8,
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
       "site": "gamcare",
-      "source_id": "hir-rock-bottom",
-      "topic_id": "cee8a3cc-f66e-4a47-a380-5ba5023ff172"
+      "source_id": "rockbottom-2024-starring-tom-everett-scott"
     },
     {
-      "board": "recovery-diaries",
-      "candidates": 18,
-      "event": "listing_checked",
-      "page": 8,
-      "site": "gamcare"
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "how-is-everyone-3"
     },
     {
       "event": "imported",
       "replies": 2,
       "site": "gamcare",
-      "source_id": "close-encounters-of-the-third-kind-1977-starring-richard-dreyfuss",
-      "topic_id": "07416f59-2a7e-45b3-a8bb-87cd3b4b2dad"
-    },
-    {
-      "event": "imported",
-      "replies": 1,
-      "site": "gamcare",
-      "source_id": "miami-connection-1987-starring-y-k-kim",
-      "topic_id": "95b97d22-8437-4bc4-a3a6-fdb9664ddd31"
+      "source_id": "everything-everywhere-all-at-once-2022-starring-michelle-yeoh",
+      "topic_id": "98274536-ce79-4bee-b562-77a3edc7501c"
     },
     {
       "board": "family-friends",
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 4,
+      "new_comments": 14,
       "new_topics": 2,
       "rejected": 26,
       "site": "gamcare",
@@ -601,7 +600,7 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 7,
+      "new_comments": 4,
       "new_topics": 2,
       "rejected": 34,
       "site": "gamcare",
@@ -612,9 +611,9 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 16,
+      "new_comments": 5,
       "new_topics": 2,
-      "rejected": 15,
+      "rejected": 14,
       "site": "gamcare",
       "target": 2
     },
@@ -625,7 +624,7 @@
       "event": "board_summary",
       "new_comments": 3,
       "new_topics": 2,
-      "rejected": 31,
+      "rejected": 35,
       "site": "gamcare",
       "target": 2
     },
@@ -633,9 +632,9 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 30,
+      "new_comments": 26,
       "new_topics": 8,
-      "rejected": 106,
+      "rejected": 109,
       "shortfall": 0,
       "site": "gamcare",
       "target": 8
@@ -644,10 +643,10 @@
       "duplicates": 0,
       "errors": 0,
       "event": "run_summary",
-      "new_comments": 32,
+      "new_comments": 36,
       "new_topics": 10,
       "ready_for_unattended_collect": true,
-      "rejected": 118,
+      "rejected": 123,
       "shortfall": 4,
       "target": 14
     }
@@ -656,27 +655,27 @@
   "production_database_writes": false,
   "reason_counts": {
     "empty_post_or_reply": 1,
-    "forum_total_posts_unavailable": 31,
-    "invalid_gambling_topic": 27,
-    "other_error": 12,
+    "forum_total_posts_unavailable": 32,
+    "invalid_gambling_topic": 29,
+    "other_error": 14,
     "pagination_required_but_unavailable": 3,
     "personal_identifier_in_public_content": 43,
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 47360102653,
+  "run_id": 47580335918,
   "run_summary": {
     "duplicates": 0,
     "errors": 0,
     "event": "run_summary",
-    "new_comments": 32,
+    "new_comments": 36,
     "new_topics": 10,
     "ready_for_unattended_collect": true,
-    "rejected": 118,
+    "rejected": 123,
     "shortfall": 4,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/47360102653",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/47580335918",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -704,9 +703,9 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 2,
+      "new_comments": 10,
       "new_topics": 2,
-      "rejected": 5,
+      "rejected": 7,
       "shortfall": 0,
       "site": "joueursinfoservice",
       "target": 2
@@ -715,14 +714,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 30,
+      "new_comments": 26,
       "new_topics": 8,
-      "rejected": 106,
+      "rejected": 109,
       "shortfall": 0,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "86dc03ad6e897efe77a1dc5135ece6a68400f58e"
+  "trigger_commit": "6e1a46090f300a9cf1d82956f0364558fcfe1677"
 }
