@@ -469,13 +469,20 @@ test('SSR HTML CSP allows only its environment-specific R2 JSON host, never broa
  assert.doesNotMatch(seo,/connect-src 'self' ;/);
  assert.doesNotMatch(seo,/connect-src \*/);
  assert.match(seo,/script-src 'self'/);
- assert.match(seo,/frame-ancestors 'none'/);
  assert.match(seo,/object-src 'none'/);
  assert.match(reader,/const eligible=base===HOSTS\[health\?\.environment\]/);
  assert.match(reader,/fetcher\(base\+'\/'\+key/);
  assert.match(read('public/app.js'),/publicReads\(\)\.topic\(topicId,p\)/);
 });
 
+
+test('Worker HTML and static responses permit browser framing',()=>{
+ for(const source of [read('src/seo.ts'),read('public/_headers')]){
+  assert.doesNotMatch(source,/frame-ancestors|x-frame-options/i);
+  assert.match(source,/script-src 'self'/);
+  assert.match(source,/object-src 'none'/);
+ }
+});
 
 test('localized gambling story brands preserve both Chinese names and mobile control space',async()=>{
  const {languages,dictionaries}=await import('../public/i18n.js');
