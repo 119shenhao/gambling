@@ -23,9 +23,8 @@ const pageHeaders=(env:Env,indexable:boolean):Headers=>{
   'pragma':'no-cache',
   'x-content-type-options':'nosniff',
   'referrer-policy':'no-referrer',
-  'x-frame-options':'DENY',
   'permissions-policy':'camera=(), microphone=(), geolocation=()',
-  'content-security-policy':`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' ${jsonCdnOrigin}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`
+  'content-security-policy':`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' ${jsonCdnOrigin}; base-uri 'none'; form-action 'self'; object-src 'none'`
  });
  if(isPreview(env)||!indexable)headers.set('x-robots-tag','noindex, nofollow');
  return headers;

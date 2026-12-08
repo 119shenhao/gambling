@@ -96,7 +96,8 @@ function route(){return {path:location.pathname==='/index.html'?'/':location.pat
 // Entry keys distinguish different visits to the same URL and different search filters.
 const listViews=new Map();
 const listFields=['feed','next','feedVersion','highlights','meNext','contributorId','contributorNext'];
-const navigationKey=()=>crypto.randomUUID();
+// HTTP embedding ancestors disable randomUUID, but getRandomValues still works.
+const navigationKey=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),value=>value.toString(16).padStart(8,'0')).join('');
 let navigationEntry={key:navigationKey(),index:0,url:location.pathname+location.search+location.hash,list:null};
 history.replaceState({...history.state,scNavigation:navigationEntry},'');
 if('scrollRestoration' in history)history.scrollRestoration='manual';
