@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 // Isolated source build. Never connect to a remote D1 or run external content collection.
-for(const args of [['node_modules/typescript/bin/tsc','--noEmit'],['--test','tests/gambling.test.mjs']]){
+for(const args of [['node_modules/typescript/bin/tsc','--noEmit'],['--test','tests/gambling.test.mjs','tests/casino-auth.test.mjs']]){
  const result=spawnSync(process.execPath,args,{stdio:'inherit'});
  if(result.status!==0)throw Error('Source checks failed; refusing build');
 }

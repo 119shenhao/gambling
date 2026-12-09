@@ -8,3 +8,7 @@
 仓库 `119shenhao/gambling`；预定域名 `https://gambling.nbn369.com`；开发分支 `dev`，主分支 `main`。
 
 凡涉及独立数据库、OAuth 和发布，先与原 `119shenhao/spine-community` 完全隔离；再按照 Identity Center `docs/NEW_APP_INTEGRATION_GUIDE.md` 进行开发环境对接和验收。
+
+## Casino Android dev
+
+The dedicated embedded entry is `/embed/casino`. The native Google and forum session contract is maintained in [Identity Center](https://github.com/119shenhao/identity-center/blob/dev/docs/CASINO_ANDROID_NATIVE_AUTH.md). The preview-only feature flag requires migration `0101_casino_embedded_auth.sql`.

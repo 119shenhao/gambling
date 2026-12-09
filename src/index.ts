@@ -1,4 +1,4 @@
-import {Env,HttpError,now,hash,apiRate,json,fail,sameOrigin,currentUser,one,all,stmt} from './core';
+import {Env,HttpError,now,hash,casinoEmbedPath,apiRate,json,fail,sameOrigin,currentUser,one,all,stmt} from './core';
 import {healthSchema} from './health-schema';
 import {scheduleMaintenance} from './maintenance';
 import {authRoute} from './auth';
@@ -35,6 +35,16 @@ export default {
   const url=new URL(req.url),path=url.pathname;
   if(!path.startsWith('/api/')){
    try{
+    if(path===casinoEmbedPath){
+     const response=await seoRoute(req,env,'/');
+     if(!response)return new Response(null,{status:404});
+     const headers=new Headers(response.headers);
+     const csp=headers.get('content-security-policy')||"default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'";
+     headers.set('content-security-policy',csp+'; frame-ancestors https://appassets.androidplatform.net');
+     headers.set('cache-control','no-store');
+     headers.set('x-robots-tag','noindex, nofollow');
+     return new Response(response.body,{status:response.status,headers});
+    }
     const response=await seoRoute(req,env,path);
     if(response)return response;
     return env.ASSETS.fetch(req);

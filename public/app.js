@@ -23,6 +23,16 @@ const readingStorage=(()=>{try{return window.localStorage;}catch{return null;}})
 let readingPreferences=loadReadingPreferences(readingStorage);
 applyReadingPreferences(document.documentElement,readingPreferences);
 const readingText=key=>readingLabels(locale)[key];
+const casinoEmbed=window.parent!==window&&location.pathname==='/embed/casino';
+const casinoGameOrigin='https://appassets.androidplatform.net';
+let casinoCapabilities, casinoAuth, casinoResume, casinoDraft, casinoLogoutPending=false;
+const casinoAuthBridge=casinoEmbed?window.casinoForumAuth:null;
+function casinoMessage(type,requestId,payload={}){
+ window.parent.postMessage({version:1,type,requestId,payload},casinoGameOrigin);
+}
+function casinoRequestId(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),value=>value.toString(16).padStart(2,'0')).join('');
+}
 const state={user:null,identityLogin:false,health:null,terms:[],next:null,feed:[],highlights:[],topic:null,comments:[],notificationItems:[],unread:0,admin:null};
 let sequence=0,observer,toastTimer,translations;
 let analyticsRankingRequest=0;
@@ -37,7 +47,7 @@ const date=n=>new Intl.DateTimeFormat(locale,{month:'short',day:'numeric',year:'
 const termName=id=>state.terms.find(x=>x.id===id)?.label||id;
 const statusHtml=s=>s&&!['published','deleted'].includes(s)?`<span class="status">${esc(t(s))}</span>`:'';
 function errorText(e){const c=e.code;if(e.status===401)return t('loginNote');if(e.status===404)return t('notFound');if(e.status===429)return t('rateLimit');if(['account_muted','account_banned'].includes(c))return t('muted');if(e.status===403)return t('forbidden');if(c?.startsWith('invalid_'))return t('required');return t('errorTitle');}
-async function api(path,options={}){const r=await fetch(path,{credentials:'same-origin',...options,headers:{...(options.body?{'content-type':'application/json'}:{}),...options.headers}});let v;try{v=await r.json();}catch{v={};}if(!r.ok){const e=new Error(v.error||'request_failed');e.code=v.error;e.status=r.status;throw e;}return v;}
+async function api(path,options={}){const r=await fetch(path,{credentials:'same-origin',...options,headers:{...(casinoEmbed?{'x-gambling-embed':'casino-v1'}:{}),...(options.body?{'content-type':'application/json'}:{}),...options.headers}});let v;try{v=await r.json();}catch{v={};}if(!r.ok){const e=new Error(v.error||'request_failed');e.code=v.error;e.status=r.status;throw e;}return v;}
 const send=(path,body,method='POST')=>api(path,{method,body:JSON.stringify(body)});
 const publicReads=()=>publicContentReader(state.health,state.user,api,fetch,locale);
 function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,4500);}
@@ -50,9 +60,21 @@ function showReadingSettings(){
 function readingSettingsCard(){
  return `<section class="panel reading-settings-panel" aria-labelledby="reading-settings-title"><div class="reading-settings-summary"><div><h2 id="reading-settings-title">${esc(readingText('title'))}</h2><p class="subtle">${esc(readingText('hint'))}</p></div>${button(esc(readingText('link')),'reading-options','','primary')}</div></section>`;
 }
-function needUser(){if(state.user)return true;showLogin();return false;}
+function needUser(resume){if(state.user)return true;showLogin(resume);return false;}
 const isPreview=()=>state.health?.environment==='preview'||(!state.health?.environment&&(location.hostname.startsWith('feature-')||['localhost','127.0.0.1'].includes(location.hostname)));
-function showLogin(){
+function showLogin(resume){
+ if(casinoEmbed){
+  if(resume)casinoResume={run:resume,url:location.href};
+  const content=$('#modal-content');
+  if(content.querySelector('#compose-form,#reply-form')){
+   casinoDraft={nodes:[...content.childNodes],url:location.href,scroll:content.scrollTop};
+  }
+  const action=casinoCapabilities?.loginAvailable&&!casinoLogoutPending
+   ?button('G &nbsp; '+esc(t('google')),'casino-google','','primary')
+   :'<p class="notice">'+esc(t('loginSetup'))+'</p>';
+  modal('<h2>'+esc(t('login'))+'</h2><p>'+esc(t('loginNote'))+'</p>'+action);
+  return;
+ }
  const returnTo=encodeURIComponent(location.pathname+location.search+location.hash);
  const login=state.identityLogin
   ?`<a class="button primary" href="/api/auth/identity?return_to=${returnTo}">G &nbsp; ${t('google')}</a>`
@@ -91,7 +113,7 @@ async function showShareTopic(c){
  }
  shareTopicDialog(c,url);
 }
-function route(){return {path:location.pathname==='/index.html'?'/':location.pathname,params:new URLSearchParams(location.search)};}
+function route(){return {path:['/index.html','/embed/casino'].includes(location.pathname)?'/':location.pathname,params:new URLSearchParams(location.search)};}
 // Keep list entries in memory, including all loaded pages and their translation views.
 // Entry keys distinguish different visits to the same URL and different search filters.
 const listViews=new Map();
@@ -148,7 +170,7 @@ function highlight(value){let raw=String(value||'');const words=[...new Set(stat
 function renderChrome(){document.documentElement.lang=locale;const brand=$('#brand-name');brand.textContent=t('eyebrow');brand.closest('.brand').setAttribute('aria-label',t('eyebrow'));$('#language').value=locale;const badge=$('#preview-badge');badge.textContent=isPreview()?t('preview'):'';badge.hidden=!isPreview();const {path,params}=route();
  const nav=(name,href,k,active=false)=>`<a class="nav-link ${active?'active':''}" href="${href}">${icon(k)}${t(name)}</a>`;
  $('#sidebar').innerHTML=`<nav class="primary-nav">${nav('home','/','home',path==='/')}${nav('search','/search','search',path==='/search')}${nav('mySpace','/me','user',path.startsWith('/me'))}<button type="button" class="nav-link nav-compose" data-action="compose">${icon('plus')}${t('newPost')}</button></nav><div class="sidebar-label">${t('spaces')}</div><nav class="secondary-nav">${nav('neck','/search?category=financial-impact','story',params.get('category')==='financial-impact')}${nav('back','/search?category=family-life','story',params.get('category')==='family-life')}${nav('stories','/search?category=personal-story','story',params.get('category')==='personal-story')}</nav>${state.user&&['admin','moderator'].includes(state.user.role)?`<div class="sidebar-label">${t('admin')}</div><nav class="admin-nav">${nav('admin','/admin','shield',path==='/admin')}</nav>`:''}<div class="sidebar-note"><strong>${t('welcome')}</strong>${t('communityReminder')}<p><a href="/privacy">${t('privacy')}</a></p></div>`;
- $('#account-actions').innerHTML=state.user?`<a href="/notifications" class="bell" aria-label="${t('notifications')}">${icon('bell')}${state.unread?`<span class="count">${state.unread>99?'99+':state.unread}</span>`:''}</a><details class="account-menu"><summary class="account-trigger" aria-label="${esc(t('mySpace'))}"><span class="avatar">${esc(state.user.nickname.slice(0,1))}</span><span class="nickname">${esc(state.user.nickname)}</span><span class="account-chevron" aria-hidden="true">▾</span></summary><div class="account-dropdown"><a href="/me">${t('mySpace')}</a><a href="/me?kind=settings">${t('settings')}</a>${['admin','moderator'].includes(state.user.role)?`<a href="/admin">${t('admin')}</a>`:''}<button type="button" data-action="reading-options">${esc(readingText('link'))}</button><button type="button" data-action="logout">${t('logout')}</button></div></details>`:button(t('login'),'login');
+ $('#account-actions').innerHTML=state.user?`<a href="/notifications" class="bell" aria-label="${t('notifications')}">${icon('bell')}${state.unread?`<span class="count">${state.unread>99?'99+':state.unread}</span>`:''}</a><details class="account-menu"><summary class="account-trigger" aria-label="${esc(t('mySpace'))}"><span class="avatar">${esc(state.user.nickname.slice(0,1))}</span><span class="nickname">${esc(state.user.nickname)}</span><span class="account-chevron" aria-hidden="true">▾</span></summary><div class="account-dropdown"><a href="/me">${t('mySpace')}</a><a href="/me?kind=settings">${t('settings')}</a>${['admin','moderator'].includes(state.user.role)?`<a href="/admin">${t('admin')}</a>`:''}<button type="button" data-action="reading-options">${esc(readingText('link'))}</button>${casinoEmbed&&casinoCapabilities?.loginAvailable?button(t('switchGoogleAccount'),'casino-switch'):''}<button type="button" data-action="logout">${t('logout')}</button></div></details>`:button(t('login'),'login');
  $('#right-rail').innerHTML=`<div class="rail-panel"><h3>${t('approach')}</h3><p>${t('approachBody')}</p>${['value1','value2','value3'].map(k=>`<div class="rail-line">${icon('check')}<span>${t(k)}</span></div>`).join('')}</div><div class="rail-panel accent">${icon('leaf')}<h3>${t('careTitle')}</h3><p>${t('careBody')}</p><a class="button" href="/privacy">${t('privacy')}</a></div>${isPreview()?`<p class="subtle">${t('previewOnly')}</p>`:''}`;
  $('#footer').innerHTML=`${t('communityReminder')}<br><a href="/privacy">${t('privacy')}</a>${isPreview()?` · ${t('previewOnly')}`:''}`;
 }
@@ -193,7 +215,7 @@ async function showFeed(n,params,isSearch,force){const query=feedParams(params,i
 function loadButton(){const target=$('#load-area');if(!target)return;target.innerHTML=state.next!==null?button(t('loadMore'),'load-more','','load-more'):'';observer?.disconnect();if(state.next!==null){observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting)loadMore().catch(e=>toast(errorText(e)));},{rootMargin:'100px'});observer.observe(target);}}
 let moreLoading=false;
 async function loadMore(){if(state.next===null||moreLoading)return;moreLoading=true;observer?.disconnect();try{const current=route();const p=feedParams(current.params,current.path==='/search');p.set('offset',state.next);const n=sequence,data=await (current.path==='/search'?api('/api/topics?'+p):publicReads().feed(p,state.feedVersion));if(n!==sequence)return;translations.markPage(data);await translations.prime(data.topics.slice(0,4).map(row=>['topic',row,'summary']));if(n!==sequence)return;state.feedVersion=data.projectionVersion||null;if(data.resetFeed){state.feed=[];$('#feed').replaceChildren();}const seen=new Set(state.feed.map(item=>item.id));const added=data.topics.filter(item=>!seen.has(item.id));state.feed.push(...added);state.next=data.next;$('#feed').insertAdjacentHTML('beforeend',added.map(topicCard).join(''));loadButton();translateVisible(n);}finally{moreLoading=false;}}
-function composer(c=null){if(!needUser())return;const selected=new Set((c?.terms||[]).map(x=>x.id));modal(`<h2>${t(c?'edit':'share')}</h2><form id="compose-form" class="form-grid" data-id="${esc(c?.id||'')}"><label>${t('title')}<input name="title" required maxlength="200" value="${esc(c?.title||'')}"></label><label>${t('body')}<textarea name="body" required maxlength="30000">${esc(c?.body||'')}</textarea></label>${sourceFields(c)}<details><summary>${t('spaces')} · ${t('optional')}</summary><div>${state.terms.map(term=>`<label class="check"><input type="checkbox" name="terms" value="${esc(term.id)}" ${selected.has(term.id)?'checked':''}>${esc(term.label)}</label>`).join('')}</div></details><div class="notice">${t('publicNote')} ${t('translationPrivacy')}</div><button class="button" type="button" disabled>${icon('plus')}${t('imagesOff')}</button><div class="form-actions">${button(t('cancel'),'close-modal')}<button class="button primary" type="submit">${t(c?'save':'publish')}</button></div></form>`);}
+function composer(c=null){if(!needUser(()=>composer(c)))return;const selected=new Set((c?.terms||[]).map(x=>x.id));modal(`<h2>${t(c?'edit':'share')}</h2><form id="compose-form" class="form-grid" data-id="${esc(c?.id||'')}"><label>${t('title')}<input name="title" required maxlength="200" value="${esc(c?.title||'')}"></label><label>${t('body')}<textarea name="body" required maxlength="30000">${esc(c?.body||'')}</textarea></label>${sourceFields(c)}<details><summary>${t('spaces')} · ${t('optional')}</summary><div>${state.terms.map(term=>`<label class="check"><input type="checkbox" name="terms" value="${esc(term.id)}" ${selected.has(term.id)?'checked':''}>${esc(term.label)}</label>`).join('')}</div></details><div class="notice">${t('publicNote')} ${t('translationPrivacy')}</div><button class="button" type="button" disabled>${icon('plus')}${t('imagesOff')}</button><div class="form-actions">${button(t('cancel'),'close-modal')}<button class="button primary" type="submit">${t(c?'save':'publish')}</button></div></form>`);}
 function languageOptions(selected,includeOther=true){return [...languages,...(includeOther?['und']:[])].map(l=>`<option value="${l}" ${l===selected?'selected':''}>${l==='und'?t('otherLanguage'):l==='zh-CN'?'简体中文':l==='zh-TW'?'繁體中文':new Intl.DisplayNames([locale],{type:'language'}).of(l)}</option>`).join('');}
 function sourceFields(c){
  const preferred=postingLanguage(state.user,locale,languages);
@@ -237,7 +259,7 @@ function updateReplyUI(result,editing=false){
  }
  translateVisible(sequence);
 }
-function replyModal(c=null,kind='regular',editing=false,topicId=null){if(!needUser())return;modal(`<h2>${t(editing?'edit':kind==='progress'?'update':'reply')}</h2><form id="reply-form" class="form-grid" data-id="${esc(c?.id||'')}" data-topic-id="${esc(topicId||c?.topic_id||'')}" data-kind="${kind}" data-edit="${editing}"><label>${t('body')}<textarea name="body" required maxlength="12000">${editing?esc(c.body):''}</textarea></label>${sourceFields(editing?c:null)}<div class="notice">${t('publicNote')} ${t('translationPrivacy')}</div><div class="form-actions">${button(t('cancel'),'close-modal')}<button type="submit" class="button primary">${t(editing?'save':'publish')}</button></div></form>`);}
+function replyModal(c=null,kind='regular',editing=false,topicId=null){if(!needUser(()=>replyModal(c,kind,editing,topicId)))return;modal(`<h2>${t(editing?'edit':kind==='progress'?'update':'reply')}</h2><form id="reply-form" class="form-grid" data-id="${esc(c?.id||'')}" data-topic-id="${esc(topicId||c?.topic_id||'')}" data-kind="${kind}" data-edit="${editing}"><label>${t('body')}<textarea name="body" required maxlength="12000">${editing?esc(c.body):''}</textarea></label>${sourceFields(editing?c:null)}<div class="notice">${t('publicNote')} ${t('translationPrivacy')}</div><div class="form-actions">${button(t('cancel'),'close-modal')}<button type="submit" class="button primary">${t(editing?'save':'publish')}</button></div></form>`);}
 async function showMe(n,params){if(!state.user){$('#main').innerHTML=`<div class="profile-title"><h1 class="page-title">${t('mySpace')}</h1></div>${readingSettingsCard()}${empty('login','loginNote',false)}${button(t('google'),'login','','primary')}`;return;}const kind=params.get('kind')||'topics';const tabs=[['topics','myTopics'],['comments','myComments'],['bookmarks','myBookmarks'],['follows','myFollows'],['settings','settings']];$('#main').innerHTML=`<div class="profile-title"><h1 class="page-title">${t('mySpace')}</h1>${button(t('logout'),'logout','','logout-link')}</div>${readingSettingsCard()}<nav class="tabs">${tabs.map(([v,k])=>`<a class="button ${kind===v?'active':''}" href="/me?kind=${v}">${t(k)}</a>`).join('')}</nav><div id="my-content"><div class="loading"><span class="spinner"></span></div></div>`;
  if(kind==='settings'){const u=state.user;$('#my-content').innerHTML=`<section class="panel"><form id="profile-form" class="form-grid"><label>${t('nickname')}<input required name="nickname" maxlength="80" value="${esc(u.nickname)}"></label><label>${t('postingLanguage')}<select name="preferred_locale">${profilePostingLanguageOptions(u,locale,languages,t,languageOptions)}</select></label><label>${t('region')}<input name="public_region" maxlength="80" value="${esc(u.public_region||'')}"></label><div><button class="button primary" type="submit">${t('save')}</button></div></form></section><section class="panel"><h3>${t('settings')}</h3><p class="subtle">${t(isPreview()?'requestNote':'requestNoteProduction')}</p><div class="stack">${button(t('privacyRequest'),'privacy-request')}${button(t('logout'),'logout')}</div><div id="privacy-history"></div></section>`;const p=await api('/api/privacy-requests');if(n===sequence)$('#privacy-history').innerHTML=p.items.map(p=>`<p class="subtle">${t(p.request_type)} · ${esc(p.status)} · ${date(p.requested_at)}</p>`).join('');return;}
  try{const data=await api('/api/me/content?kind='+encodeURIComponent(kind));if(n!==sequence)return;$('#my-content').innerHTML=data.items.length?data.items.map(c=>kind==='comments'?`<article class="topic-card"><a href="/topic/${esc(c.topic_id)}?comment=${esc(c.id)}">${date(c.created_at)} · ${t('reply')}</a>${statusHtml(c.status)}<p class="prose">${c.status==='deleted'?t('deletedComment'):esc(c.body)}</p>${actions(c,'comment')}</article>`:topicCard(c)).join(''):empty('emptyList','emptyBody');state.feed=data.items;state.meNext=data.next;if(data.next!==null)$('#my-content').insertAdjacentHTML('beforeend',button(t('loadMore'),'load-mine','','load-more'));translateVisible(n);}catch(e){if(n===sequence)$('#my-content').innerHTML=errorPanel(e);}}
@@ -313,7 +335,135 @@ async function render(force=false,restore=false){const n=++sequence;renderedList
  if(n===sequence&&state.health?.analyticsEnabled===true)send('/api/pageview',{path:location.pathname}).catch(()=>{});
 }
 function findContent(type,id){return type==='topic'?(state.topic?.id===id?state.topic:state.feed.find(c=>c.id===id)):state.comments.find(c=>c.id===id)||state.feed.find(c=>c.id===id);}
-async function refreshMe(){const me=await api('/api/me');state.user=me.user;state.identityLogin=me.identityConfigured===true;}
+async function refreshMe(signal){const me=await api('/api/me',{signal});state.user=casinoLogoutPending?null:me.user;state.identityLogin=me.identityConfigured===true;}
+function finishCasinoAuth(operation,status){
+ if(casinoAuth!==operation)return;
+ clearTimeout(operation.timeout);
+ operation.controller.abort();
+ casinoAuth=null;
+ casinoMessage('auth.finished',operation.requestId,{status});
+ if(status!=='success'&&status!=='cancelled')toast(t(status==='unsupported'?'loginSetup':'errorTitle'));
+}
+async function startCasinoAuth(switchAccount=false){
+ if(casinoAuth||!casinoCapabilities?.loginAvailable||!casinoAuthBridge||casinoLogoutPending)return;
+ if(switchAccount&&!await casinoLogout())return;
+ const operation={requestId:casinoRequestId(),type:switchAccount?'auth.switchAccount':'auth.login',
+  url:location.href,controller:new AbortController()};
+ casinoAuth=operation;
+ operation.timeout=setTimeout(()=>cancelCasinoAuth('timeout'),180000);
+ try{
+  const prepare=()=>api('/api/auth/sso/prepare',{method:'POST',signal:operation.controller.signal,body:'{}'});
+  let transaction=await prepare();
+  if(!transaction.browser_ready)transaction=await prepare();
+  if(casinoAuth!==operation)return;
+  if(!transaction.browser_ready){
+   casinoCapabilities.loginAvailable=false;
+   finishCasinoAuth(operation,'unsupported');
+   showLogin();
+   return;
+  }
+  operation.transactionId=transaction.transaction_id;
+  operation.binding=transaction.transaction_binding;
+  casinoAuthBridge.postMessage(JSON.stringify({version:1,type:'auth.receive',requestId:operation.requestId,
+   payload:{frameKey:casinoCapabilities.frameKey,transactionBinding:operation.binding}}));
+ }catch(error){finishCasinoAuth(operation,'network_error');}
+}
+function restoreCasinoDraft(){
+ const draft=casinoDraft;
+ casinoDraft=null;
+ if(!draft||draft.url!==location.href)return false;
+ const dialog=$('#modal'),content=$('#modal-content');
+ content.replaceChildren(...draft.nodes);
+ if(!dialog.open)dialog.showModal();
+ content.scrollTop=draft.scroll;
+ dialog.focus({preventScroll:true});
+ return true;
+}
+function cancelCasinoAuth(status='cancelled'){
+ const operation=casinoAuth;
+ if(operation){
+  casinoMessage('auth.cancel',operation.requestId);
+  finishCasinoAuth(operation,status);
+ }
+}
+async function casinoLogout(){
+ casinoResume=null;
+ cancelCasinoAuth();
+ casinoLogoutPending=true;
+ state.user=null;state.unread=0;state.notificationItems=[];renderChrome();
+ const requestId=casinoRequestId();
+ casinoMessage('auth.logout',requestId,{phase:'begin'});
+ return completeCasinoLogout(requestId);
+}
+async function completeCasinoLogout(requestId){
+ try{
+  await send('/api/auth/logout',{});
+  casinoLogoutPending=false;
+  casinoMessage('auth.logout',requestId,{phase:'complete'});
+  return true;
+ }catch(error){toast(t('errorTitle'));return false;}
+}
+if(casinoEmbed){
+ const hello=casinoRequestId();
+ window.addEventListener('message',event=>{
+  const value=event.data;
+  if(event.origin!==casinoGameOrigin||event.source!==window.parent||value?.version!==1)return;
+  if(value.type==='auth.capabilities'&&value.requestId===hello&&!casinoCapabilities){
+   casinoCapabilities=value.payload;
+   if(casinoCapabilities?.logoutPending){
+    casinoLogoutPending=true;state.user=null;renderChrome();
+    if(casinoAuthBridge)void completeCasinoLogout(casinoRequestId());
+   }else void refreshMe().then(()=>{
+    renderChrome();
+    if(state.user&&!$('#modal').open&&!$('#main').querySelector('textarea'))void render(true,true);
+   }).catch(()=>{});
+   return;
+  }
+  const operation=casinoAuth;
+  if(operation?.requestId===value.requestId&&value.type==='auth.result'&&value.status!=='success')
+   finishCasinoAuth(operation,value.status);
+ });
+ if(casinoAuthBridge)casinoAuthBridge.onmessage=async event=>{
+  let value;
+  try{value=JSON.parse(event.data);}catch{return;}
+  const operation=casinoAuth;
+  if(value.version!==1||value.requestId!==operation?.requestId||value.type!=='auth.receive')return;
+  if(value.status==='ready'){
+   casinoMessage(operation.type,operation.requestId,{transactionBinding:operation.binding});
+   return;
+  }
+  if(value.status!=='success'){finishCasinoAuth(operation,value.status);return;}
+  if(operation.consuming)return;
+  operation.consuming=true;
+  try{
+   await api('/api/auth/sso/consume',{method:'POST',signal:operation.controller.signal,
+    body:JSON.stringify({ticket:value.payload.ticket,transaction_id:operation.transactionId})});
+   if(casinoAuth!==operation)return;
+   await refreshMe(operation.controller.signal);
+   if(casinoAuth!==operation)return;
+   if(!state.user){casinoCapabilities.loginAvailable=false;finishCasinoAuth(operation,'unsupported');showLogin();return;}
+   const samePage=operation.url===location.href;
+   const pending=casinoResume;casinoResume=null;
+   finishCasinoAuth(operation,'success');
+   if(samePage&&!restoreCasinoDraft()&&$('#modal').open&&$('#modal-content').querySelector('[data-action=casino-google]'))closeModal();
+   renderChrome();
+   if(samePage&&!$('#modal').open&&!$('#main').querySelector('textarea')){
+    const position=window.scrollY;
+    await render(true,true);
+    if(operation.url===location.href)window.scrollTo(0,position);
+   }
+   if(samePage&&pending?.url===location.href)await pending.run();
+   void refreshUnread();
+  }catch(error){finishCasinoAuth(operation,error.status?'authentication_failed':'network_error');}
+ };
+ window.addEventListener('pagehide',()=>cancelCasinoAuth());
+ document.querySelector('#modal')?.addEventListener('close',()=>{
+  casinoResume=null;
+  cancelCasinoAuth();
+  restoreCasinoDraft();
+ });
+ casinoMessage('auth.hello',hello);
+}
 async function refreshUnread(){if(!state.user)return;try{const r=await api('/api/notifications');state.unread=r.unread;renderChrome();}catch{}}
 function rememberAnalyticsFilters(){
  const url=new URL(location.href);
@@ -340,6 +490,8 @@ async function clicked(el,event){const action=el.dataset.action,{id,type,active}
   catch(e){if(e?.name!=='AbortError')toast(t('shareSystemError'));}
   return;
  }
+ if(action==='casino-google')return startCasinoAuth();
+ if(action==='casino-switch')return startCasinoAuth(true);
  if(action==='login')return showLogin();
  if(action==='reading-options')return showReadingSettings();
  if(action==='reading-reset'){readingPreferences=saveReadingPreferences(readingStorage,document.documentElement,defaultReadingPreferences);return showReadingSettings();}if(action==='close-modal')return closeModal();if(action==='retry')return render();if(action==='compose')return composer();if(action==='privacy'){return navigate('/privacy');}
@@ -383,13 +535,13 @@ async function clicked(el,event){const action=el.dataset.action,{id,type,active}
   if(target.isConnected)await renderProjectionAdmin(target,api,esc,locale);
   return;
  }
- if(['like','bookmark','follow'].includes(action)){if(!needUser())return;const plural=type==='comment'?'comments':'topics';const result=await api(`/api/${plural}/${encodeURIComponent(id)}/${action}`,{method:active==='true'?'DELETE':'PUT'});applyInteractionResult(state,action,type,id,result,$$('[data-action]'),icon,t);if(!result.active&&type==='topic'&&route().path==='/me'&&((action==='bookmark'&&route().params.get('kind')==='bookmarks')||(action==='follow'&&route().params.get('kind')==='follows'))){const area=$('#my-content'),card=$$('[data-topic]',area).find(node=>node.dataset.topic===id);card?.remove();state.feed=state.feed.filter(item=>item.id!==id);if(!state.feed.length&&state.meNext===null)area.innerHTML=empty('emptyList','emptyBody');}if(action!=='like')toast(t('success'));return;}
+ if(['like','bookmark','follow'].includes(action)){if(!needUser(()=>clicked(el,event)))return;const plural=type==='comment'?'comments':'topics';const result=await api(`/api/${plural}/${encodeURIComponent(id)}/${action}`,{method:active==='true'?'DELETE':'PUT'});applyInteractionResult(state,action,type,id,result,$$('[data-action]'),icon,t);if(!result.active&&type==='topic'&&route().path==='/me'&&((action==='bookmark'&&route().params.get('kind')==='bookmarks')||(action==='follow'&&route().params.get('kind')==='follows'))){const area=$('#my-content'),card=$$('[data-topic]',area).find(node=>node.dataset.topic===id);card?.remove();state.feed=state.feed.filter(item=>item.id!==id);if(!state.feed.length&&state.meNext===null)area.innerHTML=empty('emptyList','emptyBody');}if(action!=='like')toast(t('success'));return;}
  if(action==='reply')return type==='topic'?replyModal(null,'regular',false,id):replyModal(findContent('comment',id));if(action==='progress')return replyModal(null,'progress');
  if(action==='edit'){if(!needUser())return;let c=findContent(type,id);if(type==='topic'){if(!c?.body)c=(await api('/api/topics/'+encodeURIComponent(id))).topic;composer(c);}else replyModal(c,c.kind,true);return;}
  if(action==='delete'){if(!needUser())return;modal(`<h2>${t('delete')}</h2><p>${t('confirmDelete')}</p><div class="form-actions">${button(t('cancel'),'close-modal')}${button(t('delete'),'confirm-delete',`data-id="${esc(id)}" data-type="${type}"`,'danger')}</div>`);return;}
  if(action==='confirm-delete'){await api(`/api/${type==='comment'?'comments':'topics'}/${encodeURIComponent(id)}`,{method:'DELETE'});closeModal();await render();return;}
  if(action==='report'||action==='appeal'){if(!needUser())return;modal(`<h2>${t(action)}</h2><form class="form-grid" id="report-form" data-id="${esc(id)}" data-type="${type}" data-kind="${action}"><label>${t('reason')}<textarea class="short" name="reason" required maxlength="${action==='appeal'?2000:120}"></textarea></label>${action==='report'?`<label>${t('detail')} · ${t('optional')}<textarea class="short" name="detail" maxlength="2000"></textarea></label>`:''}<div class="form-actions"><button class="button primary">${t('submit')}</button></div></form>`);return;}
- if(action==='logout'){await send('/api/auth/logout',{});state.user=null;state.unread=0;state.notificationItems=[];for(const saved of listViews.values())saved.translations?.close();listViews.clear();history.replaceState(null,'','/');await render();return;}
+ if(action==='logout'){if(casinoEmbed){await casinoLogout();return;}await send('/api/auth/logout',{});state.user=null;state.unread=0;state.notificationItems=[];for(const saved of listViews.values())saved.translations?.close();listViews.clear();history.replaceState(null,'','/');await render();return;}
  if(action==='privacy-request'){modal(`<h2>${t('privacyRequest')}</h2><p>${t('requestNote')}</p><form id="privacy-form" class="form-grid"><label>${t('requestType')}<select name="type">${['account_delete','personal_data_delete','data_export'].map(k=>`<option value="${k}">${t(k)}</option>`).join('')}</select></label><button class="button primary">${t('submit')}</button></form>`);return;}
  if(action==='read-all'){await send('/api/notifications/read',{all:true});state.unread=0;await render();return;}
  if(action==='read-notification'){event.preventDefault();const item=state.notificationItems[Number(el.dataset.index)];await send('/api/notifications/read',{ids:item.ids});navigate(el.getAttribute('href'));refreshUnread();return;}
@@ -479,7 +631,13 @@ document.addEventListener('submit',async event=>{const form=event.target;if(!(fo
   }
   if(form.id==='admin-form'){await send('/api/admin/'+form.dataset.endpoint,{...JSON.parse(form.dataset.payload),reason:v.reason});closeModal();toast(t('success'));await render();return;}
   if(form.id==='term-form'){await send('/api/admin/taxonomy',{id:form.dataset.id||undefined,term_type:v.term_type,slug:v.slug,labels:{[locale]:v.label},...(v.aliases.trim()?{aliases:v.aliases.split(/[,，]/).map(s=>s.trim()).filter(Boolean)}:{}),reason:v.reason});state.terms=(await api('/api/taxonomy?locale='+locale)).terms;closeModal();toast(t('success'));await render();return;}
- }catch(e){toast(errorText(e));}finally{if(submit)submit.disabled=false;}
+ }catch(e){
+  if(casinoEmbed&&e.status===401&&['compose-form','root-reply','reply-form'].includes(form.id)){
+   state.user=null;
+   renderChrome();
+   showLogin();
+  }else toast(errorText(e));
+ }finally{if(submit)submit.disabled=false;}
 });
 $('#language').addEventListener('change',async e=>{locale=e.target.value;translations?.close();++sequence;localStorage.setItem('gc_locale',locale);try{state.terms=(await api('/api/taxonomy?locale='+locale)).terms;}catch{}await render();});
 document.addEventListener('change',e=>{
@@ -496,7 +654,7 @@ window.addEventListener('popstate',event=>{
  window.scrollTo({top:0,behavior:'instant'});
  render(false,true);
 });
-async function boot(){renderChrome();await Promise.allSettled([refreshMe(),api('/api/health').then(r=>state.health=r),api('/api/taxonomy?locale='+locale).then(r=>state.terms=r.terms)]);await render();refreshUnread();}
+async function boot(){renderChrome();await Promise.allSettled([casinoEmbed?Promise.resolve():refreshMe(),api('/api/health').then(r=>state.health=r),api('/api/taxonomy?locale='+locale).then(r=>state.terms=r.terms)]);await render();refreshUnread();}
 boot();setInterval(()=>{if(document.visibilityState==='visible')refreshUnread();},60000);
 
 
