@@ -1,0 +1,56 @@
+name: Casino native login production D1
+on:
+  push:
+    branches: [main]
+    paths: ['migrations/v1/0101_casino_embedded_auth.sql']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gambling-casino-production-d1
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    if: ${{ github.repository == '119shenhao/gambling' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Apply approved Casino Android production schema' }}
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_ACCOUNT_ID: "289976272520a38732bef34108585e11"
+      CLOUDFLARE_API_TOKEN: ${{ secrets.GAMBLING_PROD_D1_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Isolate the approved migration and target
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+          import {basename,join} from 'node:path';
+          const prod=JSON.parse(readFileSync('wrangler.production-sync.jsonc','utf8'));
+          const db=prod.d1_databases?.[0];
+          if(prod.d1_databases?.length!==1||db.binding!=='PRODUCTION_DB'||db.database_name!=='gambling-community-prod'||
+             db.database_id!=='7bba9ada-589f-493b-8fcf-60265fc0efac')throw Error('Unexpected production D1 target');
+          const migration='migrations/v1/0101_casino_embedded_auth.sql', dir=join(process.env.RUNNER_TEMP,'casino-native-d1');
+          mkdirSync(join(dir,'migrations'),{recursive:true});
+          copyFileSync(migration,join(dir,'migrations',basename(migration)));
+          writeFileSync(join(dir,'wrangler.json'),JSON.stringify({name:'gambling-community',compatibility_date:'2026-11-06',
+            d1_databases:[{...db,migrations_dir:'migrations'}]}));
+          NODE
+          echo "CFG=$RUNNER_TEMP/casino-native-d1/wrangler.json" >> "$GITHUB_ENV"
+      - name: Apply the approved additive schema and verify it
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/wrangler d1 time-travel info gambling-community-prod --config "$CFG" --json > "$RUNNER_TEMP/casino-restore.json"
+          node -e 'if(!require(process.env.RUNNER_TEMP+"/casino-restore.json").bookmark)process.exit(1);'
+          ./node_modules/.bin/wrangler d1 migrations apply PRODUCTION_DB --remote --config "$CFG"
+          ./node_modules/.bin/wrangler d1 execute PRODUCTION_DB --remote --config "$CFG" --command "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('user_sessions','casino_embed_contexts','casino_login_transactions')" --json > "$RUNNER_TEMP/casino-schema.json"
+          node -e 'const a=require(process.env.RUNNER_TEMP+"/casino-schema.json").flatMap(r=>r.results.map(x=>x.name)); if(!["user_sessions","casino_embed_contexts","casino_login_transactions"].every(x=>a.includes(x)))process.exit(1);console.log("Verified the production Casino authentication schema.");'
