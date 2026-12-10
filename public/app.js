@@ -336,11 +336,22 @@ async function render(force=false,restore=false){const n=++sequence;renderedList
 }
 function findContent(type,id){return type==='topic'?(state.topic?.id===id?state.topic:state.feed.find(c=>c.id===id)):state.comments.find(c=>c.id===id)||state.feed.find(c=>c.id===id);}
 async function refreshMe(signal){const me=await api('/api/me',{signal});state.user=casinoLogoutPending?null:me.user;state.identityLogin=me.identityConfigured===true;}
+function casinoLoginNotice(message){
+ const notice=document.createElement('p');
+ notice.className='notice';
+ notice.setAttribute('role','status');
+ const dialogContent=$('#modal[open] #modal-content');
+ if(dialogContent)dialogContent.append(notice);
+ else $('.topbar').after(notice);
+ notice.textContent=message;
+ return notice;
+}
 function finishCasinoAuth(operation,status){
  if(casinoAuth!==operation)return;
  clearTimeout(operation.timeout);
  operation.controller.abort();
  casinoAuth=null;
+ operation.notice?.remove();
  casinoMessage('auth.finished',operation.requestId,{status});
  if(status!=='success'&&status!=='cancelled')toast(t(status==='unsupported'?'loginSetup':'errorTitle'));
 }
@@ -350,6 +361,7 @@ async function startCasinoAuth(switchAccount=false){
  const operation={requestId:casinoRequestId(),type:switchAccount?'auth.switchAccount':'auth.login',
   url:location.href,controller:new AbortController()};
  casinoAuth=operation;
+ operation.notice=casinoLoginNotice(t('casinoLoginPending'));
  operation.timeout=setTimeout(()=>cancelCasinoAuth('timeout'),180000);
  try{
   const prepare=()=>api('/api/auth/sso/prepare',{method:'POST',signal:operation.controller.signal,body:'{}'});
@@ -447,6 +459,10 @@ if(casinoEmbed){
    finishCasinoAuth(operation,'success');
    if(samePage&&!restoreCasinoDraft()&&$('#modal').open&&$('#modal-content').querySelector('[data-action=casino-google]'))closeModal();
    renderChrome();
+   if($('#modal').open){
+    const notice=casinoLoginNotice(t('casinoLoginSuccess'));
+    setTimeout(()=>notice.remove(),4500);
+   }else toast(t('casinoLoginSuccess'));
    if(samePage&&!$('#modal').open&&!$('#main').querySelector('textarea')){
     const position=window.scrollY;
     await render(true,true);

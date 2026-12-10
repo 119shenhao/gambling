@@ -1,5 +1,9 @@
 # 项目状态 — Gambling Community
 
+## Casino Android sign-in feedback
+
+The embedded forum displays a pending sign-in status through ticket redemption and shows a success notice after `/api/me` confirms the forum session. An isolated Chrome test with a simulated Android bridge verified pending status, cancellation cleanup and delayed redemption. Actual-device UI and production release are separate acceptance steps.
+
 - 2026-11-21 新建空仓库 `119shenhao/gambling`，main 仅有项目入口，dev 进行源码移植。
 - 采用 `spine-community/main` 通用代码，并改造产品命名、分类、SEO 域名、统一身份登录新用户映射。
 - 所有原站 D1/R2、Google OAuth、采集/同步生产任务均未迁入；新站仅能本地使用独立 D1。公开站点及生产 OAuth 尚未配置。

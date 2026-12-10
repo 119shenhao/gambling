@@ -38,6 +38,8 @@ languageReview:['Language review','语言核对','Revisión de idiomas','Revisã
 login:['Sign in','登录','Iniciar sesión','Entrar','Anmelden','Se connecter','ログイン'],
 logout:['Sign out','退出登录','Cerrar sesión','Sair','Abmelden','Se déconnecter','ログアウト'],
 google:['Continue with Google','使用 Google 登录','Continuar con Google','Continuar com Google','Mit Google fortfahren','Continuer avec Google','Google で続行'],
+casinoLoginPending:['Signing in…','正在登录…','Iniciando sesión…','Entrando…','Anmeldung läuft…','Connexion en cours…','ログイン中…'],
+casinoLoginSuccess:['Signed in successfully','登录成功','Sesión iniciada','Login concluído','Anmeldung erfolgreich','Connexion réussie','ログインしました'],
 switchGoogleAccount:['Switch Google account','切换 Google 账号','Cambiar de cuenta de Google','Trocar conta do Google','Google-Konto wechseln','Changer de compte Google','Google アカウントを切り替える'],
 googleDirect:['Sign in directly with Google','直接使用 Google 登录','Iniciar sesión directamente con Google','Entrar diretamente com o Google','Direkt mit Google anmelden','Se connecter directement avec Google','Google で直接ログイン'],
 loginNote:['Browse freely. Sign in to join the conversation.','可自由浏览，登录后即可参与讨论。','Explora libremente. Inicia sesión para participar.','Explore livremente. Entre para participar.','Frei stöbern. Zum Mitmachen anmelden.','Explorez librement. Connectez-vous pour participer.','閲覧は自由です。参加するにはログインしてください。'],

@@ -1,5 +1,7 @@
 /** Shared Traditional Chinese interface for Taiwan, Hong Kong and Macau. */
 export const traditionalChinese = {
+casinoLoginPending:"正在登入…",
+casinoLoginSuccess:"登入成功",
 contentSource:"來源",
 topContributors:"活躍使用者排行榜",
 contributorHint:"只統計真實使用者公開發表的貼文及回覆，不包含採集及同步匯入內容。",
