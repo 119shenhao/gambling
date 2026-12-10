@@ -28,10 +28,6 @@ if(cfg.name!=='gambling-community'||cfg.keep_vars!==true||
  preview.TRANSLATION_DAILY_LIMIT!=='5000'||preview.TRANSLATION_ENABLED!=='true'||
  preview.TRANSLATOR_KEY!==undefined)
  throw Error('Production translation environment or D1 isolation mismatch.');
-const verified=Date.parse(v.TRANSLATOR_F0_VERIFIED_AT||'');
-if(!Number.isFinite(verified)||verified>Date.now()||
- Date.now()-verified>31*86400*1000)
- throw Error('Azure F0 verification marker stale; refusing production enablement.');
 const runner='node_modules/wrangler/bin/wrangler.js';
 function invoke(args){
  const r=spawnSync(process.execPath,[runner,...args],{

@@ -95,7 +95,8 @@ test('Azure DEV/PROD shared-key budget is protected by a 25k/month environment c
  assert.equal(c.vars.TRANSLATION_ENABLED,'true');
  assert.equal(c.previews.vars.TRANSLATION_ENABLED,'true');
  assert.equal(c.previews.vars.TRANSLATOR_REGION,'eastus');
- assert.equal(c.previews.vars.TRANSLATOR_F0_VERIFIED_AT,'2026-11-09T06:14:50Z');
+ assert.equal(c.previews.vars.TRANSLATOR_F0_VERIFIED_AT,undefined);
+ assert.equal(c.vars.TRANSLATOR_F0_VERIFIED_AT,undefined);
  assert.equal(c.previews.vars.TRANSLATOR_KEY,undefined);
  assert.equal(c.vars.TRANSLATOR_KEY,undefined);
  assert.equal(c.previews.vars.TRANSLATION_DAILY_LIMIT,'5000');
@@ -644,4 +645,14 @@ test('translation budget preflight precedes lease and full teaser uses a guarded
  assert.match(s,/topic_translations\.source_version=excluded\.source_version/);
  assert.match(s,/topic_translations\.body_text IS NOT excluded\.body_text/);
  assert.match(s,/const reservation=await one\(db,/);
+});
+
+
+test('Azure translation has no expiring F0 verification or permanent provider block; all three quota checks remain',()=>{
+ const source=read('src/translation.ts'),admin=read('src/admin.ts');
+ assert.doesNotMatch(source,/verifiedFreeTierAt|free_tier_not_verified|provider_blocked_at|config\.verifiedAt/);
+ assert.doesNotMatch(admin,/translation_free_tier_not_verified/);
+ for(const reason of ['daily_limit_reached','monthly_limit_reached','rolling_31_day_limit_reached'])assert.ok(source.includes(reason));
+ assert.match(source,/day,chars,daily,month,chars,monthly,day,chars,monthly/);
+ assert.match(source,/cooldown_until=max\(cooldown_until,unixepoch\(\)\+300\)/);
 });

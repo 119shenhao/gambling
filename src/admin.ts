@@ -202,7 +202,6 @@ export async function adminRoute(req:Request,env:Env,user:Row|null,path:string):
       if(env.APP_ENV!=='preview'&&env.APP_ENV!=='production')fail(403,'translation_not_available');
       if(!translationConfigured(env))fail(409,'translation_credentials_not_ready');
       const budget=await translationBudgetStatus(env);
-      if(!budget.provider.freeTierVerified)fail(409,'translation_free_tier_not_verified');
       if(budget.activeProvider!=='azure'||budget.monthly.limit>azureSiteMaxMonthly(env))
         fail(409,'translation_shared_quota_invalid');
     }

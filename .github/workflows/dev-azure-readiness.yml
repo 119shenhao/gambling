@@ -33,11 +33,10 @@ jobs:
                   workerEnabled:s.workerEnabled,
                   keyConfigured:s.keyConfigured,
                   regionConfigured:s.regionConfigured,
-                  freeTierVerified:s.freeTierVerified,
                   databaseEnabled:s.databaseEnabled,
                   translationConfigured:data.translationConfigured
                 }));
-                if(s.keyConfigured===true&&s.workerEnabled===true&&s.regionConfigured===true&&s.freeTierVerified===true&&data.translationReady===true){
+                if(s.keyConfigured===true&&s.workerEnabled===true&&s.regionConfigured===true&&data.translationReady===true){
                   console.log('PASS: DEV Preview has nonempty Azure Translator Secret, configured region and translation schema.');
                   ok=true;break;
                 }
