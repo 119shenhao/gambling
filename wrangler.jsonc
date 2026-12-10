@@ -20,6 +20,7 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/*",
+      "/embed/casino",
       "/",
       "/index.html",
       "/topic/*",
@@ -35,6 +36,7 @@
   },
   "vars": {
     "APP_ENV": "production",
+    "CASINO_EMBED_AUTH_ENABLED": "true",
     "PUBLIC_CONTENT_ENABLED": "true",
     "PUBLIC_CONTENT_READS": "true",
     "PUBLIC_CONTENT_FALLBACK": "true",

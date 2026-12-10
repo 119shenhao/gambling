@@ -2,6 +2,7 @@ export interface Env {
   ASSETS: Fetcher; DB: D1Database; GOOGLE_CLIENT_ID?: string; GOOGLE_CLIENT_SECRET?: string;
   IDENTITY_LOGIN_ENABLED?: string; IDENTITY_ISSUER?: string; IDENTITY_REDIRECT_URI?: string;
   IDENTITY_CLIENT_ID?: string; IDENTITY_CLIENT_SECRET?: string;
+  CASINO_EMBED_AUTH_ENABLED?: string;
   ADMIN_CENTER_OWNER_SHA256?: string;
   ADMIN_GOOGLE_SUB?: string; TRANSLATOR_KEY?: string; TRANSLATOR_REGION?: string;
   TRANSLATOR_ENDPOINT?: string; TRANSLATOR_F0_VERIFIED_AT?: string;
@@ -110,9 +111,21 @@ export async function ensureVerifiedCenterOwnerAdmin(env:Env,uid:string,centerUs
  return Boolean(role);
 }
 
+export const casinoEmbedPath='/embed/casino';
+export const casinoEmbedCookie='__Host-gc_embed';
+export const casinoEmbedded=(req: Request)=>req.headers.get('x-gambling-embed')==='casino-v1';
+
 export async function currentUser(req: Request, env: Env): Promise<Row|null> {
-  const token=cookie(req,'gc_session');if(!token)return null;
-  const user=await one(env.DB,`SELECT u.*,s.id session_id FROM user_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND s.revoked_at IS NULL AND u.status='active' AND u.is_system=0`,await hash(token),now());
+  const embedded=casinoEmbedded(req);
+  if(embedded && env.CASINO_EMBED_AUTH_ENABLED!=='true')return null;
+  const token=cookie(req,embedded?casinoEmbedCookie:'gc_session');if(!token)return null;
+  const base=`SELECT u.*,s.id session_id FROM user_sessions s JOIN users u ON u.id=s.user_id
+    WHERE s.token_hash=? AND s.expires_at>? AND s.revoked_at IS NULL AND u.status='active' AND u.is_system=0`;
+  // Before enabling the preview, old databases and ordinary browser sessions
+  // can continue using the original schema.
+  const user=env.CASINO_EMBED_AUTH_ENABLED==='true'
+    ?await one(env.DB,base+' AND s.session_kind=?',await hash(token),now(),embedded?'casino_embed':'web')
+    :await one(env.DB,base,await hash(token),now());
   if(!user)return null;
   const roles=await all(env.DB,'SELECT role FROM user_roles WHERE user_id=?',user.id);
   let isAdmin=roles.some(r=>r.role==='admin');

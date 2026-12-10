@@ -1,4 +1,4 @@
-import {Env,Row,one,stmt,now,id,hash,b64,randomToken,cookie,fail,json,ensureVerifiedCenterOwnerAdmin} from './core';
+import {Env,Row,one,stmt,now,id,hash,b64,randomToken,cookie,fail,json,ensureVerifiedCenterOwnerAdmin,body,casinoEmbedded,casinoEmbedCookie} from './core';
 
 const googleJwks='https://www.googleapis.com/oauth2/v3/certs';
 const googleIssuers=['https://accounts.google.com','accounts.google.com'];
@@ -56,6 +56,12 @@ export function identityLoginConfig(env:Env,origin:string){
 }
 
 const sessionCookie=(req:Request,value:string,age=2592000)=>`gc_session=${value}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${age}${new URL(req.url).protocol==='https:'?'; Secure':''}`;
+const embedAge=7*86400;
+const embedContext='__Host-gc_embed_context';
+const tokenPattern=/^[A-Za-z0-9_-]{43}$/;
+function embedCookie(name:string,value:string,age:number){
+  return name+'='+value+'; Path=/; Max-Age='+age+'; Secure; HttpOnly; SameSite=None';
+}
 const flowCookie=(value:string,age=600)=>`${identityStateCookie}=${value}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
 function redirect(location:string,cookieValue?:string){
   const headers=new Headers({location,'cache-control':'no-store','referrer-policy':'no-referrer'});
@@ -87,8 +93,21 @@ async function requireActiveMember(db:D1Database,uid:string){
   if(user?.status!=='active'||user.is_system)fail(403,'account_unavailable');
 }
 
-async function startSession(req:Request,db:D1Database,uid:string,returnTo='/'){
+async function startSession(req:Request,db:D1Database,uid:string,returnTo='/',browserHash?:string){
   const token=randomToken();
+  if(browserHash){
+    const old=cookie(req,casinoEmbedCookie),current=now(),tokenHash=await hash(token);
+    const result=await db.batch<Row>([
+      stmt(db,`INSERT INTO user_sessions(id,user_id,token_hash,expires_at,session_kind,embed_context_hash)
+        SELECT ?,id,?,?,'casino_embed',? FROM users WHERE id=? AND status='active' AND is_system=0
+          AND EXISTS (SELECT 1 FROM casino_embed_contexts WHERE browser_hash=? AND expires_at>?) RETURNING id`,
+        id(),tokenHash,current+embedAge,browserHash,uid,browserHash,current),
+      stmt(db,`UPDATE user_sessions SET revoked_at=? WHERE token_hash=? AND session_kind='casino_embed'
+        AND EXISTS (SELECT 1 FROM user_sessions WHERE token_hash=?)`,current,await hash(old),tokenHash)
+    ]);
+    if(!result[0].results?.length)fail(403,'account_unavailable');
+    return json({ok:true},200,{'set-cookie':embedCookie(casinoEmbedCookie,token,embedAge)});
+  }
   const created=await one(db,`INSERT INTO user_sessions(id,user_id,token_hash,expires_at)
     SELECT ?,id,?,? FROM users WHERE id=? AND status='active' AND is_system=0 RETURNING id`,id(),await hash(token),now()+2592000,uid);
   if(!created)fail(403,'account_unavailable');
@@ -165,6 +184,56 @@ async function identityRoute(req:Request,env:Env,url:URL){
   return signedIn;
 }
 
+async function casinoLogin(req:Request,env:Env,path:string,url:URL){
+  const config=identityLoginConfig(env,url.origin);
+  if(!casinoEmbedded(req)||env.CASINO_EMBED_AUTH_ENABLED!=='true'||!config)fail(503,'embedded_login_unavailable');
+  const context=cookie(req,embedContext);
+  const current=now(),browserHash=tokenPattern.test(context)?await hash(context):null;
+  if(path.endsWith('/prepare')){
+    const active=browserHash&&await one(env.DB,'SELECT 1 FROM casino_embed_contexts WHERE browser_hash=? AND expires_at>?',browserHash,current);
+    if(!active){
+      const fresh=randomToken();
+      await env.DB.batch([
+        stmt(env.DB,'DELETE FROM casino_embed_contexts WHERE expires_at<=?',current),
+        stmt(env.DB,'INSERT INTO casino_embed_contexts(browser_hash,expires_at) VALUES(?,?)',await hash(fresh),current+embedAge)
+      ]);
+      return json({browser_ready:false},200,{'set-cookie':embedCookie(embedContext,fresh,embedAge)});
+    }
+    const transaction=randomToken();
+    await env.DB.batch([
+      stmt(env.DB,'DELETE FROM casino_login_transactions WHERE expires_at<=?',current),
+      stmt(env.DB,'INSERT INTO casino_login_transactions(id,browser_hash,expires_at) VALUES(?,?,?)',transaction,await hash(context),current+300)
+    ]);
+    return json({browser_ready:true,transaction_id:transaction,transaction_binding:b64(new Uint8Array(
+      await crypto.subtle.digest('SHA-256',new TextEncoder().encode(transaction))
+    ))});
+  }
+
+  const data=await body(req);
+  if(!browserHash||typeof data.transaction_id!=='string'||!tokenPattern.test(data.transaction_id)||
+      typeof data.ticket!=='string'||!/^[A-Za-z0-9_-]{54}$/.test(data.ticket))fail(401,'invalid_sso_transaction');
+  const saved=await one(env.DB,`DELETE FROM casino_login_transactions WHERE id=? AND browser_hash=?
+    AND expires_at>? RETURNING id`,data.transaction_id,browserHash,current);
+  if(!saved)fail(401,'invalid_sso_transaction');
+  const binding=b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(saved.id))));
+  let response:Response;
+  try{
+    response=await fetch(config.issuer+'/v1/sso/tickets/redeem',{
+      method:'POST',redirect:'manual',signal:AbortSignal.timeout(10000),
+      headers:{authorization:'Basic '+btoa(config.clientId+':'+config.clientSecret),'content-type':'application/json'},
+      body:JSON.stringify({ticket:data.ticket,transaction_binding:binding})
+    });
+  }catch{return fail(503,'identity_provider_unavailable');}
+  if(!response.ok)fail(response.status===401?401:503,response.status===401?'invalid_ticket':'identity_provider_unavailable');
+  const claims=await response.json().catch(()=>null) as {user_id?:string,client_id?:string}|null;
+  if(claims?.client_id!==config.clientId||typeof claims.user_id!=='string'||
+      !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(claims.user_id))fail(401,'invalid_identity');
+  const uid=await findOrCreateUser(env.DB,'identity_center',claims.user_id);
+  await requireActiveMember(env.DB,uid);
+  await ensureVerifiedCenterOwnerAdmin(env,uid,claims.user_id);
+  return startSession(req,env.DB,uid,'/',browserHash);
+}
+
 export async function authRoute(req:Request,env:Env,user:Row|null,path:string):Promise<Response|null>{
   const url=new URL(req.url);
   if(req.method==='GET'&&(path==='/api/auth/identity'||path===identityCallback))return identityRoute(req,env,url);
@@ -173,7 +242,23 @@ export async function authRoute(req:Request,env:Env,user:Row|null,path:string):P
   // including requests from cached old clients, without token exchange or D1 writes.
   if(path==='/api/auth/google'||path==='/api/auth/callback')
     fail(410,'direct_google_login_disabled');
+  if(req.method==='POST'&&['/api/auth/sso/prepare','/api/auth/sso/consume'].includes(path))
+    return casinoLogin(req,env,path,url);
   if(path==='/api/auth/logout'&&req.method==='POST'){
+    if(casinoEmbedded(req)){
+      if(env.CASINO_EMBED_AUTH_ENABLED!=='true')fail(503,'embedded_login_unavailable');
+      const token=cookie(req,casinoEmbedCookie),context=cookie(req,embedContext);
+      const browserHash=await hash(context);
+      await env.DB.batch([
+        stmt(env.DB,"UPDATE user_sessions SET revoked_at=? WHERE session_kind='casino_embed' AND (token_hash=? OR embed_context_hash=?)",
+          now(),await hash(token),browserHash),
+        stmt(env.DB,'DELETE FROM casino_login_transactions WHERE browser_hash=?',browserHash),
+        stmt(env.DB,'DELETE FROM casino_embed_contexts WHERE browser_hash=?',browserHash)
+      ]);
+      const response=json({ok:true},200,{'set-cookie':embedCookie(casinoEmbedCookie,'',0)});
+      response.headers.append('set-cookie',embedCookie(embedContext,'',0));
+      return response;
+    }
     if(user)await stmt(env.DB,'UPDATE user_sessions SET revoked_at=? WHERE id=?',now(),user.session_id).run();
     return json({ok:true},200,{'set-cookie':sessionCookie(req,'',0)});
   }
