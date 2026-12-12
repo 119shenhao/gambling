@@ -208,6 +208,8 @@ dictionaries['zh-TW']=traditionalChinese;
 const gamblingCopy={
   "en": {
     "eyebrow": "Gambling Stories",
+    "openWebsiteToContinue": "Open the website to continue",
+    "openWebsite": "Open website",
     "hero": "Real Stories. Real Impacts. Open Discussion.",
     "intro": "A place to share experiences and discuss how gambling affects finances, relationships and daily life. Perspectives are welcome without a prescribed conclusion.",
     "neck": "Financial impact",
@@ -229,6 +231,8 @@ const gamblingCopy={
   },
   "zh-CN": {
     "eyebrow": "戒赌社区",
+    "openWebsiteToContinue": "继续操作需要打开网页",
+    "openWebsite": "打开网页",
     "hero": "真实故事 · 真实影响 · 开放讨论",
     "intro": "分享戒赌经历，认识赌博对经济、家庭和生活的影响。尊重事实，鼓励远离赌博，也尊重每个人的真实经历。",
     "neck": "经济影响",
@@ -250,6 +254,8 @@ const gamblingCopy={
   },
   "zh-TW": {
     "eyebrow": "戒賭社區",
+    "openWebsiteToContinue": "繼續操作需要開啟網頁",
+    "openWebsite": "開啟網頁",
     "hero": "真實故事 · 真實影響 · 開放討論",
     "intro": "分享戒賭經歷，了解賭博對經濟、家庭和生活的影響。尊重事實，鼓勵遠離賭博，也尊重每個人的真實經歷。",
     "neck": "經濟影響",
@@ -271,6 +277,8 @@ const gamblingCopy={
   },
   "es": {
     "eyebrow": "Historias de apuestas",
+    "openWebsiteToContinue": "Abre el sitio web para continuar",
+    "openWebsite": "Abrir sitio web",
     "hero": "Historias reales. Impactos reales. Debate abierto.",
     "intro": "Un espacio para compartir experiencias y conversar sin juicios sobre el juego de azar y sus consecuencias.",
     "neck": "Impacto económico",
@@ -285,6 +293,8 @@ const gamblingCopy={
   },
   "pt-BR": {
     "eyebrow": "Histórias de apostas",
+    "openWebsiteToContinue": "Abra o site para continuar",
+    "openWebsite": "Abrir site",
     "hero": "Histórias reais. Impactos reais. Discussão aberta.",
     "intro": "Compartilhe experiências e discuta sem julgamentos os impactos dos jogos de azar.",
     "neck": "Impacto financeiro",
@@ -299,6 +309,8 @@ const gamblingCopy={
   },
   "de": {
     "eyebrow": "Glücksspielgeschichten",
+    "openWebsiteToContinue": "Öffne die Website, um fortzufahren",
+    "openWebsite": "Website öffnen",
     "hero": "Echte Geschichten. Echte Folgen. Offene Diskussion.",
     "intro": "Ein Raum für Erfahrungen und sachliche Diskussionen über die Auswirkungen von Glücksspiel.",
     "neck": "Finanzielle Folgen",
@@ -313,6 +325,8 @@ const gamblingCopy={
   },
   "fr": {
     "eyebrow": "Récits de jeux d’argent",
+    "openWebsiteToContinue": "Ouvrez le site web pour continuer",
+    "openWebsite": "Ouvrir le site web",
     "hero": "Histoires réelles. Impacts réels. Discussion ouverte.",
     "intro": "Un espace pour partager des expériences et discuter sans jugement des conséquences des jeux d'argent.",
     "neck": "Conséquences financières",
@@ -327,6 +341,8 @@ const gamblingCopy={
   },
   "ja": {
     "eyebrow": "ギャンブル体験談",
+    "openWebsiteToContinue": "続けるにはウェブサイトを開いてください",
+    "openWebsite": "ウェブサイトを開く",
     "hero": "実際の経験。現実への影響。自由な議論。",
     "intro": "ギャンブルが生活に与える影響について、体験を共有し、判断を押し付けずに話し合う場です。",
     "neck": "経済的な影響",

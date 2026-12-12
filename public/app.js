@@ -62,7 +62,11 @@ function readingSettingsCard(){
 }
 function needUser(resume){if(state.user)return true;showLogin(resume);return false;}
 const isPreview=()=>state.health?.environment==='preview'||(!state.health?.environment&&(location.hostname.startsWith('feature-')||['localhost','127.0.0.1'].includes(location.hostname)));
+const externalGameLogin=window.parent!==window&&new URLSearchParams(location.search).get('game_login')==='external';
 function showLogin(resume){
+ if(externalGameLogin){
+  return modal(`<h2>${esc(t('openWebsiteToContinue'))}</h2>${button(esc(t('openWebsite')),'open-website','','primary')}`);
+ }
  if(casinoEmbed){
   if(resume)casinoResume={run:resume,url:location.href};
   const content=$('#modal-content');
@@ -157,6 +161,7 @@ function returnToList(){
 function navigate(path){
  const url=new URL(path,location.origin);
  if(url.origin!==location.origin||url.pathname.startsWith('/api/'))return;
+ if(externalGameLogin)url.searchParams.set('game_login','external');
  const destination=url.pathname+url.search+url.hash;
  if(destination===location.pathname+location.search+location.hash)return;
  saveListView();
@@ -509,6 +514,7 @@ async function clicked(el,event){const action=el.dataset.action,{id,type,active}
  if(action==='casino-google')return startCasinoAuth();
  if(action==='casino-switch')return startCasinoAuth(true);
  if(action==='login')return showLogin();
+ if(action==='open-website'&&externalGameLogin)return window.parent.postMessage('gambling:open-website','*');
  if(action==='reading-options')return showReadingSettings();
  if(action==='reading-reset'){readingPreferences=saveReadingPreferences(readingStorage,document.documentElement,defaultReadingPreferences);return showReadingSettings();}if(action==='close-modal')return closeModal();if(action==='retry')return render();if(action==='compose')return composer();if(action==='privacy'){return navigate('/privacy');}
  if(action==='load-more')return loadMore();
