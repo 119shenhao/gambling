@@ -2,6 +2,42 @@
   "collector_job_result": "failure",
   "events": [
     {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "i-feel-so-alone-3"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "doing-it-solo"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "pagination_required_but_unavailable",
+      "site": "gamcare",
+      "source_id": "pokemon-trading"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "pagination_required_but_unavailable",
+      "site": "gamcare",
+      "source_id": "hes-doing-it-again-i-think"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "should-i-leavw-my-gambling-boyfriend"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "personal_identifier_in_public_content",
+      "site": "gamcare",
+      "source_id": "should-i-leavw-my-gambling-boyfriend-2"
+    },
+    {
       "board": "overcoming-problem-gambling",
       "candidates": 10,
       "event": "listing_checked",
@@ -95,10 +131,16 @@
     },
     {
       "board": "recovery-diaries",
-      "candidates": 7,
+      "candidates": 8,
       "event": "listing_checked",
       "page": 2,
       "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "the-best-gifts"
     },
     {
       "event": "candidate_rejected",
@@ -267,7 +309,7 @@
     },
     {
       "board": "recovery-diaries",
-      "candidates": 10,
+      "candidates": 9,
       "event": "listing_checked",
       "page": 3,
       "site": "gamcare"
@@ -325,12 +367,6 @@
       "reason": "personal_identifier_in_public_content",
       "site": "gamcare",
       "source_id": "maybe-a-little-late"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "invalid_gambling_topic",
-      "site": "gamcare",
-      "source_id": "quotes-7"
     },
     {
       "board": "family-friends",
@@ -456,55 +492,30 @@
     },
     {
       "board": "new-members-intros-forum",
-      "candidates": 6,
+      "candidates": 5,
       "event": "listing_checked",
       "page": 10,
       "site": "gamcare"
     },
     {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "accepting-i-have-a-problem"
-    },
-    {
       "event": "imported",
-      "replies": 15,
+      "replies": 94,
       "site": "gamcare",
-      "source_id": "new-beginnings-i-hope",
-      "topic_id": "80969f45-439a-4d1b-9b9e-5f59f1d21fef"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "invalid_gambling_topic",
-      "site": "gamcare",
-      "source_id": "new-here-53"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "invalid_gambling_topic",
-      "site": "gamcare",
-      "source_id": "has-anyone-found-any-helpful-tools-beyond-gamcare-that-has-helped"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "personal_identifier_in_public_content",
-      "site": "gamcare",
-      "source_id": "just-heard-partners-job-at-risk"
-    },
-    {
-      "event": "imported",
-      "replies": 12,
-      "site": "gamcare",
-      "source_id": "debt-now-under-40k",
-      "topic_id": "ed53f2b3-feab-4bc9-a1ee-90c048a9a670"
+      "source_id": "ruined-my-own-life",
+      "topic_id": "1257a063-349c-44c5-9b3a-d02eeb92a6f1"
     },
     {
       "board": "recovery-diaries",
-      "candidates": 12,
+      "candidates": 11,
       "event": "listing_checked",
       "page": 10,
       "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "porkys-ii-the-next-day-1983-starrung-dan-monohan"
     },
     {
       "event": "candidate_rejected",
@@ -567,18 +578,6 @@
       "source_id": "thanks-for-sharing-2012-starring-gwyneth-paltrow"
     },
     {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "twilight-zone-1983-starring-dan-ackroyd"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "in-time-2011-starring-justin-timberlake"
-    },
-    {
       "board": "family-friends",
       "duplicates": 0,
       "errors": 0,
@@ -605,9 +604,9 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 27,
+      "new_comments": 95,
       "new_topics": 2,
-      "rejected": 16,
+      "rejected": 12,
       "site": "gamcare",
       "target": 2
     },
@@ -626,9 +625,9 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 27,
+      "new_comments": 95,
       "new_topics": 2,
-      "rejected": 126,
+      "rejected": 122,
       "shortfall": 6,
       "site": "gamcare",
       "target": 8
@@ -637,11 +636,11 @@
       "duplicates": 0,
       "errors": 1,
       "event": "run_summary",
-      "new_comments": 32,
-      "new_topics": 4,
+      "new_comments": 95,
+      "new_topics": 2,
       "ready_for_unattended_collect": true,
-      "rejected": 175,
-      "shortfall": 10,
+      "rejected": 171,
+      "shortfall": 12,
       "target": 14
     }
   ],
@@ -649,28 +648,28 @@
   "production_database_writes": false,
   "reason_counts": {
     "empty_post_or_reply": 1,
-    "forum_total_posts_unavailable": 42,
-    "invalid_gambling_topic": 34,
+    "forum_total_posts_unavailable": 43,
+    "invalid_gambling_topic": 31,
     "network_error_or_timeout": 1,
     "other_error": 49,
     "pagination_required_but_unavailable": 3,
-    "personal_identifier_in_public_content": 45,
+    "personal_identifier_in_public_content": 43,
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 49546691540,
+  "run_id": 49570815868,
   "run_summary": {
     "duplicates": 0,
     "errors": 1,
     "event": "run_summary",
-    "new_comments": 32,
-    "new_topics": 4,
+    "new_comments": 95,
+    "new_topics": 2,
     "ready_for_unattended_collect": true,
-    "rejected": 175,
-    "shortfall": 10,
+    "rejected": 171,
+    "shortfall": 12,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/49546691540",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/49570815868",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -698,10 +697,10 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 5,
-      "new_topics": 2,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 42,
-      "shortfall": 0,
+      "shortfall": 2,
       "site": "joueursinfoservice",
       "target": 2
     },
@@ -709,14 +708,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 27,
+      "new_comments": 95,
       "new_topics": 2,
-      "rejected": 126,
+      "rejected": 122,
       "shortfall": 6,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "e530d1f1abe19e290b1b8a4f95901aa760150c19"
+  "trigger_commit": "e38bf74af7a19f1751f2ce7fd2c1b205d95972ea"
 }
