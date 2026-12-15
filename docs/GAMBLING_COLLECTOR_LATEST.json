@@ -3,6 +3,12 @@
   "events": [
     {
       "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
+      "site": "gamcare",
+      "source_id": "april-fools"
+    },
+    {
+      "event": "candidate_rejected",
       "reason": "forum_total_posts_unavailable",
       "site": "gamcare",
       "source_id": "reservoir-dogs-1992-starring-harvey-keitel"
@@ -389,7 +395,7 @@
     },
     {
       "board": "family-friends",
-      "candidates": 10,
+      "candidates": 8,
       "event": "listing_checked",
       "page": 11,
       "site": "gamcare"
@@ -420,21 +426,21 @@
     },
     {
       "event": "imported",
-      "replies": 4,
+      "replies": 1,
       "site": "gamcare",
-      "source_id": "i-relapsed-after-2-years-clean",
-      "topic_id": "d65b65fd-c987-4d36-ba3b-68bc67f4e55f"
+      "source_id": "help-24",
+      "topic_id": "24416795-baf1-4e9b-8b5b-8cd40fc9dca5"
     },
     {
       "event": "imported",
-      "replies": 2,
+      "replies": 1,
       "site": "gamcare",
-      "source_id": "should-i-tell-my-wifes-mother-about-her-gambling",
-      "topic_id": "bc25b120-3b38-4ae5-a143-dc9adcef9f54"
+      "source_id": "i-dont-know-where-to-turn",
+      "topic_id": "e33d68cc-cb4b-4cbb-91ec-11710a535a8a"
     },
     {
       "board": "overcoming-problem-gambling",
-      "candidates": 9,
+      "candidates": 7,
       "event": "listing_checked",
       "page": 11,
       "site": "gamcare"
@@ -476,39 +482,31 @@
       "source_id": "47-years-old-and-completely-hooked-on-fobt"
     },
     {
-      "event": "imported",
-      "replies": 3,
+      "event": "candidate_rejected",
+      "reason": "invalid_gambling_topic",
       "site": "gamcare",
-      "source_id": "how-to-control-the-urges",
-      "topic_id": "92be184c-5d03-45a0-940f-64498cea76db"
-    },
-    {
-      "event": "imported",
-      "replies": 9,
-      "site": "gamcare",
-      "source_id": "im-addicted-to-an-online-slot-machine-and-its-taking-hold-of-me",
-      "topic_id": "0f403e7e-ba9d-442e-b2d9-6de29e050fa0"
+      "source_id": "online-ga-meetings"
     },
     {
       "board": "new-members-intros-forum",
-      "candidates": 9,
+      "candidates": 7,
       "event": "listing_checked",
       "page": 11,
       "site": "gamcare"
     },
     {
       "event": "imported",
-      "replies": 6,
+      "replies": 4,
       "site": "gamcare",
-      "source_id": "wifi-issue-after-gamban",
-      "topic_id": "e29b5b84-b9c2-4ed0-bc88-5c5546a0b03c"
+      "source_id": "ruined-my-life-because-of-this",
+      "topic_id": "7317c7a4-6a44-49fc-9675-6614f284db2c"
     },
     {
       "event": "imported",
-      "replies": 1,
+      "replies": 8,
       "site": "gamcare",
-      "source_id": "struggled-with-self-exclusion-operator-didnt-act-and-i-continued-gambling",
-      "topic_id": "c53856e7-e0bd-4a19-a3ff-25b514a6aa86"
+      "source_id": "starting-my-journey-2",
+      "topic_id": "91e7f2e7-18d3-4d90-a775-fe72afd1c985"
     },
     {
       "board": "recovery-diaries",
@@ -588,7 +586,7 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 6,
+      "new_comments": 2,
       "new_topics": 2,
       "rejected": 27,
       "site": "gamcare",
@@ -599,9 +597,9 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 12,
-      "new_topics": 2,
-      "rejected": 32,
+      "new_comments": 0,
+      "new_topics": 0,
+      "rejected": 33,
       "site": "gamcare",
       "target": 2
     },
@@ -610,7 +608,7 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 7,
+      "new_comments": 12,
       "new_topics": 2,
       "rejected": 13,
       "site": "gamcare",
@@ -631,10 +629,10 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 25,
-      "new_topics": 6,
-      "rejected": 115,
-      "shortfall": 2,
+      "new_comments": 14,
+      "new_topics": 4,
+      "rejected": 116,
+      "shortfall": 4,
       "site": "gamcare",
       "target": 8
     },
@@ -642,11 +640,11 @@
       "duplicates": 0,
       "errors": 1,
       "event": "run_summary",
-      "new_comments": 25,
-      "new_topics": 6,
+      "new_comments": 14,
+      "new_topics": 4,
       "ready_for_unattended_collect": true,
-      "rejected": 164,
-      "shortfall": 8,
+      "rejected": 165,
+      "shortfall": 10,
       "target": 14
     }
   ],
@@ -655,7 +653,7 @@
   "reason_counts": {
     "empty_post_or_reply": 1,
     "forum_total_posts_unavailable": 42,
-    "invalid_gambling_topic": 27,
+    "invalid_gambling_topic": 28,
     "network_error_or_timeout": 1,
     "other_error": 49,
     "pagination_required_but_unavailable": 3,
@@ -663,19 +661,19 @@
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 49621676146,
+  "run_id": 49646784902,
   "run_summary": {
     "duplicates": 0,
     "errors": 1,
     "event": "run_summary",
-    "new_comments": 25,
-    "new_topics": 6,
+    "new_comments": 14,
+    "new_topics": 4,
     "ready_for_unattended_collect": true,
-    "rejected": 164,
-    "shortfall": 8,
+    "rejected": 165,
+    "shortfall": 10,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/49621676146",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/49646784902",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -714,14 +712,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 25,
-      "new_topics": 6,
-      "rejected": 115,
-      "shortfall": 2,
+      "new_comments": 14,
+      "new_topics": 4,
+      "rejected": 116,
+      "shortfall": 4,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "2e95cc605cb18fb418f9c9fee788c120236de08c"
+  "trigger_commit": "2291749727cb314963f446d2c7ce6b101dbbb85d"
 }
