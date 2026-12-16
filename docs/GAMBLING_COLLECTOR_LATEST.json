@@ -3,6 +3,12 @@
   "events": [
     {
       "event": "candidate_rejected",
+      "reason": "pagination_required_but_unavailable",
+      "site": "gamcare",
+      "source_id": "hes-doing-it-again-i-think"
+    },
+    {
+      "event": "candidate_rejected",
       "reason": "personal_identifier_in_public_content",
       "site": "gamcare",
       "source_id": "should-i-leavw-my-gambling-boyfriend"
@@ -468,17 +474,10 @@
     },
     {
       "board": "new-members-intros-forum",
-      "candidates": 5,
+      "candidates": 4,
       "event": "listing_checked",
       "page": 10,
       "site": "gamcare"
-    },
-    {
-      "event": "imported",
-      "replies": 8,
-      "site": "gamcare",
-      "source_id": "worried-about-the-unknown",
-      "topic_id": "40ffcc4d-16d9-42e7-913c-e321e855abfb"
     },
     {
       "event": "candidate_rejected",
@@ -604,8 +603,8 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 8,
-      "new_topics": 1,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 16,
       "site": "gamcare",
       "target": 2
@@ -625,10 +624,10 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 8,
-      "new_topics": 1,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 126,
-      "shortfall": 7,
+      "shortfall": 8,
       "site": "gamcare",
       "target": 8
     },
@@ -636,11 +635,11 @@
       "duplicates": 0,
       "errors": 1,
       "event": "run_summary",
-      "new_comments": 8,
-      "new_topics": 1,
+      "new_comments": 0,
+      "new_topics": 0,
       "ready_for_unattended_collect": true,
       "rejected": 175,
-      "shortfall": 13,
+      "shortfall": 14,
       "target": 14
     }
   ],
@@ -657,19 +656,19 @@
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 49739478351,
+  "run_id": 49759808254,
   "run_summary": {
     "duplicates": 0,
     "errors": 1,
     "event": "run_summary",
-    "new_comments": 8,
-    "new_topics": 1,
+    "new_comments": 0,
+    "new_topics": 0,
     "ready_for_unattended_collect": true,
     "rejected": 175,
-    "shortfall": 13,
+    "shortfall": 14,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/49739478351",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/49759808254",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -708,14 +707,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 8,
-      "new_topics": 1,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 126,
-      "shortfall": 7,
+      "shortfall": 8,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "0a723269e4af8d76b91be3c8dfcaebf369e1689b"
+  "trigger_commit": "43eec25cedaeb0543c46103fc7f6d3da78df6fc2"
 }
