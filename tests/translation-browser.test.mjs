@@ -60,3 +60,48 @@ test('viewer loads translated visible topics, toggles original, skips source lan
   globalThis.IntersectionObserver=oldIO;globalThis.innerWidth=oldWidth;globalThis.innerHeight=oldHeight;
  }
 });
+
+test('legacy WebView without AbortSignal.timeout loads all locale cache checks without blocking originals',async()=>{
+ const original=AbortSignal.timeout;
+ AbortSignal.timeout=undefined;
+ try{
+  const {timeoutSignal}=await import('../public/timeout-signal.js');
+  const signal=timeoutSignal(5);
+  await new Promise(resolve=>setTimeout(resolve,20));
+  assert.equal(signal.aborted,true);
+  for(const locale of ['en','zh-CN','zh-TW','ja','de','fr','es','pt-BR']){
+   for(const direct of [false,true]){
+    let calls=0,release;
+    const blocked=new Promise(resolve=>{release=resolve;});
+    const view=translationView(locale,{configured:true,hasCache:true,direct,
+     request:async(payload,signal)=>{calls++;assert.equal(payload.generate,false);assert.ok(signal);await blocked;throw Error('offline');},render:()=>{}});
+    const row={id:'english',title:'Original',body:'Original body',source_lang:'en',source_lang_mode:'manual',content_version:1,status:'published'};
+    await view.prime([['topic',row,'summary']]);
+    assert.equal(calls,locale==='en'?0:1);
+    assert.equal(row.body,'Original body');
+    release();view.close();
+   }
+  }
+ }finally{AbortSignal.timeout=original;}
+});
+
+test('public feed still returns originals when locale CDN is unavailable on legacy WebView',async()=>{
+ const original=AbortSignal.timeout;
+ AbortSignal.timeout=undefined;
+ try{
+  const {publicContentReader}=await import('../public/public-content.js');
+  const row={id:'test',title:'Original',body:'Original text',content_version:1};
+  const key='feeds/latest/page-1.json';
+  const health={environment:'production',publicContent:{baseUrl:'https://gambling-data.nbn369.com',separateTranslations:true,fallback:true}};
+  const paths=[];
+  const reader=publicContentReader(health,null,async()=>{throw Error('unexpected Worker fallback');},async(url,opts)=>{
+   paths.push(url);assert.ok(opts.signal);
+   if(url.includes('/i18n/'))throw Error('translation CDN unavailable');
+   return {ok:true,json:async()=>({schemaVersion:1,contentVersion:1,data:{translationLayout:'separate-v1',translationLocales:['zh-CN'],topics:[row]}})};
+  },'zh-CN');
+  const data=await reader.feed(new URLSearchParams('sort=latest'));
+  assert.equal(data.topics[0].body,'Original text');
+  assert.equal(data.projectionKey,key);
+  assert.equal(paths.length,2);
+ }finally{AbortSignal.timeout=original;}
+});

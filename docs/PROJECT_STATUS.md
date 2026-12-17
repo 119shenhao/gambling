@@ -560,3 +560,8 @@ The embedded forum displays a pending sign-in status through ticket redemption a
 本地 Wrangler 响应检查通过，首页、搜索和静态图案均不再带禁止嵌入的响应头。Chrome 在不同端口的父页面中使用跨域 sandbox iframe 成功渲染论坛。TypeScript 检查通过。Windows 临时验证副本提供 python3 命令别名并将原有 SVG 测试夹具转换为 LF 后，61 项测试通过。
 
 本地 dev 工作区已准备，GitHub CI 和生产发布未执行。线上域名仍返回 frame-ancestors 'none' 和 X-Frame-Options: DENY，部署后需复查线上响应与赌场大厅的实际嵌入。
+
+
+## 2026-12-17 Android WebView 多语言文章加载修复
+- 兼容缺少 AbortSignal.timeout 的旧 WebView，R2、译文及 viewer 请求保留原有超时；翻译缓存检查不再阻塞原文首屏，翻译异常保持原文可读，保留可见区域翻译与缓存检查去重。
+- 增加八语言、两种缓存模式、译文 CDN 故障回归，并接入 CI 和 Cloudflare 构建门禁。仅前端及测试文档；不调整数据库、翻译额度、采集或同步。实际 CI、部署及设备复测以运行回执为准。
