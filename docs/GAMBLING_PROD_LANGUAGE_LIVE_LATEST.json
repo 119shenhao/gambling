@@ -1,10 +1,10 @@
 {
-  "run_id": 48529708940,
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/48529708940",
+  "run_id": 49986210925,
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/49986210925",
   "deployment_check": "success",
   "expected_worker_version": "0.5.3-r2-projection.20261124",
   "production_v2ex_original_language_expected": "zh-CN",
-  "source_commit": "e001084ed92b95d4569edd98ee97dcfd5648f6e3",
-  "checked_at": "2026-12-10T10:55:52.929Z",
+  "source_commit": "a41e78df07bbcd61d6db5493d4bf313f6911399e",
+  "checked_at": "2026-12-17T05:45:23.781Z",
   "verified": true
 }
