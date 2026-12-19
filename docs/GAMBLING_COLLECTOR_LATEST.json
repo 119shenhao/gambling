@@ -654,7 +654,7 @@
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 50538689242,
+  "run_id": 50550991681,
   "run_summary": {
     "duplicates": 0,
     "errors": 0,
@@ -666,7 +666,7 @@
     "shortfall": 14,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/50538689242",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/50550991681",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -714,5 +714,5 @@
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "bdf3bda51983446b3ccc2261eded41e95c4425d6"
+  "trigger_commit": "28f18c65459de570ebd7d8b5ba4e72dfe99ac36b"
 }
