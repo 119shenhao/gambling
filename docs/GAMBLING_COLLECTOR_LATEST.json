@@ -1,13 +1,6 @@
 {
-  "collector_job_result": "success",
+  "collector_job_result": "failure",
   "events": [
-    {
-      "board": "overcoming-problem-gambling",
-      "candidates": 10,
-      "event": "listing_checked",
-      "page": 2,
-      "site": "gamcare"
-    },
     {
       "event": "candidate_rejected",
       "reason": "reply_too_long",
@@ -89,10 +82,16 @@
     },
     {
       "board": "recovery-diaries",
-      "candidates": 8,
+      "candidates": 9,
       "event": "listing_checked",
       "page": 2,
       "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "closure-of-catharsis-2011-starring-james-deveraux"
     },
     {
       "event": "candidate_rejected",
@@ -514,6 +513,12 @@
       "event": "candidate_rejected",
       "reason": "forum_total_posts_unavailable",
       "site": "gamcare",
+      "source_id": "come-to-harm-2021-starring-jonas-bjorn"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
       "source_id": "memory-2022-starring-liam-neeson"
     },
     {
@@ -571,12 +576,6 @@
       "source_id": "stress-positions-2024-starring-john-early"
     },
     {
-      "event": "candidate_rejected",
-      "reason": "invalid_gambling_topic",
-      "site": "gamcare",
-      "source_id": "stuart-the-man-the-legend-we-sometimes-take-for-granted-a-thank-you-poem"
-    },
-    {
       "board": "family-friends",
       "duplicates": 0,
       "errors": 0,
@@ -614,9 +613,9 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 1,
-      "new_topics": 1,
-      "rejected": 42,
+      "new_comments": 0,
+      "new_topics": 0,
+      "rejected": 43,
       "site": "gamcare",
       "target": 2
     },
@@ -624,10 +623,10 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 1,
-      "new_topics": 1,
-      "rejected": 126,
-      "shortfall": 7,
+      "new_comments": 0,
+      "new_topics": 0,
+      "rejected": 127,
+      "shortfall": 8,
       "site": "gamcare",
       "target": 8
     },
@@ -635,11 +634,11 @@
       "duplicates": 0,
       "errors": 0,
       "event": "run_summary",
-      "new_comments": 1,
-      "new_topics": 1,
+      "new_comments": 0,
+      "new_topics": 0,
       "ready_for_unattended_collect": true,
-      "rejected": 177,
-      "shortfall": 13,
+      "rejected": 178,
+      "shortfall": 14,
       "target": 14
     }
   ],
@@ -647,27 +646,27 @@
   "production_database_writes": false,
   "reason_counts": {
     "empty_post_or_reply": 1,
-    "forum_total_posts_unavailable": 44,
-    "invalid_gambling_topic": 32,
+    "forum_total_posts_unavailable": 46,
+    "invalid_gambling_topic": 31,
     "other_error": 51,
     "pagination_required_but_unavailable": 3,
     "personal_identifier_in_public_content": 45,
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 50527340175,
+  "run_id": 50538689242,
   "run_summary": {
     "duplicates": 0,
     "errors": 0,
     "event": "run_summary",
-    "new_comments": 1,
-    "new_topics": 1,
+    "new_comments": 0,
+    "new_topics": 0,
     "ready_for_unattended_collect": true,
-    "rejected": 177,
-    "shortfall": 13,
+    "rejected": 178,
+    "shortfall": 14,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/50527340175",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/50538689242",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -706,14 +705,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 1,
-      "new_topics": 1,
-      "rejected": 126,
-      "shortfall": 7,
+      "new_comments": 0,
+      "new_topics": 0,
+      "rejected": 127,
+      "shortfall": 8,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "e5741decc1839b5ab586d08c324e35879d2cace4"
+  "trigger_commit": "bdf3bda51983446b3ccc2261eded41e95c4425d6"
 }
