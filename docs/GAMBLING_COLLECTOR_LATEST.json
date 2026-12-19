@@ -1,5 +1,5 @@
 {
-  "collector_job_result": "failure",
+  "collector_job_result": "success",
   "events": [
     {
       "board": "overcoming-problem-gambling",
@@ -614,9 +614,9 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 0,
-      "new_topics": 0,
-      "rejected": 43,
+      "new_comments": 1,
+      "new_topics": 1,
+      "rejected": 42,
       "site": "gamcare",
       "target": 2
     },
@@ -624,10 +624,10 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 0,
-      "new_topics": 0,
-      "rejected": 127,
-      "shortfall": 8,
+      "new_comments": 1,
+      "new_topics": 1,
+      "rejected": 126,
+      "shortfall": 7,
       "site": "gamcare",
       "target": 8
     },
@@ -635,11 +635,11 @@
       "duplicates": 0,
       "errors": 0,
       "event": "run_summary",
-      "new_comments": 0,
-      "new_topics": 0,
+      "new_comments": 1,
+      "new_topics": 1,
       "ready_for_unattended_collect": true,
-      "rejected": 178,
-      "shortfall": 14,
+      "rejected": 177,
+      "shortfall": 13,
       "target": 14
     }
   ],
@@ -647,7 +647,7 @@
   "production_database_writes": false,
   "reason_counts": {
     "empty_post_or_reply": 1,
-    "forum_total_posts_unavailable": 45,
+    "forum_total_posts_unavailable": 44,
     "invalid_gambling_topic": 32,
     "other_error": 51,
     "pagination_required_but_unavailable": 3,
@@ -655,19 +655,19 @@
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 50514855321,
+  "run_id": 50527340175,
   "run_summary": {
     "duplicates": 0,
     "errors": 0,
     "event": "run_summary",
-    "new_comments": 0,
-    "new_topics": 0,
+    "new_comments": 1,
+    "new_topics": 1,
     "ready_for_unattended_collect": true,
-    "rejected": 178,
-    "shortfall": 14,
+    "rejected": 177,
+    "shortfall": 13,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/50514855321",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/50527340175",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -706,14 +706,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 0,
-      "new_topics": 0,
-      "rejected": 127,
-      "shortfall": 8,
+      "new_comments": 1,
+      "new_topics": 1,
+      "rejected": 126,
+      "shortfall": 7,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "52793a37e051af03e05594f99ac426b991ce7c9d"
+  "trigger_commit": "e5741decc1839b5ab586d08c324e35879d2cace4"
 }
