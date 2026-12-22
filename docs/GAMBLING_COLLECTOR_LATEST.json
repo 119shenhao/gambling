@@ -1,6 +1,12 @@
 {
-  "collector_job_result": "failure",
+  "collector_job_result": "success",
   "events": [
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "free-willy-1993-starring-jason-james-richter"
+    },
     {
       "board": "family-friends",
       "candidates": 7,
@@ -407,7 +413,7 @@
     },
     {
       "board": "family-friends",
-      "candidates": 8,
+      "candidates": 6,
       "event": "listing_checked",
       "page": 4,
       "site": "gamcare"
@@ -444,17 +450,10 @@
     },
     {
       "event": "imported",
-      "replies": 1,
-      "site": "gamcare",
-      "source_id": "i-miss-my-ex-gambler-boyfriend",
-      "topic_id": "83479675-3d9f-4da6-a61c-e0a4d5018905"
-    },
-    {
-      "event": "imported",
       "replies": 4,
       "site": "gamcare",
-      "source_id": "husband-relapsed-into-gambling-and-lied-again-pregnant-and-dont-know-what-to-do",
-      "topic_id": "a30a2409-db35-45af-820c-54a045676c93"
+      "source_id": "straight-to-the-point",
+      "topic_id": "bbb3a664-5770-4755-9bfb-4294818f8b49"
     },
     {
       "board": "overcoming-problem-gambling",
@@ -584,8 +583,8 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 5,
-      "new_topics": 2,
+      "new_comments": 4,
+      "new_topics": 1,
       "rejected": 28,
       "site": "gamcare",
       "target": 2
@@ -627,21 +626,21 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 5,
-      "new_topics": 2,
+      "new_comments": 4,
+      "new_topics": 1,
       "rejected": 117,
-      "shortfall": 6,
+      "shortfall": 7,
       "site": "gamcare",
       "target": 8
     },
     {
       "duplicates": 0,
-      "errors": 1,
+      "errors": 0,
       "event": "run_summary",
       "new_comments": 5,
       "new_topics": 2,
       "ready_for_unattended_collect": true,
-      "rejected": 124,
+      "rejected": 167,
       "shortfall": 12,
       "target": 14
     }
@@ -651,27 +650,26 @@
   "reason_counts": {
     "empty_post_or_reply": 1,
     "forum_total_posts_unavailable": 37,
-    "http_403": 1,
     "invalid_gambling_topic": 38,
-    "other_error": 8,
+    "other_error": 51,
     "pagination_required_but_unavailable": 3,
     "personal_identifier_in_public_content": 36,
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 50920433440,
+  "run_id": 50940069502,
   "run_summary": {
     "duplicates": 0,
-    "errors": 1,
+    "errors": 0,
     "event": "run_summary",
     "new_comments": 5,
     "new_topics": 2,
     "ready_for_unattended_collect": true,
-    "rejected": 124,
+    "rejected": 167,
     "shortfall": 12,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/50920433440",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/50940069502",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -697,12 +695,12 @@
     },
     {
       "duplicates": 0,
-      "errors": 1,
+      "errors": 0,
       "event": "site_summary",
-      "new_comments": 0,
-      "new_topics": 0,
-      "rejected": 0,
-      "shortfall": 2,
+      "new_comments": 1,
+      "new_topics": 1,
+      "rejected": 43,
+      "shortfall": 1,
       "site": "joueursinfoservice",
       "target": 2
     },
@@ -710,14 +708,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 5,
-      "new_topics": 2,
+      "new_comments": 4,
+      "new_topics": 1,
       "rejected": 117,
-      "shortfall": 6,
+      "shortfall": 7,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "379bba119f89f9b4c9922a0d16b80afccd7f04aa"
+  "trigger_commit": "f65e87a9403f5429b71da01518a5f3bbbd82874f"
 }
