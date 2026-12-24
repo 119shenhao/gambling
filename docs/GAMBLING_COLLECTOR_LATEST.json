@@ -1,6 +1,18 @@
 {
-  "collector_job_result": "success",
+  "collector_job_result": "failure",
   "events": [
+    {
+      "event": "candidate_rejected",
+      "reason": "pagination_required_but_unavailable",
+      "site": "gamcare",
+      "source_id": "pokemon-trading"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "pagination_required_but_unavailable",
+      "site": "gamcare",
+      "source_id": "hes-doing-it-again-i-think"
+    },
     {
       "event": "candidate_rejected",
       "reason": "personal_identifier_in_public_content",
@@ -468,7 +480,7 @@
     },
     {
       "board": "new-members-intros-forum",
-      "candidates": 5,
+      "candidates": 3,
       "event": "listing_checked",
       "page": 8,
       "site": "gamcare"
@@ -490,20 +502,6 @@
       "reason": "personal_identifier_in_public_content",
       "site": "gamcare",
       "source_id": "first-day-of-my-recovery"
-    },
-    {
-      "event": "imported",
-      "replies": 7,
-      "site": "gamcare",
-      "source_id": "200-days-gamble-free-2",
-      "topic_id": "f939102a-2991-4428-9c47-fad3583d852d"
-    },
-    {
-      "event": "imported",
-      "replies": 3,
-      "site": "gamcare",
-      "source_id": "new-start-12",
-      "topic_id": "11abbe3b-87cf-411e-a500-17e6a6732ebb"
     },
     {
       "board": "recovery-diaries",
@@ -605,8 +603,8 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 10,
-      "new_topics": 2,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 16,
       "site": "gamcare",
       "target": 2
@@ -626,10 +624,10 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 10,
-      "new_topics": 2,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 125,
-      "shortfall": 6,
+      "shortfall": 8,
       "site": "gamcare",
       "target": 8
     },
@@ -637,11 +635,11 @@
       "duplicates": 0,
       "errors": 0,
       "event": "run_summary",
-      "new_comments": 10,
-      "new_topics": 2,
+      "new_comments": 0,
+      "new_topics": 0,
       "ready_for_unattended_collect": true,
       "rejected": 175,
-      "shortfall": 12,
+      "shortfall": 14,
       "target": 14
     }
   ],
@@ -657,19 +655,19 @@
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 51495784165,
+  "run_id": 51514400831,
   "run_summary": {
     "duplicates": 0,
     "errors": 0,
     "event": "run_summary",
-    "new_comments": 10,
-    "new_topics": 2,
+    "new_comments": 0,
+    "new_topics": 0,
     "ready_for_unattended_collect": true,
     "rejected": 175,
-    "shortfall": 12,
+    "shortfall": 14,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/51495784165",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/51514400831",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -708,14 +706,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 10,
-      "new_topics": 2,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 125,
-      "shortfall": 6,
+      "shortfall": 8,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "e3248e202a1bf87b3ea6e30e0d688c5cf673058c"
+  "trigger_commit": "633b8844d90830e2d6ff587fe222aa651f66ad3a"
 }
