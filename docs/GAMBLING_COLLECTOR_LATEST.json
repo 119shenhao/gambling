@@ -5,6 +5,12 @@
       "event": "candidate_rejected",
       "reason": "forum_total_posts_unavailable",
       "site": "gamcare",
+      "source_id": "alphabet-city-1984-starring-vincent-spano"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
       "source_id": "the-reward-of-patience-1916-starring-louise-hutt"
     },
     {
@@ -456,7 +462,7 @@
     },
     {
       "board": "overcoming-problem-gambling",
-      "candidates": 4,
+      "candidates": 3,
       "event": "listing_checked",
       "page": 7,
       "site": "gamcare"
@@ -478,13 +484,6 @@
       "reason": "personal_identifier_in_public_content",
       "site": "gamcare",
       "source_id": "my-story-12"
-    },
-    {
-      "event": "imported",
-      "replies": 5,
-      "site": "gamcare",
-      "source_id": "gambling-anonymous",
-      "topic_id": "9cc5fe10-d6d0-487e-b95c-8383ddb5fbeb"
     },
     {
       "board": "new-members-intros-forum",
@@ -594,8 +593,8 @@
       "duplicates": 0,
       "errors": 0,
       "event": "board_summary",
-      "new_comments": 5,
-      "new_topics": 1,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 29,
       "site": "gamcare",
       "target": 2
@@ -626,10 +625,10 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 5,
-      "new_topics": 1,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 118,
-      "shortfall": 7,
+      "shortfall": 8,
       "site": "gamcare",
       "target": 8
     },
@@ -637,11 +636,11 @@
       "duplicates": 0,
       "errors": 1,
       "event": "run_summary",
-      "new_comments": 5,
-      "new_topics": 1,
+      "new_comments": 0,
+      "new_topics": 0,
       "ready_for_unattended_collect": true,
       "rejected": 125,
-      "shortfall": 13,
+      "shortfall": 14,
       "target": 14
     }
   ],
@@ -658,19 +657,19 @@
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 51531589484,
+  "run_id": 51550193347,
   "run_summary": {
     "duplicates": 0,
     "errors": 1,
     "event": "run_summary",
-    "new_comments": 5,
-    "new_topics": 1,
+    "new_comments": 0,
+    "new_topics": 0,
     "ready_for_unattended_collect": true,
     "rejected": 125,
-    "shortfall": 13,
+    "shortfall": 14,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/51531589484",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/51550193347",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -709,14 +708,14 @@
       "duplicates": 0,
       "errors": 0,
       "event": "site_summary",
-      "new_comments": 5,
-      "new_topics": 1,
+      "new_comments": 0,
+      "new_topics": 0,
       "rejected": 118,
-      "shortfall": 7,
+      "shortfall": 8,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "7f9e816874fc860ee3155b106407d6611c76cc77"
+  "trigger_commit": "1def1666740c3642a734f8dbf3cc2f18e7531cf2"
 }
