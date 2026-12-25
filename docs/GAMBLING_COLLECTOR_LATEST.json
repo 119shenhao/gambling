@@ -634,12 +634,12 @@
     },
     {
       "duplicates": 0,
-      "errors": 0,
+      "errors": 1,
       "event": "run_summary",
       "new_comments": 0,
       "new_topics": 0,
       "ready_for_unattended_collect": true,
-      "rejected": 169,
+      "rejected": 126,
       "shortfall": 14,
       "target": 14
     }
@@ -649,26 +649,27 @@
   "reason_counts": {
     "empty_post_or_reply": 1,
     "forum_total_posts_unavailable": 39,
+    "http_403": 1,
     "invalid_gambling_topic": 38,
-    "other_error": 51,
+    "other_error": 8,
     "pagination_required_but_unavailable": 3,
     "personal_identifier_in_public_content": 36,
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 51758850703,
+  "run_id": 51774431516,
   "run_summary": {
     "duplicates": 0,
-    "errors": 0,
+    "errors": 1,
     "event": "run_summary",
     "new_comments": 0,
     "new_topics": 0,
     "ready_for_unattended_collect": true,
-    "rejected": 169,
+    "rejected": 126,
     "shortfall": 14,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/51758850703",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/51774431516",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -694,11 +695,11 @@
     },
     {
       "duplicates": 0,
-      "errors": 0,
+      "errors": 1,
       "event": "site_summary",
       "new_comments": 0,
       "new_topics": 0,
-      "rejected": 43,
+      "rejected": 0,
       "shortfall": 2,
       "site": "joueursinfoservice",
       "target": 2
@@ -716,5 +717,5 @@
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "056633010482ac7a5db3b465abe79eb7fa1bc0be"
+  "trigger_commit": "b97d359e180c97eeb5014e0c9148c86c187291b2"
 }
