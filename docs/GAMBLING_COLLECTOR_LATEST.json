@@ -3,6 +3,12 @@
   "events": [
     {
       "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "bee-movie-2007-starring-jerry-seinfeld"
+    },
+    {
+      "event": "candidate_rejected",
       "reason": "invalid_gambling_topic",
       "site": "gamcare",
       "source_id": "what-men-want-2019-starring-tracy-morgan"
@@ -358,7 +364,7 @@
     },
     {
       "board": "recovery-diaries",
-      "candidates": 10,
+      "candidates": 8,
       "event": "listing_checked",
       "page": 3,
       "site": "gamcare"
@@ -410,18 +416,6 @@
       "reason": "forum_total_posts_unavailable",
       "site": "gamcare",
       "source_id": "spiritual-contact-the-movie-2013-starring-adam-wilson"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "day-shift-2022-starring-jamie-foxx"
-    },
-    {
-      "event": "candidate_rejected",
-      "reason": "forum_total_posts_unavailable",
-      "site": "gamcare",
-      "source_id": "stuart-little-1999-starring-michael-j-fox"
     },
     {
       "board": "family-friends",
@@ -518,10 +512,16 @@
     },
     {
       "board": "recovery-diaries",
-      "candidates": 9,
+      "candidates": 10,
       "event": "listing_checked",
       "page": 12,
       "site": "gamcare"
+    },
+    {
+      "event": "candidate_rejected",
+      "reason": "forum_total_posts_unavailable",
+      "site": "gamcare",
+      "source_id": "in-the-mood-1987-starring-patrick-dempsey"
     },
     {
       "event": "candidate_rejected",
@@ -617,7 +617,7 @@
       "event": "board_summary",
       "new_comments": 0,
       "new_topics": 0,
-      "rejected": 43,
+      "rejected": 44,
       "site": "gamcare",
       "target": 2
     },
@@ -627,7 +627,7 @@
       "event": "site_summary",
       "new_comments": 0,
       "new_topics": 0,
-      "rejected": 117,
+      "rejected": 118,
       "shortfall": 8,
       "site": "gamcare",
       "target": 8
@@ -639,7 +639,7 @@
       "new_comments": 0,
       "new_topics": 0,
       "ready_for_unattended_collect": true,
-      "rejected": 167,
+      "rejected": 168,
       "shortfall": 14,
       "target": 14
     }
@@ -648,7 +648,7 @@
   "production_database_writes": false,
   "reason_counts": {
     "empty_post_or_reply": 1,
-    "forum_total_posts_unavailable": 41,
+    "forum_total_posts_unavailable": 42,
     "invalid_gambling_topic": 28,
     "other_error": 51,
     "pagination_required_but_unavailable": 3,
@@ -656,7 +656,7 @@
     "reply_too_long": 1
   },
   "report_type": "gambling_dev_collector_sanitized",
-  "run_id": 51803673798,
+  "run_id": 51818482397,
   "run_summary": {
     "duplicates": 0,
     "errors": 0,
@@ -664,11 +664,11 @@
     "new_comments": 0,
     "new_topics": 0,
     "ready_for_unattended_collect": true,
-    "rejected": 167,
+    "rejected": 168,
     "shortfall": 14,
     "target": 14
   },
-  "run_url": "https://github.com/119shenhao/gambling/actions/runs/51803673798",
+  "run_url": "https://github.com/119shenhao/gambling/actions/runs/51818482397",
   "site_summaries": [
     {
       "duplicates": 0,
@@ -709,12 +709,12 @@
       "event": "site_summary",
       "new_comments": 0,
       "new_topics": 0,
-      "rejected": 117,
+      "rejected": 118,
       "shortfall": 8,
       "site": "gamcare",
       "target": 8
     }
   ],
   "source_not_enabled": [],
-  "trigger_commit": "fa2ddcb456661b5ff447ea89091466781d2bd6c2"
+  "trigger_commit": "0a487bc0d7eea63b30bafaf372ccf43195fb543b"
 }
